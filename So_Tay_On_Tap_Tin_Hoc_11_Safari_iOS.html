@@ -1,0 +1,3389 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="author" content="Thầy Thảo">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Ôn Tin học 11">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="theme-color" content="#faf6ef">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="canopy">
+  <title>Sổ Tay Ôn Tập Tin Học 11 — Lý Thuyết &amp; 8 Đề Thi Thử Cuối Kì 1</title>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (earth strata - Canopy light palette) */
+      --background: #faf6ef;
+      --surface-container-low: #f0eae0;
+      --surface-container: #e8e0d2;
+      --surface-container-high: #ddd3c2;
+      --surface-paper: #fffdf9;
+
+      /* Ink */
+      --on-surface: #2a302b;
+      --on-surface-variant: #4a524b;
+
+      /* Lines */
+      --outline: #737872;
+      --outline-variant: #cbc5b8;
+
+      /* Accents */
+      --primary: #366948;
+      --on-primary: #ffffff;
+      --primary-container: #d8efe0;
+      --on-primary-container: #1f4d30;
+      --secondary: #5c635c;
+      --tertiary: #8f5822;
+      --tertiary-container: #f2d4a7;
+      --on-tertiary-container: #6e3f0c;
+      --error: #b83230;
+      --error-container: #fbe8e7;
+      --on-error-container: #7c1f1e;
+      --on-error: #ffffff;
+
+      /* Semantic tokens */
+      --positive: #2d6a45;
+      --warning: #9a601a;
+      --focus: #366948;
+
+      /* Data series */
+      --data-1: #366948;
+      --data-2: #8f5822;
+      --data-3: #a85438;
+      --data-4: #4b6b78;
+      --data-context: #b5b0a3;
+
+      /* Fonts (100% offline system stacks tuned for Vietnamese on Android/iOS/Desktop) */
+      --font-headline: Georgia, "Times New Roman", "Noto Serif", serif;
+      --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-label: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+
+      /* Type scale (Focused Tool / Study App) */
+      --display-size: clamp(1.65rem, 1.35rem + 1.2vw, 2.25rem);
+      --headline-size: clamp(1.2rem, 1.08rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.04rem, 0.98rem + 0.25vw, 1.18rem);
+      --body-size: clamp(0.95rem, 0.92rem + 0.15vw, 1.02rem);
+      --label-size: 0.75rem;
+
+      /* Shape */
+      --rounded-sm: 0.375rem;
+      --rounded: 0.625rem;
+      --rounded-lg: 1rem;
+      --rounded-full: 9999px;
+
+      /* Effects */
+      --shadow-soft: 0 4px 20px rgb(42 48 43 / 0.06);
+      --shadow-soft-hover: 0 8px 28px rgb(42 48 43 / 0.09);
+      --border-soft: 1px solid rgb(203 197 184 / 0.7);
+      --border-primary: 2px solid var(--primary);
+      --border-error: 2px solid var(--error);
+      --focus-glow: 0 0 0 3px rgb(54 105 72 / 0.24);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.25rem;
+      --space-2xl: 3.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 380ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html {
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+      -webkit-tap-highlight-color: rgba(54, 105, 72, 0.15);
+    }
+    html, body {
+      overflow-x: hidden; /* dự phòng cho Safari cũ */
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+      -webkit-text-size-adjust: 100%;
+    }
+    header { position: static !important; }
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+      -webkit-appearance: none;
+      appearance: none;
+      touch-action: manipulation;
+    }
+    button {
+      -webkit-touch-callout: none;
+      -webkit-user-select: none;
+      user-select: none;
+    }
+    /* iOS Safari tự phóng to trang nếu ô nhập có cỡ chữ < 16px */
+    input, textarea, select { font-size: 16px; border-radius: 0.5rem; }
+    input[type="search"]::-webkit-search-decoration,
+    input[type="search"]::-webkit-search-cancel-button { -webkit-appearance: none; }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+      box-shadow: var(--focus-glow);
+    }
+
+    .app-shell {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: var(--space-md) var(--space-md) var(--space-2xl);
+      padding-top: max(var(--space-md), env(safe-area-inset-top));
+      padding-bottom: max(var(--space-2xl), calc(env(safe-area-inset-bottom) + 1.5rem));
+      padding-left: max(var(--space-md), env(safe-area-inset-left));
+      padding-right: max(var(--space-md), env(safe-area-inset-right));
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .app-shell * { min-width: 0; }
+
+    /* Dòng tác giả */
+    .author-line {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin: var(--space-xs) 0 0 0;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--tertiary);
+    }
+    .author-footer {
+      text-align: center;
+      padding: var(--space-md) 0 0;
+      color: var(--on-surface-variant);
+      font-size: 0.9rem;
+      border-top: 1px solid var(--outline-variant);
+    }
+    .author-footer strong { color: var(--tertiary); }
+
+    /* Masthead / Book Cover Bar */
+    .notebook-header {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-soft);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--tertiary);
+      margin: 0 0 var(--space-xs) 0;
+    }
+    .app-title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 700;
+      line-height: 1.15;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .app-subtitle {
+      margin: var(--space-xs) 0 0 0;
+      color: var(--on-surface-variant);
+      max-width: 62ch;
+    }
+    .offline-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    /* Main Mode Switcher (2 large touch-friendly tabs) */
+    .mode-switcher {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+      background: var(--surface-container);
+      padding: var(--space-xs);
+      border-radius: var(--rounded);
+    }
+    .mode-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 46px;
+      padding: var(--space-sm) var(--space-md);
+      border: 0;
+      border-radius: calc(var(--rounded) - 2px);
+      background: transparent;
+      color: var(--on-surface-variant);
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+    }
+    .mode-btn:hover {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+    .mode-btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-soft);
+    }
+
+    /* Cycle / Progress Almanac Strip (Canopy Signature) */
+    .almanac-strip {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .almanac-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--secondary);
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .almanac-cells {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .almanac-cell {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      min-width: 30px;
+      height: 30px;
+      padding: 0 var(--space-xs);
+      border: 0;
+      border-radius: var(--rounded-sm);
+      background: var(--surface-container-high);
+      color: var(--on-surface-variant);
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .almanac-cell:hover { transform: translateY(-1px); }
+    .almanac-cell.is-done {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .almanac-cell.is-prep {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+    .almanac-cell.is-current {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 0;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover { background: var(--on-primary-container); }
+    .btn-secondary {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .btn-secondary:hover { background: var(--surface-container-high); }
+    .btn-ochre {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+    .btn-ochre:hover { background: var(--surface-container-high); }
+    .btn-danger-outline {
+      background: var(--error-container);
+      color: var(--on-error-container);
+    }
+
+    /* Theory Workspace Layout */
+    .theory-layout {
+      display: grid;
+      grid-template-columns: minmax(250px, 310px) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .sidebar-panel {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .field-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+    .text-input, .textarea-input {
+      width: 100%;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--border-soft);
+      background: var(--surface-paper);
+      color: var(--on-surface);
+      min-height: 44px;
+    }
+    .textarea-input {
+      min-height: 92px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+
+    .topic-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .topic-pill {
+      min-height: 36px;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      border: 0;
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .topic-pill.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .lesson-nav-list {
+      display: grid;
+      gap: var(--space-xs);
+      max-height: 520px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding-right: var(--space-xs);
+    }
+    .lesson-nav-item {
+      width: 100%;
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      border: 0;
+      border-radius: var(--rounded);
+      background: transparent;
+      cursor: pointer;
+      display: grid;
+      gap: 2px;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .lesson-nav-item:hover { background: var(--surface-container); }
+    .lesson-nav-item.is-active {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .lesson-nav-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--tertiary);
+    }
+    .lesson-nav-item.is-active .lesson-nav-meta {
+      color: var(--on-primary-container);
+    }
+    .lesson-nav-title {
+      font-weight: 700;
+      font-size: 0.92rem;
+      line-height: 1.35;
+    }
+    .done-dot {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      color: var(--positive);
+    }
+
+    /* Book Page Card (Theory Reader) */
+    .book-page {
+      background: var(--surface-paper);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      box-shadow: var(--shadow-soft);
+      border: var(--border-soft);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .book-page-header {
+      border-bottom: var(--border-soft);
+      padding-bottom: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .book-chapter-tag {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--tertiary);
+    }
+    .book-lesson-title {
+      font-family: var(--font-headline);
+      font-size: clamp(1.35rem, 1.15rem + 0.8vw, 1.85rem);
+      font-weight: 700;
+      line-height: 1.2;
+      margin: 0;
+    }
+    .book-section {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .book-section h3 {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      color: var(--primary);
+      margin: var(--space-xs) 0 0 0;
+    }
+    .book-section p {
+      margin: 0;
+      max-width: 68ch;
+    }
+    .book-section ul {
+      margin: 0;
+      padding-left: 1.25rem;
+      display: grid;
+      gap: var(--space-xs);
+      max-width: 68ch;
+    }
+    .leaf-callout {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .leaf-callout-title {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .code-box {
+      background: var(--surface-container-low);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--rounded-sm);
+      padding: var(--space-sm) var(--space-md);
+      font-family: var(--font-label);
+      font-size: 0.86rem;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: var(--rounded);
+      border: var(--border-soft);
+    }
+    table.study-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+    table.study-table th {
+      background: var(--surface-container-low);
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--border-soft);
+    }
+    table.study-table td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--border-soft);
+      vertical-align: top;
+    }
+    table.study-table tr:last-child td { border-bottom: 0; }
+
+    .book-footer-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-top: var(--space-md);
+      border-top: var(--border-soft);
+    }
+
+    /* Mobile Lesson Selector inside Theory view */
+    .mobile-lesson-bar {
+      display: none;
+      gap: var(--space-sm);
+    }
+
+    /* Exam Workspace */
+    .exam-workspace {
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .exam-selector-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .exam-grid-pills {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(112px, 1fr));
+      gap: var(--space-sm);
+    }
+    .exam-pill {
+      min-height: 52px;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      border: 0;
+      background: var(--surface-paper);
+      color: var(--on-surface);
+      cursor: pointer;
+      display: grid;
+      gap: 2px;
+      text-align: center;
+      align-content: center;
+      box-shadow: var(--shadow-soft);
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .exam-pill:hover { transform: translateY(-1px); }
+    .exam-pill.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .exam-pill-title { font-weight: 700; font-size: 0.95rem; }
+    .exam-pill-sub {
+      font-family: var(--font-label);
+      font-size: 0.7rem;
+      opacity: 0.9;
+    }
+
+    /* Exam Banner + Timer */
+    .exam-banner {
+      background: var(--surface-paper);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      border: var(--border-soft);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .timer-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      background: var(--surface-container-low);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+    }
+    .timer-readout {
+      font-family: var(--font-label);
+      font-size: 1.1rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--primary);
+      min-width: 58px;
+    }
+
+    /* Exam Sections */
+    .exam-part-card {
+      background: var(--surface-paper);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      border: var(--border-soft);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .exam-part-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--border-soft);
+    }
+    .exam-part-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      margin: 0;
+    }
+    .part-badge {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+
+    .question-block {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+      scroll-margin-top: var(--space-lg);
+    }
+    .question-block.is-unanswered-highlight {
+      box-shadow: 0 0 0 2px var(--error);
+    }
+    .question-stem {
+      font-weight: 700;
+      line-height: 1.5;
+      margin: 0;
+    }
+    .q-num {
+      color: var(--primary);
+      margin-right: var(--space-xs);
+    }
+
+    /* MCQ Options */
+    .options-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .option-btn {
+      width: 100%;
+      min-height: 46px;
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--border-soft);
+      background: var(--surface-paper);
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .option-btn:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+    .option-btn:disabled { cursor: default; }
+    .option-letter {
+      font-family: var(--font-label);
+      font-weight: 700;
+      min-width: 26px;
+      height: 26px;
+      border-radius: var(--rounded-sm);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .option-btn.is-selected {
+      background: var(--primary-container);
+      box-shadow: 0 0 0 2px var(--primary);
+    }
+    .option-btn.is-selected .option-letter {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .option-btn.is-correct {
+      background: var(--primary-container);
+      box-shadow: 0 0 0 2px var(--positive);
+    }
+    .option-btn.is-correct .option-letter {
+      background: var(--positive);
+      color: var(--on-primary);
+    }
+    .option-btn.is-wrong {
+      background: var(--error-container);
+      box-shadow: 0 0 0 2px var(--error);
+    }
+    .option-btn.is-wrong .option-letter {
+      background: var(--error);
+      color: var(--on-error);
+    }
+
+    /* True/False Rows */
+    .tf-rows {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .tf-row {
+      background: var(--surface-paper);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      border: var(--border-soft);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: center;
+    }
+    .tf-row.is-correct-row { box-shadow: 0 0 0 2px var(--positive); }
+    .tf-row.is-wrong-row { box-shadow: 0 0 0 2px var(--error); }
+    .tf-controls {
+      display: flex;
+      gap: var(--space-sm);
+    }
+    .tf-btn {
+      min-width: 68px;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      border: var(--border-soft);
+      background: var(--surface-container-low);
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .tf-btn:disabled { cursor: default; }
+    .tf-btn.is-selected {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .tf-btn.is-correct-answer {
+      background: var(--positive);
+      color: var(--on-primary);
+    }
+    .tf-btn.is-wrong-answer {
+      background: var(--error);
+      color: var(--on-error);
+    }
+
+    .answer-feedback {
+      background: var(--surface-paper);
+      border-left: 4px solid var(--positive);
+      border-radius: var(--rounded-sm);
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.92rem;
+      display: grid;
+      gap: 4px;
+    }
+    .answer-feedback.is-wrong-fb {
+      border-left-color: var(--error);
+    }
+
+    /* Submit & Result Bar */
+    .submit-panel {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .submit-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .inline-alert {
+      background: var(--error-container);
+      color: var(--on-error-container);
+      border-left: 4px solid var(--error);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded-sm);
+      font-weight: 600;
+    }
+    .score-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: var(--space-sm);
+    }
+    .score-tile {
+      background: var(--surface-paper);
+      color: var(--on-surface);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      text-align: center;
+    }
+    .score-tile-val {
+      font-family: var(--font-headline);
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+    }
+    .score-tile-lbl {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    /* Essay / Short Answer Part III */
+    .essay-answer-box {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .essay-answer-box ul {
+      margin: 0;
+      padding-left: 1.25rem;
+      display: grid;
+      gap: 4px;
+    }
+
+    .hidden { display: none !important; }
+
+    /* Mobile Adaptations (Android & iOS) */
+    @media (max-width: 820px) {
+      .theory-layout {
+        grid-template-columns: 1fr;
+      }
+      .sidebar-panel {
+        display: none;
+      }
+      .sidebar-panel.is-mobile-open {
+        display: grid;
+      }
+      .mobile-lesson-bar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .app-shell {
+        padding-top: max(var(--space-sm), env(safe-area-inset-top));
+        padding-bottom: max(var(--space-2xl), calc(env(safe-area-inset-bottom) + 1.5rem));
+        padding-left: max(var(--space-sm), env(safe-area-inset-left));
+        padding-right: max(var(--space-sm), env(safe-area-inset-right));
+        gap: var(--space-md);
+      }
+      .notebook-header, .book-page, .exam-part-card, .exam-banner, .submit-panel {
+        padding: var(--space-md);
+      }
+      .tf-row {
+        grid-template-columns: 1fr;
+        gap: var(--space-sm);
+      }
+      .tf-controls {
+        width: 100%;
+      }
+      .tf-btn {
+        flex: 1;
+      }
+      .exam-grid-pills {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .book-footer-nav {
+        flex-direction: column;
+        align-items: stretch;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="notebook-header">
+      <div class="header-top">
+        <div>
+          <p class="kicker">Sổ Tay Điện Tử • Tin Học 11 (Học Kì 1)</p>
+          <h1 class="app-title">Ôn Tập Tin Học 11 — Lý Thuyết &amp; Thi Thử</h1>
+          <p class="app-subtitle">Hệ thống hóa trọn bộ 16 bài học cốt lõi (5 chủ đề) cùng 8 đề kiểm tra cuối học kì 1 có chấm điểm tự động và đáp án chi tiết.</p>
+          <p class="author-line">✍️ Tác giả: Thầy Thảo</p>
+        </div>
+        <span class="offline-badge">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+          Hoạt động Offline
+        </span>
+      </div>
+
+      <nav class="mode-switcher" aria-label="Chọn chế độ ôn tập">
+        <button type="button" id="tab-theory-btn" class="mode-btn is-active" onclick="switchMode('theory')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+          Ôn tập Lý thuyết (Bài 1–16)
+        </button>
+        <button type="button" id="tab-exam-btn" class="mode-btn" onclick="switchMode('exam')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          Thi thử Cuối kì 1 (8 Đề)
+        </button>
+      </nav>
+    </header>
+
+    <!-- SECTION 1: THEORY -->
+    <main id="theory-view">
+      <div class="almanac-strip" aria-label="Tiến độ ôn tập 16 bài">
+        <div class="almanac-label">
+          <span>Tiến độ 16 bài:</span>
+          <strong id="theory-progress-text">0/16 bài đã ôn</strong>
+        </div>
+        <div id="theory-strip-cells" class="almanac-cells"></div>
+      </div>
+
+      <div class="mobile-lesson-bar">
+        <button type="button" id="mobile-toc-toggle" class="btn btn-secondary" onclick="toggleMobileToc()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+          Mục lục 16 bài học
+        </button>
+        <span id="mobile-current-lesson-badge" class="part-badge">Bài 1 / 16</span>
+      </div>
+
+      <div class="theory-layout" style="margin-top: var(--space-md);">
+        <aside id="theory-sidebar" class="sidebar-panel" aria-label="Mục lục bài học">
+          <div class="field-group">
+            <label for="lesson-search-input" class="field-label">Tìm nhanh từ khóa / tên bài</label>
+            <input type="search" id="lesson-search-input" class="text-input" placeholder="Ví dụ: SQL, CPU, khóa chính..." oninput="onLessonSearch(this.value)">
+          </div>
+
+          <div class="field-group">
+            <span class="field-label">Lọc theo chủ đề</span>
+            <div id="topic-filter-pills" class="topic-pills"></div>
+          </div>
+
+          <div id="lesson-nav-list" class="lesson-nav-list"></div>
+        </aside>
+
+        <article id="book-page-reader" class="book-page" aria-live="polite"></article>
+      </div>
+    </main>
+
+    <!-- SECTION 2: MOCK EXAMS -->
+    <section id="exam-view" class="exam-workspace hidden">
+      <div class="exam-selector-card">
+        <div class="almanac-strip" style="padding: 0; background: transparent;">
+          <div class="almanac-label">
+            <span>Chọn đề thi thử:</span>
+            <strong id="exam-progress-text">0/8 đề đã hoàn thành</strong>
+          </div>
+          <span class="part-badge">3 phần • Chuẩn cấu trúc mới</span>
+        </div>
+        <div id="exam-pills-grid" class="exam-grid-pills"></div>
+      </div>
+
+      <div id="exam-banner" class="exam-banner">
+        <div>
+          <p class="kicker" style="margin-bottom: 2px;">Đề kiểm tra cuối học kì 1 • Tin học 11</p>
+          <h2 id="active-exam-title" class="exam-part-title">Đề 1</h2>
+          <p style="margin: var(--space-xs) 0 0 0; color: var(--on-surface-variant); font-size: 0.92rem;">
+            Phần I (12 câu – 3,0đ) • Phần II (4 câu Đúng/Sai – 4,0đ) • Phần III (3 câu Tự luận – 3,0đ)
+          </p>
+        </div>
+        <div class="timer-box">
+          <span class="field-label" style="margin-right: var(--space-xs);">Đồng hồ 45 phút:</span>
+          <span id="timer-display" class="timer-readout">45:00</span>
+          <button type="button" id="timer-toggle-btn" class="btn btn-secondary" style="min-height: 38px; padding: var(--space-xs) var(--space-sm);" onclick="toggleExamTimer()">Bắt đầu</button>
+          <button type="button" class="btn btn-secondary" style="min-height: 38px; padding: var(--space-xs) var(--space-sm);" onclick="resetExamTimer()">Đặt lại</button>
+        </div>
+      </div>
+
+      <!-- Part I -->
+      <div class="exam-part-card">
+        <div class="exam-part-header">
+          <div>
+            <h3 class="exam-part-title">Phần I. Trắc nghiệm nhiều phương án lựa chọn</h3>
+            <p style="margin: 2px 0 0 0; color: var(--on-surface-variant); font-size: 0.9rem;">Chọn 1 phương án đúng nhất (A, B, C hoặc D) cho mỗi câu từ Câu 1 đến Câu 12.</p>
+          </div>
+          <span class="part-badge">3,0 điểm (0,25đ/câu)</span>
+        </div>
+        <div id="part1-questions-container" class="options-list" style="gap: var(--space-md);"></div>
+      </div>
+
+      <!-- Part II -->
+      <div class="exam-part-card">
+        <div class="exam-part-header">
+          <div>
+            <h3 class="exam-part-title">Phần II. Trắc nghiệm Đúng – Sai</h3>
+            <p style="margin: 2px 0 0 0; color: var(--on-surface-variant); font-size: 0.9rem;">Trong mỗi ý a), b), c), d) ở mỗi câu, chọn Đúng hoặc Sai. (1 ý đúng: 0,1đ • 2 ý: 0,25đ • 3 ý: 0,5đ • 4 ý: 1,0đ)</p>
+          </div>
+          <span class="part-badge">4,0 điểm (1,0đ/câu)</span>
+        </div>
+        <div id="part2-questions-container" class="options-list" style="gap: var(--space-md);"></div>
+      </div>
+
+      <!-- Submit Panel for Part I & II -->
+      <div id="exam-submit-panel" class="submit-panel">
+        <div class="submit-actions">
+          <div>
+            <strong id="exam-completion-status" style="font-size: 1.05rem;">Tiến độ làm bài: Phần I (0/12 câu) • Phần II (0/16 ý)</strong>
+            <div style="font-size: 0.9rem; margin-top: 2px;">Hoàn thành toàn bộ Phần I và Phần II rồi bấm Nộp bài để xem điểm và đáp án chi tiết.</div>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm);">
+            <button type="button" id="submit-exam-btn" class="btn btn-primary" onclick="submitExamParts()">Nộp bài Phần I &amp; II</button>
+            <button type="button" id="reset-exam-btn" class="btn btn-danger-outline hidden" onclick="resetCurrentExam(this)">Làm lại Phần I &amp; II</button>
+          </div>
+        </div>
+        <div id="exam-validation-msg" class="inline-alert hidden"></div>
+        <div id="exam-score-summary" class="score-cards hidden"></div>
+      </div>
+
+      <!-- Part III -->
+      <div class="exam-part-card">
+        <div class="exam-part-header">
+          <div>
+            <h3 class="exam-part-title">Phần III. Tự luận / Trả lời ngắn</h3>
+            <p style="margin: 2px 0 0 0; color: var(--on-surface-variant); font-size: 0.9rem;">Tự phác thảo câu trả lời hoặc bấm nút "Hiện đáp án gợi ý" ở từng câu để tự đối chiếu kiến thức trước khi thi.</p>
+          </div>
+          <span class="part-badge">3,0 điểm (1,0đ/câu)</span>
+        </div>
+        <div id="part3-questions-container" class="options-list" style="gap: var(--space-md);"></div>
+      </div>
+    </section>
+
+    <footer class="author-footer">Sổ tay điện tử ôn tập Tin học 11 • <strong>Tác giả: Thầy Thảo</strong></footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================================
+    // 1. DỮ LIỆU LÝ THUYẾT ĐẦY ĐỦ BÀI 1 – BÀI 16 (5 CHỦ ĐỀ)
+    // =========================================================================
+    var TOPICS = [
+      { id: 0, name: `Tất cả (16 bài)` },
+      { id: 1, name: `Chủ đề 1: Máy tính & Xã hội tri thức` },
+      { id: 2, name: `Chủ đề 2: Lưu trữ, Tìm kiếm & Trao đổi` },
+      { id: 3, name: `Chủ đề 3: Đạo đức, Pháp luật & Văn hoá số` },
+      { id: 4, name: `Chủ đề 4: Hệ Cơ sở dữ liệu` },
+      { id: 5, name: `Chủ đề 5: Hướng nghiệp` }
+    ];
+
+    var LESSONS = [
+      {
+        id: 1,
+        topicId: 1,
+        topicName: `Chủ đề 1: Máy tính và xã hội tri thức`,
+        title: `Bài 1: Hệ điều hành`,
+        sections: [
+          {
+            heading: `1. Chức năng và lịch sử phát triển của hệ điều hành máy tính cá nhân`,
+            html: `<p>Hệ điều hành (HĐH) nói chung có <strong>5 nhóm chức năng chính</strong>:</p>
+            <ul>
+              <li>Quản lí thiết bị (CPU, bộ nhớ, thiết bị ngoại vi).</li>
+              <li>Quản lí việc lưu trữ dữ liệu (quản lí tệp và thư mục).</li>
+              <li>Tổ chức thực hiện các chương trình, điều phối tài nguyên cho các tiến trình xử lí.</li>
+              <li>Cung cấp môi trường giao tiếp với người sử dụng.</li>
+              <li>Cung cấp một số tiện ích nâng cao hiệu quả sử dụng máy tính (định dạng đĩa, nén tệp, kiểm tra lỗi đĩa cứng, cấu hình kết nối mạng,…).</li>
+            </ul>
+            <p>Máy tính cá nhân hướng tới người dùng phổ thông nên tiêu chí quan trọng nhất là sự <strong>thân thiện, dễ sử dụng</strong>, thể hiện ở hai điểm: <strong>giao diện đồ hoạ</strong> (cửa sổ, biểu tượng, chuột) thay cho giao diện dòng lệnh (như DOS), và cơ chế <strong>plug &amp; play</strong> ('cắm vào là chạy') giúp tự động nhận biết thiết bị ngoại vi.</p>
+            <ul>
+              <li><strong>Hệ điều hành Windows (Microsoft):</strong> Windows 1 (1985) có giao diện đồ hoạ; Windows 3 (1990) hỗ trợ đa nhiệm; <strong>Windows 95 (1995)</strong> tích hợp hoàn chỉnh HĐH cùng nút Start, Taskbar và plug &amp; play; Windows XP (2001) hỗ trợ 64 bit; tiếp đến là Windows 7 (2009), Windows 8 (2012), Windows 10 (2015) và Windows 11 (2021).</li>
+              <li><strong>Hệ điều hành LINUX:</strong> Có nguồn gốc từ <strong>UNIX</strong> (đa nhiệm, đa người dùng). Do Linus Torvalds viết năm 1991, bản 1.0 công bố năm 1994 dưới dạng <strong>mã nguồn mở</strong>, khởi đầu trào lưu phần mềm nguồn mở. Các biến thể phổ biến: RedHat, Suse, Ubuntu; lõi LINUX còn dùng cho thiết bị nhúng và Android.</li>
+            </ul>`
+          },
+          {
+            heading: `2. Hệ điều hành cho thiết bị di động`,
+            html: `<p>Hai hệ điều hành di động phổ biến là <strong>iOS (Apple)</strong> và <strong>Android (Google)</strong>. Điểm khác biệt so với HĐH máy tính cá nhân:</p>
+            <ul>
+              <li>Giao diện đặc biệt thân thiện nhờ nhận dạng hành vi qua cảm biến, màn hình cảm ứng, thao tác chạm/vuốt.</li>
+              <li>Dễ dàng kết nối mạng di động và không dây (Wi-Fi, 3G/4G/5G, Bluetooth, NFC).</li>
+              <li>Tích hợp nhiều tiện ích hỗ trợ cá nhân (chụp ảnh, quay phim, định vị, theo dõi sức khoẻ,…).</li>
+            </ul>`
+          },
+          {
+            heading: `3. Quan hệ giữa hệ điều hành, phần cứng và phần mềm ứng dụng`,
+            html: `<p>Phần cứng là thiết bị xử lí thông tin; phần mềm ứng dụng phục vụ công việc cụ thể nhưng không tự điều khiển trực tiếp phần cứng mà gọi dịch vụ do hệ điều hành cung cấp. <strong>Hệ điều hành đóng vai trò trung gian</strong> điều phối tài nguyên để phần mềm ứng dụng khai thác hiệu quả phần cứng.</p>`
+          }
+        ],
+        keyTakeaway: [
+          `Hệ điều hành là môi trường trung gian giúp phần mềm ứng dụng khai thác hiệu quả phần cứng, gồm 5 nhóm chức năng cơ bản.`,
+          `Hai HĐH PC thông dụng nhất là Windows và macOS; LINUX (RedHat, Suse, Ubuntu) là HĐH nguồn mở có nguồn gốc từ UNIX.`,
+          `Hai HĐH di động phổ biến là iOS và Android.`
+        ]
+      },
+      {
+        id: 2,
+        topicId: 1,
+        topicName: `Chủ đề 1: Máy tính và xã hội tri thức`,
+        title: `Bài 2: Thực hành sử dụng hệ điều hành`,
+        sections: [
+          {
+            heading: `1. Giao tiếp và quản lí tệp/thư mục trên máy tính cá nhân`,
+            html: `<ul>
+              <li>Làm việc với cửa sổ, biểu tượng, thanh công việc (Taskbar), nút Start; trên Ubuntu có <strong>thanh trạng thái (Status bar)</strong> phía trên cho biết kết nối mạng, dung lượng pin, mức loa,…</li>
+              <li>Dùng File Explorer (Windows) hoặc trình quản lí tệp (Ubuntu) để tạo mới, đổi tên, xoá, di chuyển thư mục/tệp. Lưu ý: thao tác <strong>kéo thả tệp giữa hai thư mục trong cùng một ổ đĩa</strong> thực hiện di chuyển tệp sang thư mục mới.</li>
+            </ul>`
+          },
+          {
+            heading: `2. Tiện ích nâng cao hiệu quả sử dụng máy tính &amp; thiết bị di động`,
+            html: `<ul>
+              <li><strong>Tiện ích (Utility):</strong> Là phần mềm công cụ hỗ trợ nâng cao hiệu quả sử dụng máy tính (tính toán, chụp màn hình, gõ tiếng Việt Unikey, nén tệp, quét virus,…), có thể tích hợp sẵn hoặc cài đặt thêm.</li>
+              <li><strong>Trên ổ đĩa từ (HDD):</strong> Lưu tệp lớn vào các cung (sector) không liên tiếp gây <strong>phân mảnh dữ liệu</strong>, làm giảm tốc độ đọc/ghi. Hệ điều hành cung cấp tiện ích <strong>Kiểm tra đĩa (Check disk)</strong> để khắc phục lỗi và <strong>Hợp mảnh / Tối ưu hoá (Optimize / Defragment)</strong> để sắp xếp lại các liên cung liên tục nhau, tăng tốc độ truy cập.</li>
+              <li><strong>Trên thiết bị di động:</strong> Quản lí danh bạ (thêm, sửa, xoá, chia nhóm), đặt lịch – hẹn giờ – nhắc việc, và quản lí ứng dụng (xem, xoá ứng dụng không cần thiết).</li>
+            </ul>`
+          }
+        ],
+        keyTakeaway: [
+          `Tiện ích (utility) hỗ trợ nâng cao hiệu quả dùng máy; trên HDD có Check disk (sửa lỗi) và Optimize/Defragment (chống phân mảnh).`,
+          `Status bar trên Ubuntu hiển thị trạng thái kết nối mạng, pin, âm lượng.`
+        ]
+      },
+      {
+        id: 3,
+        topicId: 1,
+        topicName: `Chủ đề 1: Máy tính và xã hội tri thức`,
+        title: `Bài 3: Phần mềm nguồn mở và phần mềm chạy trên Internet`,
+        sections: [
+          {
+            heading: `1. Phân loại phần mềm và giấy phép nguồn mở GNU GPL`,
+            html: `<ul>
+              <li><strong>Phần mềm thương mại (commercial software):</strong> Để bán; thường ở dạng <strong>mã máy (nguồn đóng)</strong> nhằm bảo vệ ý tưởng và chống sửa đổi. Gồm phần mềm 'đặt hàng' (theo yêu cầu riêng) và 'đóng gói' (cho nhiều người).</li>
+              <li><strong>Phần mềm tự do (free software):</strong> Miễn phí, tự do sử dụng không cần xin phép, có thể là mã máy (như Acrobat Reader) hoặc mã nguồn.</li>
+              <li><strong>Phần mềm nguồn mở (open-source software):</strong> Cung cấp cả mã nguồn để người dùng tự sửa đổi, cải tiến, phân phối lại theo giấy phép (thường miễn phí, không bảo hành). Ví dụ: <strong>GIMP</strong> (xử lí ảnh thay Photoshop), Inkscape, MySQL, Ubuntu, bộ OpenOffice (Writer soạn thảo, Calc bảng tính, <strong>Impress</strong> trình chiếu).</li>
+              <li><strong>Giấy phép công cộng GNU GPL:</strong> Giấy phép phổ biến nhất cho phần mềm nguồn mở (GPL 3.0 năm 2007). Cho phép sao chép, phân phối, sửa đổi; miễn trừ trách nhiệm bảo hành cho tác giả; người sửa đổi phải công bố rõ phần đã thay đổi, công bố mã nguồn bản sửa đổi và mở tiếp theo GPL.</li>
+            </ul>`
+          },
+          {
+            heading: `2. So sánh phần mềm thương mại và phần mềm nguồn mở`,
+            html: `<div class="table-wrap"><table class="study-table">
+              <thead><tr><th>Yếu tố</th><th>Phần mềm thương mại (nguồn đóng)</th><th>Phần mềm nguồn mở</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Chi phí</strong></td><td>Mất chi phí mua phần mềm và phí chuyển giao.</td><td>Chỉ mất phí chuyển giao (nếu có).</td></tr>
+                <tr><td><strong>Hỗ trợ kĩ thuật</strong></td><td>Có hỗ trợ từ nhà cung cấp.</td><td>Không chính thức, có hỗ trợ từ cộng đồng.</td></tr>
+                <tr><td><strong>Tính minh bạch</strong></td><td>Khó kiểm soát những gì cài cắm bên trong.</td><td>Có thể kiểm soát được mã nguồn.</td></tr>
+                <tr><td><strong>Sự phụ thuộc</strong></td><td>Phụ thuộc nhà cung cấp về giải pháp và hỗ trợ.</td><td>Cộng đồng phát triển theo chuẩn chung, không phụ thuộc riêng ai.</td></tr>
+              </tbody>
+            </table></div>
+            <p>Lưu ý: Phần mềm nguồn mở không thay thế hoàn toàn phần mềm thương mại (đặc biệt với phần mềm đặt hàng cho nhu cầu riêng).</p>`
+          },
+          {
+            heading: `3. Phần mềm chạy trên Internet (trực tuyến)`,
+            html: `<p>Cho phép sử dụng trực tiếp qua Internet mà không cần cài đặt vào máy (ví dụ: Google Docs, Google Sheets, Google Slides). Ưu điểm: dùng ở bất cứ đâu có mạng, chi phí rẻ/miễn phí, dữ liệu lưu tự động trên đám mây.</p>`
+          }
+        ],
+        keyTakeaway: [
+          `Phần mềm thương mại chuyển giao dưới dạng mã máy (nguồn đóng); phần mềm nguồn mở cung cấp mã nguồn và thường theo giấy phép GNU GPL.`,
+          `Ví dụ nguồn mở hay gặp: GIMP (xử lí ảnh), OpenOffice Impress (trình chiếu), MySQL, Ubuntu.`
+        ]
+      },
+      {
+        id: 4,
+        topicId: 1,
+        topicName: `Chủ đề 1: Máy tính và xã hội tri thức`,
+        title: `Bài 4: Bên trong máy tính`,
+        sections: [
+          {
+            heading: `1. Các thiết bị gắn trên bảng mạch chính (Mainboard)`,
+            html: `<ul>
+              <li><strong>Bộ xử lí trung tâm (CPU):</strong> Thực hiện phép toán và điều khiển toàn bộ hoạt động theo chương trình. Hai thành phần cốt lõi bên trong CPU là <strong>Bộ số học và lôgic (ALU)</strong> và <strong>Bộ điều khiển (CU)</strong>, cùng thanh ghi (register) và bộ nhớ đệm (cache). Tốc độ CPU đo bằng <strong>tần số xung nhịp (GHz)</strong>; có thể có nhiều lõi (core).</li>
+              <li><strong>Bộ nhớ trong (RAM và ROM):</strong>
+                <ul>
+                  <li><strong>RAM (Random Access Memory):</strong> Cho phép đọc/ghi, lưu tạm thời khi chạy chương trình, mất dữ liệu khi tắt máy.</li>
+                  <li><strong>ROM (Read Only Memory):</strong> Chỉ đọc, không cần nguồn điện nuôi, chứa dữ liệu hệ thống cố định và chương trình khởi động máy.</li>
+                </ul>
+              </li>
+              <li><strong>Bộ nhớ ngoài:</strong> Đĩa cứng (HDD), ổ thể rắn (SSD), đĩa quang,… lưu lâu dài không cần nguồn nuôi (GB, TB). Tốc độ: <strong>SSD nhanh hơn nhiều so với HDD</strong>, và HDD nhanh hơn đĩa quang.</li>
+            </ul>`
+          },
+          {
+            heading: `2. Mạch lôgic và các phép toán lôgic cơ bản`,
+            html: `<p>CPU xử lí dữ liệu nhị phân (bit 0 và 1) dựa trên hoạt động của các mạch lôgic: <strong>AND (∧)</strong>, <strong>OR (∨)</strong>, <strong>NOT</strong> và <strong>XOR (⊕)</strong>. Mọi mạch lôgic đều xây dựng được từ cổng AND, OR, NOT. Phép AND chỉ ra 1 khi tất cả đầu vào bằng 1.</p>
+            <div class="table-wrap"><table class="study-table">
+              <thead><tr><th>x</th><th>y</th><th>x AND y (x ∧ y)</th><th>x OR y (x ∨ y)</th><th>NOT x</th><th>x XOR y (x ⊕ y)</th></tr></thead>
+              <tbody>
+                <tr><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td><td>0</td></tr>
+                <tr><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td><td>1</td></tr>
+                <tr><td>0</td><td>1</td><td>0</td><td>1</td><td>1</td><td>1</td></tr>
+                <tr><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td></tr>
+              </tbody>
+            </table></div>
+            <p>Trong phép cộng hai số 1 bit (x + y = zt): số nhớ z = x ∧ y và kết quả t = x ⊕ y.</p>`
+          }
+        ],
+        keyTakeaway: [
+          `Hai thành phần cốt lõi của CPU là ALU (tính toán) và CU (điều khiển); tốc độ đo bằng GHz.`,
+          `ROM là bộ nhớ trong chỉ đọc, không mất dữ liệu khi tắt máy, chứa chương trình khởi động; RAM mất dữ liệu khi tắt nguồn.`,
+          `Cổng AND chỉ cho đầu ra 1 khi tất cả đầu vào đều bằng 1.`
+        ]
+      },
+      {
+        id: 5,
+        topicId: 1,
+        topicName: `Chủ đề 1: Máy tính và xã hội tri thức`,
+        title: `Bài 5: Kết nối máy tính với các thiết bị số`,
+        sections: [
+          {
+            heading: `1. Thiết bị vào – ra thông dụng và thông số kĩ thuật`,
+            html: `<ul>
+              <li><strong>Bàn phím &amp; Chuột (Thiết bị vào):</strong> Chuột có thông số phương thức kết nối và độ phân giải <strong>dpi (dots per inch)</strong>; điều chỉnh tốc độ/dpi giúp thay đổi tỉ lệ giữa khoảng cách di chuyển con trỏ trên màn hình với khoảng cách di chuyển chuột trên mặt bàn.</li>
+              <li><strong>Màn hình (Thiết bị ra):</strong> Kích thước đường chéo (inch), độ phân giải (VGA 640×480, Full HD 1920×1080), khả năng thể hiện màu (24 bit ~ 16,7 triệu màu), tần số quét (50–100 Hz) và thời gian phản hồi (ms).</li>
+              <li><strong>Máy in (Thiết bị ra):</strong> Máy in kim (hoá đơn nhiều liên), <strong>máy in laser</strong> (tia laser + mực bột, sắc nét, tốc độ cao), <strong>máy in phun</strong> (phun hạt mực màu siêu nhỏ, hợp in ảnh màu), máy in nhiệt (giấy cảm ứng nhiệt in hoá đơn bán hàng). Khi kết nối lần đầu cần cài <strong>trình điều khiển (Driver)</strong> để HĐH nhận diện và điều khiển chính xác chức năng đặc thù của máy in.</li>
+            </ul>`
+          },
+          {
+            heading: `2. Các cổng kết nối và kết nối không dây`,
+            html: `<ul>
+              <li><strong>VGA:</strong> Tín hiệu tương tự, truyền hình ảnh. <strong>HDMI:</strong> Tín hiệu số, truyền đồng thời hình ảnh độ phân giải cao và âm thanh.</li>
+              <li><strong>USB (Universal Serial Bus):</strong> Chuẩn truyền dữ liệu tuần tự đa năng, tốc độ cao, hỗ trợ plug &amp; play nên thay thế các cổng cũ (COM, Parallel, PS/2).</li>
+              <li><strong>Cổng mạng &amp; Bluetooth:</strong> Bluetooth truyền tệp/âm thanh tầm gần (dưới 10 m), cần ghép đôi (pairing) trước khi dùng.</li>
+            </ul>`
+          }
+        ],
+        keyTakeaway: [
+          `Cần cài Driver để hệ điều hành nhận diện và điều khiển chính xác máy in.`,
+          `Máy in laser dùng tia laser + mực bột (nhanh, sắc nét); máy in phun hợp in ảnh màu; USB là chuẩn tuần tự đa năng hỗ trợ plug & play.`
+        ]
+      },
+      {
+        id: 6,
+        topicId: 2,
+        topicName: `Chủ đề 2: Tổ chức lưu trữ, tìm kiếm và trao đổi thông tin`,
+        title: `Bài 6: Lưu trữ và chia sẻ tệp tin trên Internet`,
+        sections: [
+          {
+            heading: `1. Dịch vụ lưu trữ đám mây và ưu/hạn chế`,
+            html: `<p>Cung cấp 'ổ đĩa trực tuyến' (Google Drive, OneDrive, iCloud, Dropbox) để khắc phục giới hạn bộ nhớ cục bộ.</p>
+            <ul>
+              <li><strong>Ưu điểm nổi bật so với lưu trữ cục bộ:</strong> Dữ liệu lưu trên máy chủ Internet, giúp truy cập mọi lúc mọi nơi qua mạng, dễ chia sẻ và tránh rủi ro hỏng ổ cứng cá nhân.</li>
+              <li><strong>Vì sao cần đăng kí tài khoản cá nhân:</strong> Để nhà cung cấp cấp không gian lưu trữ riêng, xác thực danh tính và bảo mật dữ liệu cá nhân.</li>
+              <li><strong>Hạn chế chính:</strong> Phụ thuộc kết nối Internet và có nguy cơ lộ thông tin nếu đặt mật khẩu yếu hoặc chia sẻ nhầm quyền.</li>
+            </ul>`
+          },
+          {
+            heading: `2. Ba chế độ phân quyền chia sẻ`,
+            html: `<ul>
+              <li><strong>Người xem (Viewer):</strong> Chỉ được xem/tải (nếu cho phép).</li>
+              <li><strong>Người nhận xét (Commenter):</strong> Xem và viết nhận xét góp ý.</li>
+              <li><strong>Người chỉnh sửa (Editor):</strong> Quyền cao nhất – xem, chỉnh sửa nội dung, tạo mới, tải tệp lên, đổi tên hoặc xoá tệp trong thư mục được chia sẻ. Chủ sở hữu có thể thay đổi hoặc huỷ chia sẻ bất cứ lúc nào.</li>
+            </ul>`
+          }
+        ],
+        keyTakeaway: [
+          `Lưu trữ trực tuyến giúp truy cập mọi lúc mọi nơi qua Internet nhưng phụ thuộc đường truyền mạng và cần bảo mật tài khoản.`,
+          `Quyền 'Người chỉnh sửa' (Editor) cho phép xem, sửa, tạo mới, tải lên hoặc xoá tệp.`
+        ]
+      },
+      {
+        id: 7,
+        topicId: 2,
+        topicName: `Chủ đề 2: Tổ chức lưu trữ, tìm kiếm và trao đổi thông tin`,
+        title: `Bài 7: Thực hành tìm kiếm thông tin trên Internet`,
+        sections: [
+          {
+            heading: `1. Phương thức tìm kiếm và phân loại kết quả`,
+            html: `<ul>
+              <li><strong>Tìm kiếm bằng từ khoá</strong> hoặc <strong>tìm kiếm bằng giọng nói</strong> (biểu tượng micro – trên PC bắt buộc phải có thiết bị ngoại vi <strong>Micro</strong>). Khi tìm bằng giọng nói, cần kiểm tra lại dòng từ khoá máy tự điền để chắc chắn máy nhận dạng đúng phát âm và nội dung muốn tìm.</li>
+              <li><strong>Phân loại kết quả trên Google:</strong> Các thẻ phổ biến gồm <strong>Tất cả, Hình ảnh, Video, Tin tức, Thêm</strong>.</li>
+              <li>Lập bảng so sánh các máy tìm kiếm (Google, Bing, Yahoo) giúp đánh giá tính năng và chọn công cụ phù hợp nhất cho nhu cầu.</li>
+            </ul>`
+          },
+          {
+            heading: `2. Toán tử thu hẹp phạm vi tìm kiếm`,
+            html: `<ul>
+              <li>Đặt cụm từ khoá trong dấu ngoặc kép <strong>"..."</strong>: Thu hẹp phạm vi, chỉ hiển thị các trang chứa chính xác nguyên văn cụm từ theo đúng thứ tự.</li>
+              <li>Chỉ định định dạng tệp với cú pháp <strong>filetype:pdf</strong> (hoặc docx, pptx,…).</li>
+              <li>Nếu kết quả chưa như ý: điều chỉnh từ khoá cụ thể hơn hoặc bổ sung toán tử rồi tìm lại.</li>
+            </ul>`
+          }
+        ],
+        keyTakeaway: [
+          `Cú pháp filetype:pdf giới hạn kết quả là tệp PDF; dấu ngoặc kép (" ") tìm chính xác nguyên văn cụm từ.`,
+          `Tìm bằng giọng nói cần Micro và nên kiểm tra lại từ khoá máy nhận dạng.`
+        ]
+      },
+      {
+        id: 8,
+        topicId: 2,
+        topicName: `Chủ đề 2: Tổ chức lưu trữ, tìm kiếm và trao đổi thông tin`,
+        title: `Bài 8: Thực hành nâng cao sử dụng thư điện tử và mạng xã hội`,
+        sections: [
+          {
+            heading: `1. Đánh dấu và phân loại thư điện tử (Gmail)`,
+            html: `<ul>
+              <li><strong>Thư quan trọng:</strong> Gmail tự động đánh dấu bằng <strong>dấu quan trọng màu vàng</strong> (dựa vào người gửi, tần suất gửi/trả lời, từ khoá thường đọc, thư gắn sao hoặc lưu trữ/xoá trước đó). Tìm nhanh bằng từ khoá <code>is:important</code>.</li>
+              <li><strong>Nhãn (Label) khác Thư mục (Folder):</strong> Một thư chỉ nằm trong 1 thư mục, nhưng một thư trong Gmail có thể gắn <strong>nhiều Nhãn khác nhau cùng lúc</strong> theo chủ đề (Học tập, Gia đình,…). Lưu ý: khi xoá một bức thư từ bên trong một Nhãn, <strong>thư đó bị xoá khỏi mọi nhãn đính kèm và Hộp thư đến</strong> (chuyển vào Thùng rác).</li>
+            </ul>`
+          },
+          {
+            heading: `2. Bảo mật và quyền riêng tư trên mạng xã hội (Facebook)`,
+            html: `<ul>
+              <li>Thiết lập quyền riêng tư bài viết: Công khai, Bạn bè, Bạn bè ngoại trừ…, Bạn bè cụ thể, Chỉ mình tôi.</li>
+              <li>Cài đặt <strong>Trang cá nhân và gắn thẻ</strong>: Tính năng <strong>Xem lại thẻ (Review tags)</strong> cho phép xét duyệt bài viết gắn thẻ mình trước khi hiển thị trên trang cá nhân.</li>
+              <li>Tính năng <strong>Chế độ xem (View As)</strong> giúp biết trang cá nhân của mình hiển thị thế nào với người lạ hoặc một người cụ thể để điều chỉnh quyền riêng tư phù hợp.</li>
+            </ul>`
+          }
+        ],
+        keyTakeaway: [
+          `Gmail dùng dấu màu vàng cho thư quan trọng (tìm nhanh: is:important); một thư có thể gắn nhiều Nhãn, xoá trong Nhãn là xoá khỏi mọi nơi.`,
+          `Facebook có 'Xem lại thẻ' (duyệt bài gắn thẻ) và 'Chế độ xem' (View As) để kiểm tra hiển thị với người khác.`
+        ]
+      },
+      {
+        id: 9,
+        topicId: 3,
+        topicName: `Chủ đề 3: Đạo đức, pháp luật và văn hoá trong môi trường số`,
+        title: `Bài 9: Giao tiếp an toàn trên Internet`,
+        sections: [
+          {
+            heading: `1. Nhận biết và 3 nguyên tắc phòng tránh lừa đảo trên không gian số`,
+            html: `<p>Kẻ lừa đảo thường lợi dụng tâm lí khẩn cấp, tham lợi (giá rẻ bất thường, trúng thưởng) hoặc sợ hãi (giả mạo công an/ngân hàng/người thân kẹt tiền) để đòi chuyển khoản trước hoặc lấy mã OTP, thông tin thẻ.</p>
+            <ul>
+              <li><strong>Nguyên tắc 1 – Hãy chậm lại:</strong> Không vội vàng làm theo yêu cầu thúc ép, khẩn cấp; bình tĩnh đặt câu hỏi và tham khảo ý kiến người tin cậy.</li>
+              <li><strong>Nguyên tắc 2 – Kiểm tra ngay:</strong> Tự tra cứu số điện thoại, trang web chính thức của cơ quan/tổ chức để xác minh trực tiếp; kiểm tra kĩ đường dẫn và lỗi chính tả website.</li>
+              <li><strong>Nguyên tắc 3 – Dừng lại, không gửi:</strong> Không chuyển tiền, không trả phí trước, không cung cấp mật khẩu, mã OTP hay thông tin thẻ khi chưa xác minh rõ ràng.</li>
+            </ul>`
+          },
+          {
+            heading: `2. Bộ Quy tắc ứng xử trên mạng xã hội (Quyết định 874/QĐ-BTTTT)`,
+            html: `<ul>
+              <li><strong>Quy tắc tôn trọng, tuân thủ pháp luật:</strong> Tuân thủ pháp luật Việt Nam, tôn trọng quyền và lợi ích hợp pháp của tổ chức, cá nhân.</li>
+              <li><strong>Quy tắc lành mạnh:</strong> Hành vi, ứng xử phù hợp với giá trị đạo đức, văn hoá truyền thống tốt đẹp của dân tộc.</li>
+              <li><strong>Quy tắc an toàn, bảo mật thông tin:</strong> Tuân thủ quy định bảo vệ an toàn, bảo mật thông tin cá nhân và tổ chức.</li>
+              <li><strong>Quy tắc trách nhiệm:</strong> Chịu trách nhiệm về hành vi, ứng xử trên mạng; phối hợp với cơ quan chức năng khi có yêu cầu.</li>
+            </ul>
+            <p><strong>NÊN:</strong> tìm hiểu điều khoản, chia sẻ thông tin chính thống/tích cực, bảo vệ thông tin cá nhân. <strong>KHÔNG NÊN:</strong> dùng lời lẽ thù hận/phản cảm, tung tin giả, xúc phạm danh dự người khác.</p>`
+          }
+        ],
+        keyTakeaway: [
+          `3 nguyên tắc phòng tránh lừa đảo: (1) Hãy chậm lại; (2) Kiểm tra ngay; (3) Dừng lại, không gửi.`,
+          `4 quy tắc ứng xử MXH: Tôn trọng – Tuân thủ pháp luật; Lành mạnh; An toàn – Bảo mật thông tin; Trách nhiệm.`
+        ]
+      },
+      {
+        id: 10,
+        topicId: 4,
+        topicName: `Chủ đề 4: Giới thiệu các hệ cơ sở dữ liệu`,
+        title: `Bài 10: Lưu trữ dữ liệu và khai thác thông tin phục vụ quản lí`,
+        sections: [
+          {
+            heading: `1. Ba hoạt động cốt lõi trong bài toán quản lí`,
+            html: `<ul>
+              <li><strong>Cập nhật dữ liệu:</strong> Thêm mới, xoá và chỉnh sửa dữ liệu để phản ánh đúng thực tế và khắc phục sai sót (ví dụ: nhập điểm mới chấm, sửa họ tên gõ sai).</li>
+              <li><strong>Truy xuất dữ liệu:</strong> Tìm kiếm, sắp xếp, lọc hoặc ghép nối dữ liệu theo tiêu chí xác định (ví dụ: lọc danh sách học sinh điểm từ 8,0 trở lên).</li>
+              <li><strong>Khai thác thông tin:</strong> Phân tích, thống kê, tính toán từ dữ liệu lưu trữ để phục vụ đánh giá và ra quyết định (ví dụ: thống kê số lượng và tỉ lệ % Giỏi, Khá, Trung bình; doanh thu theo ngày/giờ cao điểm).</li>
+            </ul>`
+          },
+          {
+            heading: `2. Thu thập dữ liệu tự động`,
+            html: `<p>Nhờ công nghệ số và IoT (đầu đọc mã vạch tại siêu thị, vòi bơm xăng điện tử, công tơ điện tử), dữ liệu được thu thập tự động giúp:</p>
+            <ul>
+              <li>Giảm công sức nhập liệu thủ công, nhanh và chính xác hơn.</li>
+              <li>Cung cấp khối lượng dữ liệu lớn, kịp thời phục vụ phân tích và ra quyết định.</li>
+            </ul>`
+          }
+        ],
+        keyTakeaway: [
+          `Phân biệt rõ: Cập nhật (thêm/sửa/xoá), Truy xuất (tìm kiếm/lọc/sắp xếp), Khai thác thông tin (phân tích/thống kê ra quyết định).`,
+          `Thu thập dữ liệu tự động giúp giảm sai sót thủ công và cung cấp dữ liệu lớn kịp thời.`
+        ]
+      },
+      {
+        id: 11,
+        topicId: 4,
+        topicName: `Chủ đề 4: Giới thiệu các hệ cơ sở dữ liệu`,
+        title: `Bài 11: Cơ sở dữ liệu`,
+        sections: [
+          {
+            heading: `1. Yêu cầu tổ chức lưu trữ dữ liệu khoa học`,
+            html: `<p>Khắc phục hai hạn chế lớn của lưu trữ thủ công / tệp văn bản rời rạc: (1) Dư thừa dữ liệu lặp lại gây mất nhất quán khi cập nhật; (2) Sự phụ thuộc giữa chương trình và dữ liệu (đổi cấu trúc tệp phải sửa lại mã nguồn phần mềm).</p>`
+          },
+          {
+            heading: `2. Khái niệm và 6 thuộc tính cơ bản của CSDL`,
+            html: `<p><strong>Cơ sở dữ liệu (CSDL)</strong> là một tập hợp dữ liệu có liên quan với nhau, được lưu trữ một cách có tổ chức trên hệ thống máy tính.</p>
+            <ul>
+              <li><strong>Tính cấu trúc:</strong> Lưu theo cấu trúc xác định (dạng bảng gồm hàng và cột, kiểu dữ liệu rõ ràng).</li>
+              <li><strong>Tính không dư thừa:</strong> Hạn chế tối đa lưu trùng lặp dữ liệu có thể suy ra/tính toán từ dữ liệu khác (ví dụ: không lưu cứng cột Điểm trung bình mà tính từ các điểm thành phần).</li>
+              <li><strong>Tính độc lập dữ liệu:</strong> Phần mềm ứng dụng không cần viết lại/sửa đổi khi thay đổi cách thức tổ chức, lưu trữ dữ liệu.</li>
+              <li><strong>Tính toàn vẹn:</strong> Giá trị dữ liệu phải thoả mãn ràng buộc thực tế (điểm 0–10, lương &gt; 0, ngày trả ≥ ngày mượn).</li>
+              <li><strong>Tính nhất quán:</strong> Dữ liệu luôn đúng đắn sau cập nhật, kể cả khi gặp sự cố giữa chừng (ví dụ giao dịch chuyển khoản: trừ tiền bên gửi phải đi kèm cộng tiền bên nhận).</li>
+              <li><strong>Tính bảo mật và an toàn:</strong> Ngăn chặn truy xuất trái phép và có khả năng khôi phục khi có sự cố.</li>
+            </ul>`
+          }
+        ],
+        keyTakeaway: [
+          `CSDL là tập hợp dữ liệu có liên quan được lưu trữ có tổ chức trên hệ thống máy tính.`,
+          `6 thuộc tính: Cấu trúc, Không dư thừa, Độc lập dữ liệu, Toàn vẹn, Nhất quán, Bảo mật & an toàn.`
+        ]
+      },
+      {
+        id: 12,
+        topicId: 4,
+        topicName: `Chủ đề 4: Giới thiệu các hệ cơ sở dữ liệu`,
+        title: `Bài 12: Hệ quản trị cơ sở dữ liệu và hệ cơ sở dữ liệu`,
+        sections: [
+          {
+            heading: `1. Hệ QTCSDL và 4 nhóm chức năng`,
+            html: `<p><strong>Hệ QTCSDL (DBMS)</strong> là phần mềm cung cấp phương thức lưu trữ, cập nhật, truy xuất, bảo mật dữ liệu và giao diện lập trình (Oracle, MySQL, SQL Server, DB2, PostgreSQL, SQLite,…). Gồm 4 nhóm chức năng:</p>
+            <ul>
+              <li><strong>Định nghĩa dữ liệu:</strong> Khai báo CSDL, tạo/sửa cấu trúc bảng và cài đặt ràng buộc toàn vẹn.</li>
+              <li><strong>Cập nhật và truy xuất dữ liệu:</strong> Thêm, xoá, sửa và tìm kiếm, lọc theo tiêu chí.</li>
+              <li><strong>Bảo mật, an toàn CSDL:</strong> Kiểm soát quyền truy cập, <strong>kiểm soát giao dịch khi nhiều người truy cập đồng thời (tránh tranh chấp dữ liệu)</strong>, sao lưu dự phòng (backup) và khôi phục.</li>
+              <li><strong>Giao diện lập trình ứng dụng (API):</strong> Cung cấp công cụ để nhà phát triển gửi truy vấn từ phần mềm ứng dụng tới CSDL.</li>
+            </ul>`
+          },
+          {
+            heading: `2. Phân biệt Hệ QTCSDL và Hệ CSDL`,
+            html: `<p><strong>Hệ CSDL</strong> là hệ thống gồm <strong>3 thành phần</strong>: (1) Cơ sở dữ liệu (CSDL), (2) Hệ quản trị CSDL (Hệ QTCSDL) và (3) Các phần mềm ứng dụng CSDL. Như vậy, Hệ QTCSDL chỉ là một phần mềm cốt lõi nằm bên trong Hệ CSDL.</p>`
+          },
+          {
+            heading: `3. So sánh Hệ CSDL tập trung và Hệ CSDL phân tán`,
+            html: `<div class="table-wrap"><table class="study-table">
+              <thead><tr><th>Tiêu chí</th><th>Hệ CSDL tập trung</th><th>Hệ CSDL phân tán</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Nơi lưu trữ</strong></td><td>Trên một máy tính duy nhất.</td><td>Phân tán trên nhiều trạm (máy tính) khác nhau của mạng.</td></tr>
+                <tr><td><strong>Ưu điểm</strong></td><td>Thiết kế đơn giản hơn, dễ đảm bảo tính nhất quán và bảo mật.</td><td>Dễ mở rộng trạm; tính sẵn sàng &amp; tin cậy cao; tối ưu tốc độ truy xuất cục bộ, giảm tải đường truyền diện rộng.</td></tr>
+                <tr><td><strong>Hạn chế</strong></td><td>Khó đáp ứng tốt khi tổ chức phân tán nhiều địa lí.</td><td>Triển khai phức tạp, khó đảm bảo nhất quán và bảo mật, chi phí cao.</td></tr>
+              </tbody>
+            </table></div>`
+          }
+        ],
+        keyTakeaway: [
+          `Hệ CSDL = CSDL + Hệ QTCSDL + Phần mềm ứng dụng CSDL.`,
+          `4 nhóm chức năng Hệ QTCSDL: Định nghĩa; Cập nhật & truy xuất; Bảo mật & an toàn (gồm kiểm soát tranh chấp đồng thời); Giao diện lập trình ứng dụng.`
+        ]
+      },
+      {
+        id: 13,
+        topicId: 4,
+        topicName: `Chủ đề 4: Giới thiệu các hệ cơ sở dữ liệu`,
+        title: `Bài 13: Cơ sở dữ liệu quan hệ`,
+        sections: [
+          {
+            heading: `1. Khái niệm bảng, bản ghi và trường`,
+            html: `<p>Mô hình CSDL quan hệ (Edgar Frank Codd, 1970) lưu dữ liệu dưới dạng các bảng có quan hệ với nhau nhằm tránh lặp lại dữ liệu và đảm bảo nhất quán.</p>
+            <ul>
+              <li><strong>Bản ghi (record):</strong> Mỗi hàng của bảng (thông tin về một đối tượng cụ thể).</li>
+              <li><strong>Trường (field):</strong> Mỗi cột của bảng (thuộc tính của đối tượng). Mỗi trường phải có một kiểu dữ liệu xác định để tiết kiệm dung lượng và kiểm soát tính đúng đắn khi nhập (ví dụ: điểm thi chọn kiểu số thực, không chọn kiểu logic; ngày sinh chọn kiểu DATE).</li>
+            </ul>`
+          },
+          {
+            heading: `2. Khoá chính, khoá ngoài và liên kết dữ liệu (Join)`,
+            html: `<ul>
+              <li><strong>Khoá (key) và Khoá chính (primary key):</strong> Khoá là một hoặc nhóm trường có giá trị không trùng nhau tại mọi bản ghi, xác định duy nhất một bản ghi (như Số báo danh, Mã phiếu khám, Mã khách hàng; không chọn Họ tên vì dễ trùng). Một bảng chọn một khoá làm khoá chính.</li>
+              <li><strong>Khoá ngoài (foreign key):</strong> Trường (hoặc nhóm trường) k của bảng A làm khoá chính ở bảng B thì k là khoá ngoài của bảng A, dùng tạo liên kết giữa A và B.</li>
+              <li><strong>Liên kết dữ liệu (Join):</strong> Dùng khoá ngoài để ghép nối dữ liệu từ nhiều bảng thành kết quả đầy đủ thông tin.</li>
+            </ul>`
+          }
+        ],
+        keyTakeaway: [
+          `Hàng = Bản ghi (record); Cột = Trường (field). Khai báo đúng kiểu dữ liệu giúp tiết kiệm bộ nhớ và kiểm soát dữ liệu nhập.`,
+          `Khoá chính xác định duy nhất bản ghi; khoá ngoài là khoá chính của bảng khác dùng để liên kết (Join) bảng.`
+        ]
+      },
+      {
+        id: 14,
+        topicId: 4,
+        topicName: `Chủ đề 4: Giới thiệu các hệ cơ sở dữ liệu`,
+        title: `Bài 14: SQL – Ngôn ngữ truy vấn có cấu trúc`,
+        sections: [
+          {
+            heading: `1. Đặc điểm và 3 thành phần của SQL`,
+            html: `<p>SQL là ngôn ngữ truy vấn tiêu chuẩn cho hệ QTCSDL quan hệ. Lợi ích lớn nhất là người dùng chỉ cần mô tả 'muốn làm/lấy gì', hệ QTCSDL sẽ tự động thực hiện.</p>
+            <div class="table-wrap"><table class="study-table">
+              <thead><tr><th>Thành phần</th><th>Câu lệnh tiêu biểu</th><th>Ý nghĩa</th></tr></thead>
+              <tbody>
+                <tr><td><strong>DDL</strong> (Định nghĩa)</td><td><code>CREATE DATABASE</code>, <code>CREATE TABLE</code>, <code>ALTER TABLE</code>, <code>PRIMARY KEY</code>, <code>FOREIGN KEY</code></td><td>Tạo/sửa cấu trúc CSDL, bảng, khai báo khoá chính &amp; khoá ngoài.</td></tr>
+                <tr><td><strong>DML</strong> (Truy xuất)</td><td><code>SELECT ... FROM ... WHERE ... ORDER BY ...</code> / <code>INNER JOIN ... ON ...</code></td><td>Chọn trường, ghép bảng, lọc điều kiện và sắp xếp.</td></tr>
+                <tr><td><strong>DML</strong> (Cập nhật)</td><td><code>INSERT INTO ... VALUES ...</code>; <code>UPDATE ... SET ... WHERE ...</code>; <code>DELETE FROM ... WHERE ...</code></td><td>Thêm dòng, cập nhật giá trị, xoá dòng (lưu ý: quên <code>WHERE</code> sẽ tác động lên toàn bộ các dòng trong bảng!).</td></tr>
+                <tr><td><strong>DCL</strong> (Kiểm soát)</td><td><code>GRANT ... ON ... TO ...</code>; <code>REVOKE ... ON ... FROM ...</code></td><td>Cấp quyền hoặc thu hồi quyền truy cập cho người dùng.</td></tr>
+              </tbody>
+            </table></div>`
+          },
+          {
+            heading: `2. Kiểu dữ liệu SQL &amp; Ví dụ truy vấn`,
+            html: `<p>Kiểu dữ liệu phổ biến: <code>CHAR(n)</code> (xâu độ dài cố định), <code>VARCHAR(n)</code> (xâu độ dài thay đổi), <code>BOOLEAN</code> (logic), <code>INT</code> (số nguyên), <code>REAL</code> (số thực), <code>DATE</code>, <code>TIME</code>.</p>
+            <div class="code-box">SELECT bannhac.TenBN, nhacsi.TenNS
+FROM bannhac INNER JOIN nhacsi ON bannhac.Aid = nhacsi.Aid
+WHERE bannhac.Aid = 1
+ORDER BY TenBN;</div>`
+          }
+        ],
+        keyTakeaway: [
+          `DDL: CREATE/ALTER; DML: SELECT/INSERT/UPDATE/DELETE; DCL: GRANT/REVOKE.`,
+          `Thứ tự chuẩn câu SELECT: SELECT -> FROM -> WHERE -> ORDER BY. Lưu ý CHAR(n) cố định còn VARCHAR(n) thay đổi độ dài.`
+        ]
+      },
+      {
+        id: 15,
+        topicId: 4,
+        topicName: `Chủ đề 4: Giới thiệu các hệ cơ sở dữ liệu`,
+        title: `Bài 15: Bảo mật và an toàn hệ cơ sở dữ liệu`,
+        sections: [
+          {
+            heading: `1. Chính sách bảo mật hệ CSDL (4 thành phần)`,
+            html: `<ul>
+              <li>Quy định về ý thức và trách nhiệm của người dùng với tài khoản và dữ liệu (kể cả khi đã phân quyền kĩ thuật chặt chẽ).</li>
+              <li>Đảm bảo an ninh mạng cho phần cứng và phần mềm chống tấn công.</li>
+              <li>Phân nhóm người dùng và phân quyền truy cập (ví dụ: guest chỉ có <code>SELECT</code>; admin có toàn quyền; thu hồi ngay tài khoản khi nhân sự nghỉ việc).</li>
+              <li>Giám sát trạng thái hệ thống, ghi <strong>biên bản hoạt động (log file)</strong> để truy vết thời điểm/tài khoản và lên kế hoạch xử lí sự cố.</li>
+            </ul>`
+          },
+          {
+            heading: `2. Giải pháp bảo đảm an toàn dữ liệu`,
+            html: `<ul>
+              <li>Đảm bảo hệ thống cấp điện đủ công suất, kiểm tra tránh quá tải và trang bị <strong>bộ lưu điện (UPS)</strong> / máy phát điện dự phòng khi mất điện đột ngột.</li>
+              <li>Quản lí vòng đời và thay thế kịp thời thiết bị lưu trữ trước khi hư hỏng.</li>
+              <li>Thực hiện <strong>sao lưu dự phòng (backup)</strong> định kì (lưu hai phiên bản trên thiết bị dự phòng) để khôi phục dữ liệu gần nhất khi có sự cố.</li>
+            </ul>`
+          }
+        ],
+        keyTakeaway: [
+          `Bảo mật gồm 4 yếu tố: ý thức người dùng, an ninh mạng, phân quyền truy cập, giám sát log file.`,
+          `An toàn dữ liệu gồm: nguồn điện/UPS, kiểm tra vòng đời ổ đĩa, sao lưu dự phòng (backup) định kì.`
+        ]
+      },
+      {
+        id: 16,
+        topicId: 5,
+        topicName: `Chủ đề 5: Hướng nghiệp với tin học`,
+        title: `Bài 16: Công việc quản trị cơ sở dữ liệu`,
+        sections: [
+          {
+            heading: `1. Bốn nhiệm vụ chính của Nhà quản trị CSDL (DBA)`,
+            html: `<p>Vai trò quan trọng nhất của DBA là đảm bảo CSDL của tổ chức luôn <strong>thông suốt, an toàn, sẵn sàng và hoạt động hiệu quả cao</strong> qua 4 nhiệm vụ:</p>
+            <ul>
+              <li>Cài đặt, cập nhật và nâng cấp các hệ QTCSDL.</li>
+              <li>Tham gia tạo lập và điều chỉnh cấu trúc CSDL, lập hồ sơ bảo trì.</li>
+              <li>Thường xuyên theo dõi và đảm bảo tài nguyên (năng lực tính toán, dung lượng lưu trữ, đường truyền) do dữ liệu và mức khai thác tăng trưởng theo thời gian, tránh nghẽn hoặc sập hệ thống.</li>
+              <li>Đảm bảo an toàn, bảo mật dữ liệu: phân quyền truy cập, sao lưu dự phòng định kì, giám sát và xử lí sớm sự cố.</li>
+            </ul>`
+          },
+          {
+            heading: `2. Phẩm chất, năng lực và cơ hội việc làm`,
+            html: `<ul>
+              <li><strong>Kiến thức, kĩ năng:</strong> Hiểu biết sâu về CSDL, thiết kế CSDL, thành thạo hệ QTCSDL và ngôn ngữ SQL, kiến thức về hệ điều hành và mạng máy tính.</li>
+              <li><strong>Phẩm chất sống còn:</strong> <strong>Cẩn thận, tỉ mỉ</strong> (vì một thao tác sai nhỏ như xoá nhầm bảng, phân quyền nhầm hay quên backup có thể gây mất dữ liệu nghiêm trọng), kiên trì, có kĩ năng phân tích, ham học hỏi.</li>
+              <li><strong>Cơ hội việc làm:</strong> Chuyên ngành Hệ thống thông tin, Công nghệ phần mềm, Tin học quản lí. Quá trình <strong>Chuyển đổi số</strong> thúc đẩy nhu cầu tuyển dụng DBA rất lớn tại ngân hàng, tài chính, thương mại điện tử, cơ quan nhà nước và công ti tin học.</li>
+            </ul>`
+          }
+        ],
+        keyTakeaway: [
+          `4 nhiệm vụ DBA: Cài/nâng cấp Hệ QTCSDL; Tạo/điều chỉnh CSDL; Đảm bảo tài nguyên; Đảm bảo an toàn, bảo mật & sao lưu.`,
+          `Phẩm chất cần thiết: cẩn thận, tỉ mỉ, kiên trì, phân tích tốt. Chuyển đổi số thúc đẩy nhu cầu tuyển dụng DBA tăng mạnh.`
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 2. NGÂN HÀNG CÂU HỎI & CẤU TRÚC 8 ĐỀ THI THỬ (ĐỀ 1 – ĐỀ 8)
+    // =========================================================================
+    var MCQ_BANK = {
+      // Pool A (Đề 1 & Đề 3)
+      A1: {
+        q: `Hệ điều hành của máy tính nói chung đảm nhận bao nhiêu nhóm chức năng cơ bản?`,
+        opts: [`3 nhóm.`, `4 nhóm.`, `5 nhóm.`, `6 nhóm.`],
+        ans: 2,
+        exp: `Bài 1: Hệ điều hành đảm nhận 5 nhóm chức năng chính (quản lí thiết bị, quản lí lưu trữ, thực hiện chương trình, giao tiếp người dùng, cung cấp tiện ích).`
+      },
+      A2: {
+        q: `Việc lưu trữ một tệp dữ liệu lớn vào các cung (sector) không nằm liên tiếp nhau trên đĩa cứng HDD gây ra hiện tượng nào?`,
+        opts: [
+          `Mất toàn bộ dữ liệu trong bộ nhớ RAM.`,
+          `Phân mảnh dữ liệu, làm giảm tốc độ đọc/ghi tệp.`,
+          `Tự động đổi phần mở rộng của tệp.`,
+          `Hỏng mạch điều khiển bàn phím và chuột.`
+        ],
+        ans: 1,
+        exp: `Bài 2: Lưu trữ trên các cung không liên tiếp gây phân mảnh dữ liệu, làm đầu đọc phải di chuyển nhiều và giảm tốc độ đọc/ghi.`
+      },
+      A3: {
+        q: `Phần mềm thương mại (commercial software) hầu hết được chuyển giao cho người dùng dưới dạng nào để bảo vệ bản quyền ý tưởng?`,
+        opts: [
+          `Mã máy (nguồn đóng).`,
+          `Mã nguồn mở hoàn toàn.`,
+          `Văn bản thuần túy.`,
+          `Tệp cơ sở dữ liệu.`
+        ],
+        ans: 0,
+        exp: `Bài 3: Phần mềm thương mại thường chuyển giao ở dạng mã máy (nguồn đóng) để bảo vệ ý tưởng và chống sửa đổi.`
+      },
+      A4: {
+        q: `Hai thành phần cốt lõi bên trong bộ xử lí trung tâm (CPU) đảm nhận chức năng tính toán và điều phối hoạt động là gì?`,
+        opts: [
+          `RAM và ROM.`,
+          `HDD và SSD.`,
+          `ALU (Bộ số học và logic) và CU (Bộ điều khiển).`,
+          `VGA và HDMI.`
+        ],
+        ans: 2,
+        exp: `Bài 4: CPU gồm hai bộ phận cốt lõi là ALU (thực hiện phép toán số học & logic) và CU (điều phối hoạt động).`
+      },
+      A5: {
+        q: `Khi kết nối máy in với máy tính lần đầu tiên, vì sao hệ điều hành thường cần cài đặt phần mềm trình điều khiển (Driver)?`,
+        opts: [
+          `Để tăng tốc độ đường truyền mạng Internet.`,
+          `Để hệ điều hành nhận diện và điều khiển chính xác các chức năng đặc thù của máy in.`,
+          `Để tự động nạp thêm mực in vào hộp mực.`,
+          `Để chuyển đổi màn hình thường thành màn hình cảm ứng.`
+        ],
+        ans: 1,
+        exp: `Bài 5: Driver là cầu nối giúp hệ điều hành nhận diện đúng phần cứng và điều khiển các tính năng đặc thù của máy in.`
+      },
+      A6: {
+        q: `Điểm khác biệt lớn nhất giữa lưu trữ cục bộ (ổ cứng máy tính, USB) và lưu trữ trực tuyến (Google Drive, Dropbox) là gì?`,
+        opts: [
+          `Lưu trữ cục bộ cho phép chia sẻ tức thời qua liên kết Internet.`,
+          `Lưu trữ trực tuyến hoàn toàn không cần kết nối mạng Internet.`,
+          `Lưu trữ cục bộ luôn có dung lượng miễn phí vô hạn.`,
+          `Lưu trữ trực tuyến lưu dữ liệu trên máy chủ Internet, giúp truy cập mọi lúc mọi nơi qua mạng và tránh rủi ro hỏng ổ cứng cá nhân.`
+        ],
+        ans: 3,
+        exp: `Bài 6: Lưu trữ trực tuyến đặt dữ liệu trên máy chủ đám mây qua Internet, thuận tiện truy cập từ mọi nơi và giảm rủi ro hỏng thiết bị cục bộ.`
+      },
+      A7: {
+        q: `Cú pháp nào dùng để giới hạn kết quả tìm kiếm trên Google chỉ trả về các tệp định dạng PDF?`,
+        opts: [`format:pdf`, `type=pdf`, `filetype:pdf`, `ext:pdf`],
+        ans: 2,
+        exp: `Bài 7: Cú pháp chuẩn trên Google để lọc theo định dạng tệp là filetype:pdf.`
+      },
+      A8: {
+        q: `Việc đặt từ khóa cần tìm trong cặp dấu ngoặc kép (" ") trên máy tìm kiếm Google có tác dụng gì?`,
+        opts: [
+          `Mở rộng kết quả sang tất cả các ngôn ngữ khác nhau.`,
+          `Thu hẹp phạm vi tìm kiếm, chỉ hiển thị các trang chứa chính xác nguyên văn cụm từ đó.`,
+          `Chỉ tìm kiếm các tệp hình ảnh có độ phân giải cao.`,
+          `Tự động dịch nội dung trang web sang tiếng Anh.`
+        ],
+        ans: 1,
+        exp: `Bài 7: Cặp dấu ngoặc kép (" ") giúp tìm chính xác nguyên văn cụm từ theo đúng thứ tự.`
+      },
+      A9: {
+        q: `Cú pháp tìm kiếm nào trong hộp thư Gmail giúp hiển thị danh sách tất cả các thư được đánh dấu quan trọng?`,
+        opts: [`is:important`, `is:unread`, `has:attachment`, `label:inbox`],
+        ans: 0,
+        exp: `Bài 8: Trong Gmail, từ khóa tìm nhanh thư quan trọng là is:important.`
+      },
+      A10: {
+        q: `Điểm khác biệt quan trọng giữa 'Nhãn' (Label) trong Gmail và 'Thư mục' (Folder) truyền thống là gì?`,
+        opts: [
+          `Khi xóa một Nhãn, toàn bộ thư gắn nhãn đó cũng bị xóa vĩnh viễn.`,
+          `Nhãn không thể dùng để lọc hay tìm kiếm thư điện tử.`,
+          `Một thư chỉ có thể nằm trong 1 thư mục, nhưng một thư trong Gmail có thể được gắn nhiều Nhãn khác nhau cùng lúc.`,
+          `Thư mục chỉ dùng để chứa các bức thư đã gửi đi.`
+        ],
+        ans: 2,
+        exp: `Bài 8: Một bức thư trong Gmail có thể gắn nhiều Nhãn cùng lúc để phân loại theo nhiều chủ đề.`
+      },
+      A11: {
+        q: `Vai trò quan trọng nhất của Nhà quản trị cơ sở dữ liệu (DBA) trong một tổ chức là gì?`,
+        opts: [
+          `Trực tiếp bán hàng và thu tiền tại quầy thu ngân.`,
+          `Thiết kế logo và ấn phẩm quảng cáo cho công ty.`,
+          `Sửa chữa các thiết bị văn phòng như bàn ghế, máy lạnh.`,
+          `Đảm bảo cho các CSDL của tổ chức luôn thông suốt, an toàn, sẵn sàng khi cần và hoạt động hiệu quả cao.`
+        ],
+        ans: 3,
+        exp: `Bài 16: Quản trị CSDL nhằm đảm bảo CSDL thông suốt, an toàn, sẵn sàng và hiệu quả cao.`
+      },
+      A12: {
+        q: `Vì sao Nhà quản trị CSDL phải thường xuyên theo dõi và đảm bảo tài nguyên (công suất máy tính, dung lượng lưu trữ, đường truyền) cho hoạt động của CSDL?`,
+        opts: [
+          `Vì tài nguyên máy tính sẽ tự động biến mất sau mỗi tuần.`,
+          `Vì lượng dữ liệu và mức độ khai thác tăng trưởng theo thời gian, cần nâng cấp kịp thời để hệ thống không bị nghẽn hoặc sập.`,
+          `Để phục vụ việc chơi các trò chơi đồ họa nặng trên máy chủ.`,
+          `Để giảm số lượng bảng dữ liệu có trong CSDL.`
+        ],
+        ans: 1,
+        exp: `Bài 16: Dữ liệu và nhu cầu truy cập tăng liên tục theo thời gian, đòi hỏi DBA theo dõi và nâng cấp tài nguyên kịp thời.`
+      },
+
+      // Pool B (Đề 2 & Đề 4)
+      B1: {
+        q: `Hệ điều hành Windows bắt đầu tích hợp trực tiếp nhiều tính năng cơ bản của hệ điều hành và lần đầu sử dụng cơ chế plug & play từ phiên bản nào?`,
+        opts: [`Windows 3 (1990).`, `Windows 95 (1995).`, `Windows XP (2001).`, `Windows 7 (2009).`],
+        ans: 1,
+        exp: `Bài 1: Windows 95 (1995) tích hợp hoàn chỉnh hệ điều hành cùng nút Start, Taskbar và cơ chế plug & play.`
+      },
+      B2: {
+        q: `Trên màn hình nền của hệ điều hành Ubuntu (Linux), thanh trạng thái (Status bar) ở phía trên có chức năng gì?`,
+        opts: [
+          `Hiển thị toàn bộ nội dung văn bản của các tệp trong máy.`,
+          `Nơi lưu trữ vĩnh viễn các tệp tin đã bị xóa.`,
+          `Cho biết trạng thái làm việc của máy tính như kết nối mạng, dung lượng pin, mức loa.`,
+          `Dùng để soạn thảo và chạy trực tiếp các câu lệnh SQL.`
+        ],
+        ans: 2,
+        exp: `Bài 2: Thanh trạng thái phía trên Ubuntu hiển thị trạng thái kết nối mạng, pin, âm lượng và các thiết lập nhanh.`
+      },
+      B3: {
+        q: `Giấy phép công cộng phổ biến nhất hiện nay được áp dụng đối với phần mềm nguồn mở là gì?`,
+        opts: [
+          `Microsoft EULA.`,
+          `GNU GPL (GNU General Public License).`,
+          `Adobe Creative License.`,
+          `Apple App Store License.`
+        ],
+        ans: 1,
+        exp: `Bài 3: GNU GPL là giấy phép công cộng phổ biến nhất đối với phần mềm nguồn mở.`
+      },
+      B4: {
+        q: `Loại bộ nhớ nào là bộ nhớ trong chỉ đọc, không cần nguồn điện nuôi và thường chứa chương trình khởi động máy tính?`,
+        opts: [`RAM.`, `ROM.`, `Cache.`, `SSD.`],
+        ans: 1,
+        exp: `Bài 4: ROM (Read Only Memory) là bộ nhớ trong chỉ đọc, giữ dữ liệu khi tắt nguồn và chứa chương trình khởi động máy.`
+      },
+      B5: {
+        q: `So sánh máy in laser và máy in phun, phát biểu nào sau đây đúng?`,
+        opts: [
+          `Máy in laser dùng tia laser và mực bột cho bản in sắc nét, tốc độ cao; máy in phun phun các hạt mực màu siêu nhỏ thích hợp in ảnh màu.`,
+          `Máy in phun dùng giấy cảm ứng nhiệt để in hóa đơn siêu thị.`,
+          `Máy in laser chỉ in được khổ giấy lớn làm bảng quảng cáo ngoài trời.`,
+          `Máy in phun không thể kết nối với máy tính qua cổng USB.`
+        ],
+        ans: 0,
+        exp: `Bài 5: Máy in laser dùng mực bột và tia laser cho tốc độ cao; máy in phun dùng các giọt mực màu siêu nhỏ thích hợp in ảnh màu.`
+      },
+      B6: {
+        q: `Khi chia sẻ một thư mục bài tập lớn trên Google Drive cho các thành viên trong nhóm với quyền 'Người chỉnh sửa' (Editor), các thành viên có thể làm gì?`,
+        opts: [
+          `Chỉ được phép xem tên các tệp tin.`,
+          `Chỉ được phép viết bình luận góp ý bên lề.`,
+          `Xem, chỉnh sửa nội dung, tạo mới, tải tệp lên hoặc xóa tệp trong thư mục đó.`,
+          `Tự động chiếm đoạt quyền chủ sở hữu tài khoản Google của trưởng nhóm.`
+        ],
+        ans: 2,
+        exp: `Bài 6: Quyền Người chỉnh sửa (Editor) cho phép xem, nhận xét, chỉnh sửa, tạo mới, tải tệp lên hoặc xóa tệp.`
+      },
+      B7: {
+        q: `Để thực hiện tìm kiếm thông tin bằng giọng nói trên máy tính cá nhân, thiết bị ngoại vi nào là bắt buộc phải có?`,
+        opts: [`Máy in.`, `Loa.`, `Webcam.`, `Micro.`],
+        ans: 3,
+        exp: `Bài 7: Tìm kiếm bằng giọng nói cần Micro để thu âm lời nói của người dùng.`
+      },
+      B8: {
+        q: `Khi thực hiện tìm kiếm bằng tiếng nói trên Google, vì sao người dùng cần kiểm tra lại dòng từ khóa được máy tự động điền trước khi xem kết quả?`,
+        opts: [
+          `Để xóa lịch sử duyệt web trên trình duyệt.`,
+          `Để kiểm tra xem máy có nhận dạng đúng phát âm và nội dung từ khóa mình muốn tìm hay không.`,
+          `Để tăng âm lượng của loa máy tính.`,
+          `Để tự động tải tệp kết quả về ổ cứng.`
+        ],
+        ans: 1,
+        exp: `Bài 7: Máy có thể nhận diện sai phát âm hoặc từ đồng âm nên cần kiểm tra lại từ khóa.`
+      },
+      B9: {
+        q: `Trong Gmail, hệ thống tự động đánh dấu các thư thuộc loại quan trọng bằng biểu tượng nào?`,
+        opts: [
+          `Biểu tượng hình thùng rác màu đỏ.`,
+          `Biểu tượng hình chiếc kẹp giấy.`,
+          `Dấu quan trọng màu vàng (hình mũi tên/nhãn màu vàng).`,
+          `Chữ SPAM màu xanh dương.`
+        ],
+        ans: 2,
+        exp: `Bài 8: Gmail dùng dấu quan trọng màu vàng để đánh dấu các bức thư được hệ thống nhận diện là quan trọng.`
+      },
+      B10: {
+        q: `Gmail dựa vào những dấu hiệu nào để tự động xác định một bức thư đến là thư quan trọng?`,
+        opts: [
+          `Dựa vào người gửi, tần suất gửi/trả lời, từ khóa trong thư thường đọc, thư gắn dấu sao hoặc lưu trữ/xóa trước đó.`,
+          `Dựa vào kích thước màn hình máy tính của người nhận.`,
+          `Dựa vào tên trình duyệt web mà người nhận đang sử dụng.`,
+          `Dựa vào dung lượng ảnh đại diện của người gửi.`
+        ],
+        ans: 0,
+        exp: `Bài 8: Gmail phân tích người gửi, tần suất trao đổi, việc mở/trả lời thư và thói quen gắn sao/lưu trữ của người dùng.`
+      },
+      B11: {
+        q: `Những phẩm chất cá nhân nào sau đây là cần thiết nhất đối với một Nhà quản trị CSDL?`,
+        opts: [
+          `Nóng vội, cẩu thả, thích làm việc tùy hứng.`,
+          `Cẩn thận, tỉ mỉ, kiên trì, ham học hỏi và có khả năng phân tích.`,
+          `Chỉ cần có năng khiếu hội họa và âm nhạc.`,
+          `Không cần tuân thủ các quy trình bảo mật nội bộ.`
+        ],
+        ans: 1,
+        exp: `Bài 16: Nhà quản trị CSDL cần sự cẩn thận, tỉ mỉ, kiên trì, ham học và kĩ năng phân tích tình huống.`
+      },
+      B12: {
+        q: `Quá trình Chuyển đổi số trong Cách mạng công nghiệp 4.0 tác động thế nào đến nhu cầu nhân lực nghề Quản trị CSDL?`,
+        opts: [
+          `Làm nghề này dần biến mất hoàn toàn.`,
+          `Khiến mọi tổ chức quay lại ghi chép sổ sách giấy truyền thống.`,
+          `Giảm yêu cầu về kiến thức an toàn và bảo mật dữ liệu.`,
+          `Thúc đẩy nhu cầu tuyển dụng rất lớn vì mọi quy trình nghiệp vụ đều được tin học hóa trên nền tảng các CSDL tích hợp.`
+        ],
+        ans: 3,
+        exp: `Bài 16: Chuyển đổi số làm nhu cầu tuyển dụng DBA tăng mạnh ở ngân hàng, thương mại điện tử và cơ quan nhà nước.`
+      },
+
+      // Pool C (Đề 5 & Đề 7)
+      C1: {
+        q: `Quá trình hình thành và phát triển hệ điều hành máy tính cá nhân gắn liền với tiêu chí thân thiện, dễ sử dụng thể hiện ở hai điểm chính nào?`,
+        opts: [
+          `Giao diện dòng lệnh và cơ chế bảo mật nhiều lớp.`,
+          `Giao diện đồ họa và cơ chế plug & play.`,
+          `Quản lí bộ nhớ ảo và xử lí đa luồng.`,
+          `Kết nối mạng không dây và lưu trữ đám mây.`
+        ],
+        ans: 1,
+        exp: `Bài 1: Tiêu chí thân thiện, dễ sử dụng thể hiện ở giao diện đồ hoạ và cơ chế plug & play.`
+      },
+      C2: {
+        q: `Trong quá trình thực hành quản lí tệp trên File Explorer của Windows, thao tác 'kéo thả' một tệp từ thư mục này sang thư mục khác trong cùng một ổ đĩa thường thực hiện chức năng gì?`,
+        opts: [
+          `Di chuyển tệp sang thư mục mới.`,
+          `Xóa vĩnh viễn tệp đó khỏi ổ đĩa.`,
+          `Đổi phần mở rộng của tệp tin.`,
+          `Nén tệp thành định dạng .zip.`
+        ],
+        ans: 0,
+        exp: `Bài 2: Kéo thả tệp giữa các thư mục trên cùng một ổ đĩa sẽ di chuyển tệp sang vị trí mới.`
+      },
+      C3: {
+        q: `Phần mềm nguồn mở nào sau đây có chức năng xử lí ảnh chuyên nghiệp, có thể thay thế cho Adobe Photoshop?`,
+        opts: [`OpenOffice Writer.`, `MySQL.`, `Google Docs.`, `GIMP.`],
+        ans: 3,
+        exp: `Bài 3: GIMP là phần mềm chỉnh sửa ảnh nguồn mở tiêu biểu.`
+      },
+      C4: {
+        q: `Đơn vị thường dùng để đo tần số xung nhịp đồng hồ của bộ xử lí trung tâm (CPU) hiện nay là gì?`,
+        opts: [
+          `MB (Megabyte).`,
+          `dpi (dots per inch).`,
+          `GHz (Gigahertz).`,
+          `bps (bits per second).`
+        ],
+        ans: 2,
+        exp: `Bài 4: Tốc độ xung nhịp CPU hiện nay được đo bằng GHz (Gigahertz).`
+      },
+      C5: {
+        q: `Tác dụng của việc điều chỉnh tăng hoặc giảm độ phân giải (dpi) và tốc độ chuột máy tính là gì?`,
+        opts: [
+          `Thay đổi kích thước vật lí của biểu tượng con trỏ trên màn hình.`,
+          `Điều chỉnh tỉ lệ giữa khoảng cách di chuyển con trỏ trên màn hình với khoảng cách di chuyển chuột trên mặt bàn.`,
+          `Tăng tốc độ xử lí các phép toán của CPU.`,
+          `Giảm lượng điện năng tiêu thụ của màn hình máy tính.`
+        ],
+        ans: 1,
+        exp: `Bài 5: Tốc độ và dpi điều chỉnh độ nhạy (tỉ lệ dịch chuyển con trỏ trên màn hình so với quãng đường di chuột trên bàn).`
+      },
+      C6: {
+        q: `Vì sao người dùng cần đăng kí tài khoản cá nhân khi sử dụng các dịch vụ lưu trữ trực tuyến như Google Drive, OneDrive?`,
+        opts: [
+          `Để máy tính chạy nhanh hơn khi chơi trò chơi điện tử.`,
+          `Để chuyển đổi tự động tệp văn bản sang tệp video.`,
+          `Để nhà cung cấp cấp không gian lưu trữ riêng, xác thực danh tính và bảo mật dữ liệu cá nhân.`,
+          `Để có thể sử dụng phần mềm mà không cần mở trình duyệt web.`
+        ],
+        ans: 2,
+        exp: `Bài 6: Tài khoản cá nhân giúp cấp không gian lưu trữ riêng, xác thực chủ sở hữu và phân quyền bảo mật dữ liệu.`
+      },
+      C7: {
+        q: `Để tìm kiếm chính xác một cụm từ theo đúng thứ tự các từ trên máy tìm kiếm Google, ta đặt cụm từ đó trong cặp dấu nào?`,
+        opts: [
+          `Dấu ngoặc kép (" ").`,
+          `Dấu ngoặc đơn ( ).`,
+          `Dấu ngoặc vuông [ ].`,
+          `Dấu sao * *.`
+        ],
+        ans: 0,
+        exp: `Bài 7: Dấu ngoặc kép (" ") dùng để tìm chính xác nguyên văn cụm từ.`
+      },
+      C8: {
+        q: `Ý nghĩa của việc lập bảng so sánh các máy tìm kiếm (Google, Bing, Yahoo) dựa trên các tiêu chí như tìm bằng giọng nói, phân loại kết quả, tìm theo dạng tệp là gì?`,
+        opts: [
+          `Để biết máy tìm kiếm nào có giao diện nhiều màu sắc nhất.`,
+          `Để xóa bớt các trình duyệt web đang cài trên máy tính.`,
+          `Để viết lại mã nguồn cho máy tìm kiếm.`,
+          `Để đánh giá tính năng và rút ra kết luận chọn công cụ tìm kiếm phù hợp nhất cho nhu cầu.`
+        ],
+        ans: 3,
+        exp: `Bài 7: Bảng so sánh giúp đánh giá ưu/nhược điểm từng máy tìm kiếm và chọn công cụ phù hợp.`
+      },
+      C9: {
+        q: `Trong Gmail, để phân loại và sắp xếp các thư điện tử theo từng chủ đề (như Học tập, Gia đình, Câu lạc bộ), ta sử dụng tính năng nào?`,
+        opts: [`Thùng rác (Trash).`, `Nhãn (Label).`, `Thư nháp (Draft).`, `Báo cáo spam.`],
+        ans: 1,
+        exp: `Bài 8: Tính năng Nhãn (Label) trong Gmail giúp gắn thẻ và phân loại thư theo nhiều chủ đề.`
+      },
+      C10: {
+        q: `Việc kiểm tra chế độ xem trang cá nhân ('Chế độ xem' / View As) trên mạng xã hội Facebook giúp ích gì cho người dùng?`,
+        opts: [
+          `Giúp thay đổi mật khẩu tài khoản một cách tự động.`,
+          `Giúp tăng tốc độ truyền tải của mạng Wi-Fi.`,
+          `Giúp biết được trang cá nhân của mình hiển thị như thế nào đối với người lạ hoặc một người cụ thể để điều chỉnh quyền riêng tư phù hợp.`,
+          `Giúp tải xuống toàn bộ dữ liệu cá nhân của bạn bè.`
+        ],
+        ans: 2,
+        exp: `Bài 8: 'Chế độ xem' giúp kiểm tra bài viết, thông tin nào đang hiển thị công khai với người khác để kịp thời điều chỉnh.`
+      },
+      C11: {
+        q: `Về kiến thức và kĩ năng chuyên môn, Nhà quản trị CSDL cần nắm vững nhóm kiến thức nào sau đây?`,
+        opts: [
+          `Chỉ cần biết soạn thảo văn bản và gõ bàn phím bằng 10 ngón.`,
+          `Chỉ cần biết sử dụng thành thạo các mạng xã hội phổ biến.`,
+          `Không cần biết ngôn ngữ truy vấn SQL vì đã có phần mềm tự động.`,
+          `Hiểu biết sâu về CSDL, thành thạo Hệ QTCSDL và ngôn ngữ SQL, kiến thức về hệ điều hành và mạng máy tính.`
+        ],
+        ans: 3,
+        exp: `Bài 16: DBA cần vững kiến thức về CSDL, thiết kế CSDL, thành thạo Hệ QTCSDL, SQL, hệ điều hành và mạng máy tính.`
+      },
+      C12: {
+        q: `Vì sao nói 'tính cẩn thận, tỉ mỉ' là phẩm chất sống còn đối với một Nhà quản trị CSDL?`,
+        opts: [
+          `Vì một thao tác sai nhỏ (như xóa nhầm bảng, phân quyền nhầm hoặc quên sao lưu) có thể gây mất dữ liệu nghiêm trọng và làm tê liệt hoạt động của cả tổ chức.`,
+          `Vì nhà quản trị phải ngồi vẽ tay toàn bộ các bảng biểu báo cáo.`,
+          `Vì nhà quản trị phải trực tiếp thu tiền của khách hàng tại quầy.`,
+          `Vì nhà quản trị phải giao tiếp liên tục trên mạng xã hội.`
+        ],
+        ans: 0,
+        exp: `Bài 16: Chỉ một thao tác nhầm (xóa nhầm, phân quyền sai, quên backup) có thể làm thất thoát dữ liệu và tê liệt cả hệ thống.`
+      },
+
+      // Pool D (Đề 6 & Đề 8)
+      D1: {
+        q: `Hệ điều hành mã nguồn mở Linux có nguồn gốc được phát triển dựa trên hệ điều hành nào sau đây?`,
+        opts: [`MS-DOS.`, `macOS.`, `Windows.`, `UNIX.`],
+        ans: 3,
+        exp: `Bài 1: Hệ điều hành Linux có nguồn gốc từ hệ điều hành UNIX (đa nhiệm, đa người dùng).`
+      },
+      D2: {
+        q: `Nhận định nào sau đây đúng khi nói về 'tiện ích' (utility) của hệ điều hành?`,
+        opts: [
+          `Là phần mềm công cụ hỗ trợ nâng cao hiệu quả sử dụng máy tính, có thể được tích hợp sẵn hoặc cài đặt thêm.`,
+          `Tất cả các tiện ích đều bắt buộc phải mua bản quyền riêng từ bên thứ ba.`,
+          `Chỉ hoạt động được trên các hệ điều hành di động iOS và Android.`,
+          `Có chức năng thay thế hoàn toàn bộ xử lí trung tâm CPU.`
+        ],
+        ans: 0,
+        exp: `Bài 2: Tiện ích là phần mềm công cụ hỗ trợ nâng cao hiệu quả sử dụng máy tính, có sẵn trong HĐH hoặc cài thêm.`
+      },
+      D3: {
+        q: `Trong bộ phần mềm văn phòng nguồn mở OpenOffice, phần mềm nào dùng để tạo bài trình chiếu (tương ứng với Microsoft PowerPoint)?`,
+        opts: [`Writer.`, `Calc.`, `Impress.`, `Base.`],
+        ans: 2,
+        exp: `Bài 3: Trong OpenOffice, Impress là phần mềm tạo bài trình chiếu.`
+      },
+      D4: {
+        q: `Phép toán logic nào chỉ cho kết quả đầu ra bằng 1 khi tất cả các đại lượng đầu vào đều có giá trị bằng 1?`,
+        opts: [`Phép OR.`, `Phép AND.`, `Phép NOT.`, `Phép XOR.`],
+        ans: 1,
+        exp: `Bài 4: Phép AND (x ∧ y) chỉ cho kết quả 1 khi cả x = 1 và y = 1.`
+      },
+      D5: {
+        q: `Vì sao chuẩn kết nối USB (Universal Serial Bus) lại trở nên phổ biến và thay thế được nhiều cổng kết nối cũ như COM, Parallel, PS/2?`,
+        opts: [
+          `Vì chỉ truyền được tín hiệu hình ảnh dạng tương tự (analog).`,
+          `Vì chỉ dùng được cho một thiết bị duy nhất là bàn phím.`,
+          `Vì không cần sử dụng dây cáp hay đầu cắm vật lí.`,
+          `Vì là chuẩn truyền dữ liệu tuần tự đa năng, tốc độ cao và hỗ trợ cơ chế cắm là chạy (plug & play).`
+        ],
+        ans: 3,
+        exp: `Bài 5: USB là chuẩn truyền dữ liệu tuần tự đa năng, tốc độ cao và hỗ trợ plug & play.`
+      },
+      D6: {
+        q: `Hạn chế chính khi sử dụng dịch vụ lưu trữ và chia sẻ tệp tin trực tuyến (Google Drive, Dropbox) là gì?`,
+        opts: [
+          `Không thể tạo được các thư mục con lồng nhau.`,
+          `Phụ thuộc vào kết nối mạng Internet và có thể đối mặt rủi ro lộ thông tin nếu đặt mật khẩu yếu hoặc chia sẻ nhầm quyền.`,
+          `Không hỗ trợ lưu trữ các tệp văn bản có đuôi .docx.`,
+          `Chỉ sử dụng được trên máy tính để bàn, không dùng được trên điện thoại.`
+        ],
+        ans: 1,
+        exp: `Bài 6: Lưu trữ đám mây phụ thuộc vào mạng Internet và cần cẩn trọng với mật khẩu cũng như phân quyền chia sẻ.`
+      },
+      D7: {
+        q: `Trên trang kết quả của máy tìm kiếm Google, các thẻ phân loại kết quả phổ biến thường gồm những mục nào?`,
+        opts: [
+          `File, Edit, View, Tools.`,
+          `SELECT, FROM, WHERE.`,
+          `Tất cả, Hình ảnh, Video, Tin tức, Thêm.`,
+          `Cài đặt, Bảo mật, Đăng xuất.`
+        ],
+        ans: 2,
+        exp: `Bài 7: Các thẻ phân loại kết quả tìm kiếm phổ biến trên Google gồm Tất cả, Hình ảnh, Video, Tin tức, Thêm.`
+      },
+      D8: {
+        q: `Khi tìm kiếm thông tin trên Internet bằng từ khóa nhưng kết quả trả về chưa như ý muốn, bước xử lí hợp lí tiếp theo là gì?`,
+        opts: [
+          `Điều chỉnh, thay đổi từ khóa cho cụ thể hơn hoặc bổ sung toán tử tìm kiếm rồi thực hiện tìm lại.`,
+          `Tắt máy tính ngay lập tức và ngừng tìm kiếm.`,
+          `Cài đặt lại toàn bộ hệ điều hành của máy tính.`,
+          `Tăng độ phân giải của màn hình máy tính.`
+        ],
+        ans: 0,
+        exp: `Bài 7: Cần tinh chỉnh từ khóa sát nghĩa hơn hoặc bổ sung toán tử (" ", filetype:...) để lọc kết quả chính xác.`
+      },
+      D9: {
+        q: `Trong thiết lập 'Trang cá nhân và gắn thẻ' của mạng xã hội Facebook, tính năng 'Xem lại thẻ' (Review tags) có tác dụng gì?`,
+        opts: [
+          `Tự động xóa toàn bộ tài khoản của bạn bè.`,
+          `Chặn toàn bộ tin nhắn gửi đến hộp thư.`,
+          `Tự động tăng số lượng người theo dõi trang cá nhân.`,
+          `Cho phép người dùng xét duyệt bài viết có gắn thẻ mình trước khi bài viết đó xuất hiện trên trang cá nhân.`
+        ],
+        ans: 3,
+        exp: `Bài 8: Tính năng Xem lại thẻ giúp chủ tài khoản kiểm duyệt trước khi bài gắn thẻ hiển thị trên dòng thời gian.`
+      },
+      D10: {
+        q: `Điều gì xảy ra nếu trong Gmail em thực hiện lệnh xóa một bức thư từ bên trong một Nhãn (Label) đang xem?`,
+        opts: [
+          `Thư đó chỉ bị gỡ nhãn chứ vẫn còn nguyên trong Hộp thư đến.`,
+          `Thư đó sẽ bị xóa khỏi mọi nhãn đính kèm cũng như trong Hộp thư đến (chuyển vào Thùng rác).`,
+          `Chỉ xóa phần tiêu đề thư, giữ lại phần nội dung.`,
+          `Hệ thống tự động gửi lại bức thư đó cho người gửi.`
+        ],
+        ans: 1,
+        exp: `Bài 8: Vì Nhãn không phải thư mục bản sao, xóa thư trong Nhãn sẽ xóa thư khỏi mọi nhãn và Hộp thư đến (vào Thùng rác).`
+      },
+      D11: {
+        q: `Nhóm nhiệm vụ nào sau đây thuộc trách nhiệm chuyên môn chính của Nhà quản trị CSDL?`,
+        opts: [
+          `Cài đặt/cập nhật Hệ QTCSDL; Tạo lập, điều chỉnh CSDL; Đảm bảo tài nguyên; Đảm bảo an toàn, bảo mật dữ liệu.`,
+          `Nhập điểm kiểm tra miệng hàng ngày cho từng học sinh trên lớp.`,
+          `Chụp ảnh sự kiện bằng máy ảnh kĩ thuật số.`,
+          `Dựng phim hoạt hình 2D từ các bức ảnh tĩnh.`
+        ],
+        ans: 0,
+        exp: `Bài 16: Đây là đúng 4 nhóm nhiệm vụ chuyên môn chính của Nhà quản trị CSDL.`
+      },
+      D12: {
+        q: `Trong ba nhóm đối tượng: (1) Người làm phần mềm ứng dụng, (2) Người sử dụng phần mềm quản lí, (3) Nhà quản trị CSDL — ai là người chịu trách nhiệm chính cho việc 'sao lưu dữ liệu dự phòng và phân quyền truy cập'?`,
+        opts: [
+          `Người sử dụng phần mềm quản lí.`,
+          `Khách hàng truy cập website.`,
+          `Nhà quản trị CSDL.`,
+          `Nhân viên giao nhận hàng hóa.`
+        ],
+        ans: 2,
+        exp: `Bài 16: Nhà quản trị CSDL chịu trách nhiệm chính về phân quyền truy cập và sao lưu dự phòng định kì.`
+      }
+    };
+
+    var TF_BANK = {
+      // Pool A
+      A_TF1: {
+        stem: `Khi tìm hiểu về yêu cầu tổ chức lưu trữ dữ liệu khoa học và các thuộc tính cơ bản của Cơ sở dữ liệu (CSDL):`,
+        items: [
+          { text: `CSDL là một tập hợp dữ liệu có liên quan với nhau, được lưu trữ một cách có tổ chức trên hệ thống máy tính.`, ans: true, exp: `Đúng theo định nghĩa CSDL (Bài 11).` },
+          { text: `Các thuộc tính cơ bản của CSDL gồm: tính cấu trúc, tính không dư thừa, tính độc lập, tính toàn vẹn, tính nhất quán, tính bảo mật và an toàn.`, ans: true, exp: `Đúng — đây là 6 thuộc tính cơ bản của CSDL (Bài 11).` },
+          { text: `Việc lưu trữ trùng lặp cùng một thông tin ở nhiều tệp văn bản rời rạc giúp tiết kiệm bộ nhớ và đảm bảo tính nhất quán cao nhất.`, ans: false, exp: `Sai — lưu trùng lặp gây lãng phí bộ nhớ và rất dễ mất nhất quán khi cập nhật thiếu.` },
+          { text: `Khi lập bảng điểm môn học trên máy tính, ta không cần lưu cột 'Điểm trung bình' như một dữ liệu gốc cố định vì có thể tính toán tự động từ các cột điểm thành phần, qua đó tránh dư thừa và sai lệch.`, ans: true, exp: `Đúng — thể hiện tính không dư thừa của CSDL (Bài 11).` }
+        ]
+      },
+      A_TF2: {
+        stem: `Cho CSDL quản lí điểm thi tiếng Anh gồm bảng bangdiem(sbd, hoten, gt, ngaysinh, diem, makithi):`,
+        items: [
+          { text: `Trong mô hình CSDL quan hệ, mỗi hàng trong bảng bangdiem ứng với thông tin của một thí sinh được gọi là một bản ghi.`, ans: true, exp: `Đúng — mỗi hàng của bảng là một bản ghi (record).` },
+          { text: `Trường diem nên chọn kiểu dữ liệu logic (True/False) để lưu điểm số thi tiếng Anh như 6,25 hay 9,50.`, ans: false, exp: `Sai — điểm số có phần thập phân phải dùng kiểu số thực (REAL/FLOAT), không dùng kiểu logic.` },
+          { text: `Việc xác định kiểu dữ liệu cho từng trường giúp hạn chế lãng phí dung lượng lưu trữ và kiểm soát tính đúng đắn của dữ liệu nhập vào.`, ans: true, exp: `Đúng (Bài 13).` },
+          { text: `Trường sbd (Số báo danh) có giá trị phân biệt duy nhất cho mỗi thí sinh nên có thể dùng làm khóa chính của bảng bangdiem.`, ans: true, exp: `Đúng — Số báo danh duy nhất và ngắn gọn, phù hợp làm khóa chính.` }
+        ]
+      },
+      A_TF3: {
+        stem: `Một học sinh thực hành ngôn ngữ truy vấn SQL trên CSDL music gồm bảng nhacsi(Aid, TenNS) và bannhac(Mid, Aid, TenBN):`,
+        items: [
+          { text: `Câu lệnh CREATE DATABASE music; thuộc nhóm ngôn ngữ định nghĩa dữ liệu (DDL).`, ans: true, exp: `Đúng — CREATE DATABASE dùng để khởi tạo cấu trúc CSDL (DDL).` },
+          { text: `Trong câu lệnh UPDATE nhacsi SET TenNS = 'Hoàng Hiệp' WHERE Aid = 6;, nếu quên viết mệnh đề WHERE thì chỉ dòng đầu tiên của bảng bị thay đổi.`, ans: false, exp: `Sai — quên mệnh đề WHERE sẽ làm tất cả mọi dòng trong bảng bị cập nhật thành 'Hoàng Hiệp'.` },
+          { text: `Câu lệnh SELECT * FROM nhacsi; sẽ lấy ra toàn bộ các cột và các dòng dữ liệu có trong bảng nhacsi.`, ans: true, exp: `Đúng — dấu * đại diện cho tất cả các cột và không có WHERE nên lấy toàn bộ các dòng.` },
+          { text: `Để cấp quyền chỉ xem (SELECT) đối với tất cả các bảng trong CSDL music cho tài khoản guest, quản trị viên dùng lệnh: GRANT SELECT ON music.* TO guest;`, ans: true, exp: `Đúng — đúng cú pháp lệnh DCL cấp quyền SELECT trên mọi bảng của CSDL music.` }
+        ]
+      },
+      A_TF4: {
+        stem: `Về các giải pháp bảo đảm an toàn dữ liệu và chính sách bảo mật cho hệ thống CSDL tại một cơ quan:`,
+        items: [
+          { text: `Sử dụng bộ lưu điện (UPS) giúp duy trì nguồn điện tạm thời cho máy chủ CSDL khi xảy ra mất điện đột ngột.`, ans: true, exp: `Đúng — UPS bảo vệ máy chủ khi mất điện đột ngột (Bài 15).` },
+          { text: `Hệ QTCSDL không có chức năng hỗ trợ sao lưu và phục hồi dữ liệu, người dùng phải tự chép thủ công từng dòng ra giấy.`, ans: false, exp: `Sai — Hệ QTCSDL có nhóm chức năng bảo mật và an toàn hỗ trợ sao lưu dự phòng (backup) và phục hồi.` },
+          { text: `Thường xuyên kiểm tra hệ thống cấp điện (đặc biệt khi nhu cầu dùng điện tăng cao) giúp phòng tránh sự cố quá tải.`, ans: true, exp: `Đúng (Bài 15).` },
+          { text: `Việc thực hiện sao lưu định kì kết hợp lưu trữ hai phiên bản trên thiết bị dự phòng giúp khôi phục dữ liệu gần nhất khi ổ cứng chính gặp sự cố bất ngờ.`, ans: true, exp: `Đúng (Bài 15).` }
+        ]
+      },
+
+      // Pool B
+      B_TF1: {
+        stem: `Xét các thuộc tính cơ bản của Cơ sở dữ liệu (CSDL) thông qua các tình huống thực tế:`,
+        items: [
+          { text: `Tính toàn vẹn đòi hỏi dữ liệu lưu trữ phải thỏa mãn các ràng buộc hợp lí từ thực tế (như tuổi, điểm số, số lượng tồn kho...).`, ans: true, exp: `Đúng — tính toàn vẹn đảm bảo ràng buộc hợp lí của dữ liệu thực tế.` },
+          { text: `Tính bảo mật chỉ cần thiết cho CSDL ngân hàng, không cần thiết cho CSDL điểm học sinh ở trường học.`, ans: false, exp: `Sai — mọi CSDL đều cần bảo mật (điểm học sinh không được để người lạ sửa trái phép).` },
+          { text: `Tổ chức dữ liệu trong CSDL độc lập với phần mềm ứng dụng giúp dễ dàng chia sẻ dữ liệu và thuận tiện khi bảo trì, nâng cấp phần mềm.`, ans: true, exp: `Đúng — đây là thuộc tính độc lập dữ liệu (Bài 11).` },
+          { text: `Trong một giao dịch chuyển khoản ngân hàng, nếu tài khoản gửi đã bị trừ 1 triệu đồng nhưng tài khoản nhận chưa được cộng tiền do lỗi hệ thống thì dữ liệu đã vi phạm tính nhất quán.`, ans: true, exp: `Đúng — cập nhật dở dang do sự cố làm dữ liệu sai lệch, vi phạm tính nhất quán.` }
+        ]
+      },
+      B_TF2: {
+        stem: `Cho CSDL âm nhạc gồm các bảng: Nhacsi(Aid, TenNS), Casi(Sid, TenCS), Bannhac(Mid, Aid, TenBN), Banthuam(Mid, Sid):`,
+        items: [
+          { text: `Trong bảng Bannhac, trường Mid là khóa chính và trường Aid là khóa ngoài tham chiếu đến bảng Nhacsi.`, ans: true, exp: `Đúng — Mid định danh duy nhất bản nhạc, Aid tham chiếu khóa chính bảng Nhacsi.` },
+          { text: `Trường Aid trong bảng Bannhac cũng đồng thời là khóa chính của bảng Bannhac.`, ans: false, exp: `Sai — một nhạc sĩ có thể sáng tác nhiều bản nhạc nên Aid có thể lặp lại ở bảng Bannhac, không làm khóa chính được.` },
+          { text: `Bảng Banthuam có hai khóa ngoài là Mid (tham chiếu bảng Bannhac) và Sid (tham chiếu bảng Casi).`, ans: true, exp: `Đúng — Mid và Sid đều là khóa chính ở bảng Bannhac và Casi.` },
+          { text: `Để biết tên ca sĩ thể hiện một bản nhạc cụ thể, ta thực hiện liên kết (join) bảng Bannhac, Banthuam và Casi qua các trường khóa Mid và Sid.`, ans: true, exp: `Đúng — liên kết 3 bảng qua Mid và Sid để lấy TenBN và TenCS.` }
+        ]
+      },
+      B_TF3: {
+        stem: `Xét các câu lệnh thao tác dữ liệu (DML) và kiểm soát quyền truy cập (DCL) trong ngôn ngữ truy vấn SQL:`,
+        items: [
+          { text: `Lệnh INSERT INTO ... VALUES ... dùng để chèn thêm các dòng dữ liệu mới vào bảng.`, ans: true, exp: `Đúng — INSERT INTO là lệnh thêm bản ghi mới.` },
+          { text: `Lệnh DELETE FROM nhacsi WHERE Aid = 7; sẽ xóa toàn bộ bảng nhacsi khỏi cơ sở dữ liệu.`, ans: false, exp: `Sai — lệnh này chỉ xóa dòng có Aid = 7; lệnh xóa bảng là DROP TABLE.` },
+          { text: `Trong câu lệnh SELECT, thứ tự đúng của các mệnh đề cơ bản là: SELECT -> FROM -> WHERE -> ORDER BY.`, ans: true, exp: `Đúng — chuẩn cú pháp truy vấn SQL.` },
+          { text: `Lệnh REVOKE DELETE ON music.nhacsi FROM mod; dùng để thu hồi quyền xóa dữ liệu trên bảng nhacsi của tài khoản mod.`, ans: true, exp: `Đúng — REVOKE dùng để thu hồi quyền đã cấp.` }
+        ]
+      },
+      B_TF4: {
+        stem: `Khi xây dựng chính sách bảo mật cho hệ thống CSDL quản lí điểm của một trường THPT:`,
+        items: [
+          { text: `Lập danh sách phân nhóm người dùng và xác định quyền hạn truy cập rõ ràng cho từng nhóm là công việc cốt lõi khi xây dựng chính sách bảo mật.`, ans: true, exp: `Đúng (Bài 15).` },
+          { text: `Biên bản hệ thống (log file) lưu lại lịch sử các hoạt động, truy xuất của người dùng và thời điểm thực hiện.`, ans: true, exp: `Đúng — giúp giám sát và truy vết khi có sự cố.` },
+          { text: `Ngay cả khi đã phân quyền kỹ thuật chặt chẽ, tổ chức vẫn phải quy định về ý thức và trách nhiệm bảo mật của người dùng để tránh lộ tài khoản có quyền cao.`, ans: true, exp: `Đúng (Bài 15).` },
+          { text: `Để thuận tiện cho việc kiểm tra lại, mọi học sinh đều nên được cấp quyền UPDATE trên bảng điểm để tự chỉnh sửa khi phát hiện sai sót.`, ans: false, exp: `Sai — học sinh chỉ được quyền xem (SELECT), tuyệt đối không cấp quyền chỉnh sửa (UPDATE) bảng điểm.` }
+        ]
+      },
+
+      // Pool C
+      C_TF1: {
+        stem: `Một trường THPT xây dựng CSDL để quản lí hoạt động mượn trả sách tại thư viện (gồm thông tin Sách, Bạn đọc và Phiếu mượn trả):`,
+        items: [
+          { text: `CSDL quản lí thư viện là tập hợp các dữ liệu có liên quan với nhau, được lưu trữ có tổ chức trên máy tính.`, ans: true, exp: `Đúng (Bài 11).` },
+          { text: `Thuộc tính 'tính cấu trúc' của CSDL thể hiện ở việc dữ liệu được lưu trữ theo cấu trúc bảng xác định với các cột và kiểu dữ liệu rõ ràng.`, ans: true, exp: `Đúng (Bài 11).` },
+          { text: `Việc lưu trữ dữ liệu độc lập với phần mềm giúp khi nhà trường nâng cấp phần mềm quản lí thư viện thì không phải thiết kế lại toàn bộ cấu trúc dữ liệu cũ.`, ans: true, exp: `Đúng — đây là ý nghĩa của tính độc lập dữ liệu.` },
+          { text: `Để đảm bảo tính toàn vẹn dữ liệu trong phiếu mượn trả, hệ thống cho phép nhập 'Ngày trả sách' nhỏ hơn 'Ngày mượn sách' miễn là đúng định dạng ngày tháng.`, ans: false, exp: `Sai — ngày trả không thể nhỏ hơn ngày mượn; cho phép nhập như vậy là vi phạm tính toàn vẹn.` }
+        ]
+      },
+      C_TF2: {
+        stem: `Cho CSDL quản lí bán hàng tại một cửa hàng gồm 3 bảng: Khachhang(MaKH, TenKH, SDT), Sanpham(MaSP, TenSP, DonGia), Hoadon(MaHD, NgayLap, MaKH, MaSP, SoLuong):`,
+        items: [
+          { text: `Trong mô hình CSDL quan hệ, mỗi cột như MaSP, TenSP, DonGia trong bảng Sanpham được gọi là một trường (thuộc tính).`, ans: true, exp: `Đúng — mỗi cột là một trường (field).` },
+          { text: `Trong bảng Khachhang, nên chọn trường TenKH làm khóa chính vì tên khách hàng luôn ngắn gọn và không bao giờ trùng nhau.`, ans: false, exp: `Sai — tên khách hàng có thể trùng lặp nên phải chọn MaKH làm khóa chính.` },
+          { text: `Trường DonGia (giá bán sản phẩm) và SoLuong (số lượng mua) nên được khai báo kiểu dữ liệu số để phục vụ tính toán thành tiền và kiểm soát lỗi nhập chữ.`, ans: true, exp: `Đúng (Bài 13).` },
+          { text: `Trong bảng Hoadon, các trường MaKH và MaSP đóng vai trò là khóa ngoài dùng để liên kết dữ liệu với bảng Khachhang và bảng Sanpham.`, ans: true, exp: `Đúng — tham chiếu đến khóa chính MaKH và MaSP của hai bảng kia.` }
+        ]
+      },
+      C_TF3: {
+        stem: `Xét một bạn học sinh thực hành câu lệnh SQL trên CSDL thư viện gồm bảng sach(MaSach, TenSach, MaTG) và tacgia(MaTG, TenTG):`,
+        items: [
+          { text: `SQL (Structured Query Language) là ngôn ngữ truy vấn tiêu chuẩn dùng để định nghĩa, cập nhật, truy xuất và kiểm soát dữ liệu trong các CSDL quan hệ.`, ans: true, exp: `Đúng (Bài 14).` },
+          { text: `Nhóm câu lệnh DDL gồm các lệnh như SELECT, INSERT, UPDATE, DELETE dùng để cập nhật và tìm kiếm dữ liệu trong bảng.`, ans: false, exp: `Sai — SELECT, INSERT, UPDATE, DELETE thuộc nhóm DML (thao tác dữ liệu); DDL là CREATE, ALTER...` },
+          { text: `Mệnh đề INNER JOIN ... ON ... được dùng để ghép nối dữ liệu từ bảng sach và bảng tacgia tại những dòng có giá trị trường khóa MaTG khớp nhau.`, ans: true, exp: `Đúng (Bài 14).` },
+          { text: `Câu lệnh SELECT TenSach FROM sach WHERE MaTG = 2 ORDER BY TenSach; lấy ra tên các cuốn sách của tác giả có mã bằng 2 và sắp xếp theo bảng chữ cái.`, ans: true, exp: `Đúng — lọc MaTG = 2 và sắp xếp tăng dần theo TenSach.` }
+        ]
+      },
+      C_TF4: {
+        stem: `Tại một trung tâm ngoại ngữ có CSDL gồm 4 bảng: diemnghe, diemnoi, diemdoc, diemviet. Hệ thống cần phân quyền truy cập và đảm bảo an toàn dữ liệu:`,
+        items: [
+          { text: `Một chính sách bảo mật CSDL toàn diện gồm 4 thành phần chính: ý thức người dùng, an ninh mạng, phân quyền truy cập và giám sát log file/xử lí sự cố.`, ans: true, exp: `Đúng (Bài 15).` },
+          { text: `Khi phát hiện dấu hiệu truy cập trái phép vào lúc nửa đêm, quản trị viên có thể kiểm tra biên bản hệ thống (log file) để truy vết thời điểm và tài khoản thực hiện.`, ans: true, exp: `Đúng (Bài 15).` },
+          { text: `Khi một giáo viên dạy kĩ năng Nói nghỉ việc, việc giữ nguyên tài khoản truy cập CSDL của giáo viên đó không gây ảnh hưởng gì đến an toàn dữ liệu.`, ans: false, exp: `Sai — tài khoản cũ không thu hồi có nguy cơ bị lạm dụng để truy cập hoặc sửa đổi dữ liệu trái phép.` },
+          { text: `Mô hình phân quyền hợp lí nhất là: cấp quyền SELECT cho Học viên; cấp quyền SELECT, INSERT, UPDATE, DELETE cho từng giáo viên trên đúng bảng kĩ năng mình phụ trách; cấp toàn quyền cho Admin.`, ans: true, exp: `Đúng — phân quyền đúng vai trò và giới hạn phạm vi phụ trách.` }
+        ]
+      },
+
+      // Pool D
+      D_TF1: {
+        stem: `Một doanh nghiệp thiết kế CSDL quản lí nhân sự và tiền lương (lưu thông tin Nhân viên, Phòng ban và Bảng lương hàng tháng):`,
+        items: [
+          { text: `Trong CSDL, tính không dư thừa giúp hạn chế lặp lại thông tin nhân viên ở nhiều bảng khác nhau, tránh tốn dung lượng và sai lệch khi cập nhật.`, ans: true, exp: `Đúng (Bài 11).` },
+          { text: `Tính bảo mật và an toàn yêu cầu CSDL phải ngăn chặn truy xuất trái phép và có khả năng khôi phục khi gặp sự cố.`, ans: true, exp: `Đúng (Bài 11).` },
+          { text: `Nếu thay đổi cấu trúc lưu trữ của bảng nhân viên mà buộc phải viết lại toàn bộ các chương trình tính lương, điều đó chứng tỏ hệ thống đã đạt tính độc lập dữ liệu rất cao.`, ans: false, exp: `Sai — buộc phải viết lại phần mềm khi đổi cấu trúc dữ liệu là biểu hiện của tính độc lập dữ liệu thấp (phụ thuộc chương trình-dữ liệu).` },
+          { text: `Việc quy định ràng buộc mức lương cơ bản luôn lớn hơn 0 và số ngày công trong tháng từ 0 đến 31 là ví dụ minh họa cho tính toàn vẹn của CSDL.`, ans: true, exp: `Đúng (Bài 11).` }
+        ]
+      },
+      D_TF2: {
+        stem: `Cho CSDL quản lí khám chữa bệnh tại phòng khám gồm 3 bảng: Benhnhan(MaBN, HoTen, NgaySinh), Bacsi(MaBS, TenBS, ChuyenKhoa), Phieukham(MaPK, NgayKham, MaBN, MaBS, ChanDoan):`,
+        items: [
+          { text: `Khóa ngoài là trường ở bảng này nhưng đóng vai trò là khóa chính ở một bảng khác, dùng để tạo liên kết dữ liệu giữa hai bảng.`, ans: true, exp: `Đúng (Bài 13).` },
+          { text: `Trong bảng Benhnhan, trường NgaySinh nên khai báo kiểu xâu kí tự tự do để người nhập có thể gõ bất kì chữ cái nào.`, ans: false, exp: `Sai — trường NgaySinh cần khai báo kiểu DATE để kiểm soát định dạng ngày tháng và hỗ trợ tính toán tuổi.` },
+          { text: `Trong bảng Phieukham, trường MaPK là khóa chính thích hợp nhất vì mỗi lượt khám có một mã phiếu duy nhất, ngắn gọn.`, ans: true, exp: `Đúng (Bài 13).` },
+          { text: `Để biết tên bác sĩ đã khám cho một bệnh nhân có mã MaBN = 'BN05', ta thực hiện liên kết bảng Phieukham với bảng Bacsi thông qua trường khóa MaBS.`, ans: true, exp: `Đúng (Bài 13).` }
+        ]
+      },
+      D_TF3: {
+        stem: `Một sinh viên thực hành SQL trên CSDL banhang gồm bảng mathang(MaMH, TenMH, DonGia) và nhacungcap(MaNCC, TenNCC):`,
+        items: [
+          { text: `Lợi ích lớn nhất của SQL là người dùng chỉ cần mô tả 'muốn lấy gì', mọi thao tác tìm kiếm, tách lọc sẽ do Hệ QTCSDL tự động thực hiện.`, ans: true, exp: `Đúng (Bài 14).` },
+          { text: `Kiểu dữ liệu CHAR(10) và VARCHAR(10) trong SQL hoàn toàn giống nhau về cách cấp phát bộ nhớ lưu trữ.`, ans: false, exp: `Sai — CHAR(10) cấp phát cố định 10 kí tự, còn VARCHAR(10) cấp phát độ dài thay đổi tùy theo chuỗi thực tế.` },
+          { text: `Câu lệnh SELECT AVG(DonGia) FROM mathang; sử dụng hàm gộp để tính giá bán trung bình của các mặt hàng trong bảng mathang.`, ans: true, exp: `Đúng — hàm AVG() tính giá trị trung bình.` },
+          { text: `Để thêm một nhà cung cấp mới có mã 'NCC09' và tên 'Vinamilk' vào bảng nhacungcap, ta dùng lệnh: INSERT INTO nhacungcap VALUES ('NCC09', 'Vinamilk');`, ans: true, exp: `Đúng — đúng cú pháp INSERT INTO.` }
+        ]
+      },
+      D_TF4: {
+        stem: `Xét các biện pháp bảo đảm an toàn phần cứng và kiểm soát quyền truy cập cho một hệ thống CSDL doanh nghiệp:`,
+        items: [
+          { text: `Quản lí vòng đời của thiết bị lưu trữ và thay thế ổ đĩa trước khi đến giai đoạn thường bị hư hỏng giúp phòng tránh rủi ro mất dữ liệu do quá tuổi thọ.`, ans: true, exp: `Đúng (Bài 15).` },
+          { text: `Trong mô hình phân quyền website, tài khoản có toàn quyền tạo lập, xóa bảng và phân quyền cho người khác là admin.`, ans: true, exp: `Đúng (Bài 15).` },
+          { text: `Tài khoản quản trị viên (admin) của CSDL doanh nghiệp A mặc nhiên có thể tự ý truy cập và sửa đổi CSDL của doanh nghiệp B mà không cần được cấp quyền.`, ans: false, exp: `Sai — admin chỉ có quyền trên hệ thống CSDL của doanh nghiệp mình quản lí, không thể truy cập CSDL đơn vị khác khi chưa được cấp quyền.` },
+          { text: `Khi khu vực đặt máy chủ thường xuyên bị mất điện đột ngột, việc trang bị bộ lưu điện (UPS) và máy phát điện dự phòng là giải pháp phần cứng thiết yếu để tránh hỏng CSDL đang ghi dở.`, ans: true, exp: `Đúng (Bài 15).` }
+        ]
+      }
+    };
+
+    var ESSAY_BANK = {
+      A_E1: {
+        q: `Em nhận được một tin nhắn từ tài khoản mạng xã hội có tên và ảnh đại diện giống hệt của người thân với nội dung: "Cháu ơi, cô đang kẹt tiền gấp ở bệnh viện, chuyển ngay giúp cô 2 triệu đồng vào số tài khoản lạ này nhé, đừng gọi điện vì cô đang bận". Hãy vận dụng 3 nguyên tắc phòng tránh lừa đảo trên không gian số để trình bày cách xử lí phù hợp trong tình huống này.`,
+        points: [
+          `<strong>Nguyên tắc 1 – Hãy chậm lại:</strong> Không vội vàng tin và chuyển tiền ngay dù nội dung tạo tâm lí khẩn cấp ('kẹt tiền gấp ở bệnh viện', 'đừng gọi điện'); giữ bình tĩnh và nghi ngờ tài khoản có thể bị giả mạo hoặc chiếm quyền.`,
+          `<strong>Nguyên tắc 2 – Kiểm tra ngay:</strong> Chủ động gọi điện thoại trực tiếp vào số điện thoại quen thuộc của cô (hoặc hỏi người thân khác trong gia đình) để xác minh sự thật; kiểm tra tên chủ tài khoản nhận tiền xem có trùng với người thân không.`,
+          `<strong>Nguyên tắc 3 – Dừng lại, không gửi:</strong> Tuyệt đối không chuyển 2 triệu đồng, không cung cấp thông tin cá nhân/mật khẩu/mã OTP khi chưa xác minh trực tiếp; cảnh báo cho người thân nếu tài khoản của họ bị mạo danh.`
+        ]
+      },
+      A_E2: {
+        q: `Trong bài toán quản lí kết quả học tập của học sinh lớp 11A, giáo viên thực hiện các công việc sau: (1) Nhập bổ sung điểm kiểm tra giữa kì mới chấm; (2) Sửa lại họ tên một học sinh bị gõ sai chính tả; (3) Lọc ra danh sách các học sinh có điểm cuối kì môn Tin học từ 8,0 trở lên; (4) Thống kê số lượng và tỉ lệ phần trăm học sinh đạt mức Giỏi, Khá, Trung bình của cả lớp. Hãy phân loại các công việc trên vào 3 nhóm hoạt động: Cập nhật dữ liệu, Truy xuất dữ liệu và Khai thác thông tin.`,
+        points: [
+          `<strong>Cập nhật dữ liệu:</strong> Công việc (1) Nhập bổ sung điểm kiểm tra giữa kì mới chấm (thêm mới dữ liệu) và Công việc (2) Sửa lại họ tên học sinh bị gõ sai chính tả (chỉnh sửa dữ liệu).`,
+          `<strong>Truy xuất dữ liệu:</strong> Công việc (3) Lọc ra danh sách các học sinh có điểm cuối kì môn Tin học từ 8,0 trở lên (tìm kiếm/lọc theo tiêu chí).`,
+          `<strong>Khai thác thông tin:</strong> Công việc (4) Thống kê số lượng và tỉ lệ phần trăm học sinh đạt mức Giỏi, Khá, Trung bình của cả lớp (tính toán, tổng hợp phục vụ đánh giá và ra quyết định).`
+        ]
+      },
+      A_E3: {
+        q: `Hãy phân biệt Hệ quản trị cơ sở dữ liệu (Hệ QTCSDL) và Hệ cơ sở dữ liệu (Hệ CSDL). Nêu tên 4 nhóm chức năng chính của một Hệ QTCSDL.`,
+        points: [
+          `<strong>Phân biệt:</strong> Hệ QTCSDL là phần mềm cung cấp phương thức lưu trữ, cập nhật, truy xuất, bảo mật dữ liệu và giao diện lập trình (ví dụ: MySQL, SQL Server). Trong khi đó, Hệ CSDL là một hệ thống hoàn chỉnh gồm 3 thành phần: CSDL + Hệ QTCSDL + các phần mềm ứng dụng CSDL.`,
+          `<strong>4 nhóm chức năng chính của Hệ QTCSDL:</strong> (1) Nhóm chức năng định nghĩa dữ liệu; (2) Nhóm chức năng cập nhật và truy xuất dữ liệu; (3) Nhóm chức năng bảo mật, an toàn CSDL; (4) Nhóm chức năng giao diện lập trình ứng dụng.`
+        ]
+      },
+
+      B_E1: {
+        q: `Trong nhóm lớp trên mạng xã hội Facebook, bạn Minh đăng một bài phê bình bạn Hùng bằng lời lẽ gay gắt, khiến nhiều bạn khác hùa theo bình luận chế giễu làm bạn Hùng suy sụp tinh thần. Hãy vận dụng 4 quy tắc ứng xử trong môi trường số để đề xuất cách giải quyết phù hợp nếu em là lớp trưởng.`,
+        points: [
+          `<strong>Quy tắc tôn trọng, tuân thủ pháp luật:</strong> Nhắc nhở các bạn tôn trọng danh dự, nhân phẩm của bạn Hùng, không đăng nội dung xúc phạm, bôi nhọ người khác.`,
+          `<strong>Quy tắc lành mạnh:</strong> Yêu cầu Minh và các bạn ngừng sử dụng lời lẽ gay gắt, chế giễu; hướng dẫn giao tiếp văn minh, góp ý xây dựng thay vì công kích tập thể.`,
+          `<strong>Quy tắc an toàn, bảo mật thông tin:</strong> Đề nghị xoá bài viết/bình luận tiêu cực, không chia sẻ rộng hơn thông tin hoặc hình ảnh gây tổn thương cho Hùng.`,
+          `<strong>Quy tắc trách nhiệm &amp; hướng xử lí của lớp trưởng:</strong> Nhắn tin riêng động viên Hùng; trao đổi thẳng thắn với Minh để bạn nhận trách nhiệm và xin lỗi; nếu vụ việc nghiêm trọng thì báo giáo viên chủ nhiệm phối hợp giải quyết.`
+        ]
+      },
+      B_E2: {
+        q: `Tại một siêu thị lớn, thu ngân sử dụng đầu đọc mã vạch quét sản phẩm tại quầy thanh toán thay cho việc ghi chép hóa đơn bằng tay. Hãy nêu 2 lợi ích của việc thu thập dữ liệu tự động này đối với hoạt động quản lí siêu thị và phân biệt giữa 'truy xuất dữ liệu' với 'khai thác thông tin' trên dữ liệu bán hàng đó.`,
+        points: [
+          `<strong>2 lợi ích của thu thập dữ liệu tự động:</strong> (1) Giảm công sức nhập liệu thủ công, thanh toán nhanh và hạn chế tối đa sai sót; (2) Thu được khối lượng dữ liệu bán hàng lớn, chính xác, kịp thời phục vụ quản lí tồn kho và ra quyết định.`,
+          `<strong>Phân biệt Truy xuất dữ liệu:</strong> Là tìm kiếm, lọc, sắp xếp hoặc ghép nối dữ liệu có sẵn theo tiêu chí (ví dụ: tìm các hoá đơn bán ngày hôm nay, lọc sản phẩm còn tồn dưới 10 hộp).`,
+          `<strong>Phân biệt Khai thác thông tin:</strong> Là phân tích, thống kê, tính toán từ dữ liệu để rút ra thông tin hữu ích cho quyết định (ví dụ: thống kê tổng doanh thu tháng, xác định mặt hàng bán chạy nhất để nhập thêm).`
+        ]
+      },
+      B_E3: {
+        q: `So sánh kiến trúc Hệ CSDL tập trung và Hệ CSDL phân tán. Theo em, một chuỗi siêu thị lớn có nhiều chi nhánh ở các tỉnh thành khác nhau nên chọn kiến trúc nào? Vì sao?`,
+        points: [
+          `<strong>So sánh nơi lưu trữ &amp; xử lí:</strong> Hệ CSDL tập trung lưu toàn bộ CSDL trên một máy tính/máy chủ; thiết kế đơn giản, dễ đảm bảo nhất quán và bảo mật nhưng khó đáp ứng khi phân tán địa lí. Hệ CSDL phân tán lưu dữ liệu trên nhiều trạm tại các nơi khác nhau; triển khai phức tạp hơn nhưng tính sẵn sàng cao, tối ưu tốc độ cục bộ và giảm tải đường truyền.`,
+          `<strong>Lựa chọn cho chuỗi siêu thị lớn:</strong> Nên chọn <strong>Hệ CSDL phân tán</strong>.`,
+          `<strong>Lí do:</strong> Mỗi chi nhánh ở từng tỉnh thành truy xuất dữ liệu bán hàng tại chỗ rất nhanh, giảm tắc nghẽn đường truyền về trụ sở; khi một trạm gặp sự cố mạng, các chi nhánh khác vẫn hoạt động bình thường nhờ sao lưu phân tán và dễ mở rộng thêm chi nhánh mới.`
+        ]
+      },
+
+      C_E1: {
+        q: `Khi đang lướt mạng xã hội, em nhận được một email từ địa chỉ lạ thông báo: "Tài khoản ngân hàng của bạn sắp bị khóa vĩnh viễn do phát hiện đăng nhập bất thường. Hãy nháy ngay vào đường link bên dưới và nhập số CCCD cùng mã OTP trong vòng 10 phút để xác minh". Hãy vận dụng 3 nguyên tắc phòng tránh lừa đảo trên không gian số để phân tích dấu hiệu đáng ngờ và nêu cách xử lí an toàn.`,
+        points: [
+          `<strong>Dấu hiệu đáng ngờ:</strong> Email gửi từ địa chỉ lạ (không phải tên miền chính thức của ngân hàng); tạo áp lực thời gian gấp ('trong vòng 10 phút', 'khoá vĩnh viễn'); chứa đường link lạ và yêu cầu nhập thông tin nhạy cảm (số CCCD, mã OTP).`,
+          `<strong>Cách xử lí theo 3 nguyên tắc:</strong> (1) <em>Hãy chậm lại:</em> Không hoảng sợ, không nháy vội vào link; (2) <em>Kiểm tra ngay:</em> Tự mở ứng dụng chính thức của ngân hàng hoặc gọi tổng đài chính thức in trên thẻ để kiểm tra tình trạng tài khoản; (3) <em>Dừng lại, không gửi:</em> Tuyệt đối không nhập CCCD, mật khẩu hay mã OTP vào đường link lạ, xoá/báo cáo thư lừa đảo.`
+        ]
+      },
+      C_E2: {
+        q: `Tại một bệnh viện, hệ thống máy tính lưu trữ thông tin bệnh nhân, kết quả xét nghiệm và đơn thuốc. Hãy nêu 3 hoạt động cụ thể lần lượt minh họa cho: (1) Cập nhật dữ liệu, (2) Truy xuất dữ liệu, và (3) Khai thác thông tin trong công tác quản lí tại bệnh viện này.`,
+        points: [
+          `<strong>(1) Cập nhật dữ liệu:</strong> Tiếp nhận và nhập hồ sơ bệnh nhân mới nhập viện; bổ sung kết quả xét nghiệm mới hoặc sửa thông tin ngày sinh/địa chỉ bị nhập sai.`,
+          `<strong>(2) Truy xuất dữ liệu:</strong> Tìm kiếm hồ sơ bệnh án theo mã bệnh nhân; lọc danh sách đơn thuốc đã cấp cho một bệnh nhân trong ngày.`,
+          `<strong>(3) Khai thác thông tin:</strong> Thống kê tổng số lượt bệnh nhân khám theo từng chuyên khoa trong tháng, tính tỉ lệ sử dụng từng loại thuốc để lên kế hoạch dự trù thuốc và bố trí bác sĩ.`
+        ]
+      },
+      C_E3: {
+        q: `Trình bày vai trò của nhóm chức năng 'Bảo mật, an toàn CSDL' và nhóm chức năng 'Giao diện lập trình ứng dụng (API)' trong một Hệ quản trị cơ sở dữ liệu (Hệ QTCSDL).`,
+        points: [
+          `<strong>Nhóm chức năng Bảo mật, an toàn CSDL:</strong> Kiểm soát quyền truy cập của người dùng (ngăn chặn truy xuất trái phép); kiểm soát giao dịch khi nhiều người truy cập đồng thời (tránh tranh chấp dữ liệu); hỗ trợ sao lưu dự phòng (backup) và khôi phục dữ liệu khi gặp sự cố.`,
+          `<strong>Nhóm chức năng Giao diện lập trình ứng dụng (API):</strong> Cung cấp các công cụ và hàm giao tiếp để nhà phát triển viết phần mềm ứng dụng gửi câu truy vấn tới CSDL và nhận kết quả trả về cho người dùng.`
+        ]
+      },
+
+      D_E1: {
+        q: `Em cần mua một chiếc tai nghe không dây trực tuyến và tình cờ thấy một trang web lạ rao bán mẫu tai nghe chính hãng với giá rẻ hơn 80% so với thị trường, kèm dòng chữ "Chỉ còn 3 phút khuyến mãi, chuyển khoản trước 100% qua tài khoản cá nhân để giữ hàng". Hãy chỉ ra 2 dấu hiệu nghi ngờ trang web giả mạo và nêu 2 biện pháp mua hàng trực tuyến an toàn để tránh bị lừa đảo.`,
+        points: [
+          `<strong>2 dấu hiệu nghi ngờ lừa đảo:</strong> (1) Giá bán rẻ bất thường (giảm 80% so với hàng chính hãng) và dùng chiêu thúc ép thời gian ('chỉ còn 3 phút'); (2) Tên miền trang web lạ và yêu cầu chuyển khoản trước 100% qua tài khoản cá nhân.`,
+          `<strong>2 biện pháp mua hàng an toàn:</strong> (1) Chỉ mua trên sàn thương mại điện tử uy tín hoặc website chính thức của hãng (kiểm tra kĩ đường dẫn, đánh giá người mua); (2) Chọn hình thức thanh toán khi nhận hàng (COD) hoặc qua cổng thanh toán trung gian an toàn của sàn, không chuyển khoản trước cho tài khoản cá nhân lạ.`
+        ]
+      },
+      D_E2: {
+        q: `Tại một trạm bán xăng hiện đại, khi nhân viên nhấc vòi bơm xăng cho khách, hệ thống tự động ghi nhận số lít xăng đã bơm, số tiền và thời điểm giao dịch vào máy tính chủ. Hãy cho biết hoạt động này thuộc quy trình nào đã học ở Bài 10 và nêu 2 thông tin hữu ích mà ban quản lí trạm xăng có thể khai thác được từ nguồn dữ liệu lưu trữ đó.`,
+        points: [
+          `<strong>Quy trình ở Bài 10:</strong> Thuộc hoạt động <strong>Thu thập dữ liệu tự động</strong> (giảm công sức nhập tay, tránh sai sót và ghi nhận dữ liệu tức thời).`,
+          `<strong>2 thông tin hữu ích có thể khai thác:</strong> (1) Thống kê tổng sản lượng xăng bán ra và tổng doanh thu theo từng ca làm việc/ngày/tháng; (2) Phân tích khung giờ cao điểm có lượng giao dịch lớn để bố trí nhân viên phục vụ hợp lí và dự báo thời điểm cần nhập thêm xăng.`
+        ]
+      },
+      D_E3: {
+        q: `Khi nhiều người dùng cùng truy cập và thao tác đồng thời trên một CSDL (ví dụ: hai nhân viên bán vé máy bay cùng đặt một số ghế duy nhất cho hai khách hàng khác nhau), Hệ QTCSDL sử dụng cơ chế nào để xử lí? Hãy giải thích ngắn gọn tầm quan trọng của cơ chế đó và phân biệt 2 nhóm chức năng: 'Định nghĩa dữ liệu' với 'Cập nhật và truy xuất dữ liệu'.`,
+        points: [
+          `<strong>Cơ chế xử lí:</strong> Hệ QTCSDL sử dụng cơ chế <strong>kiểm soát giao dịch đồng thời (tránh tranh chấp dữ liệu)</strong> thuộc nhóm chức năng Bảo mật, an toàn CSDL.`,
+          `<strong>Tầm quan trọng:</strong> Đảm bảo hai giao dịch không ghi đè lên nhau (không bán trùng cùng một ghế cho hai khách hàng), giữ nguyên tính nhất quán và toàn vẹn của CSDL.`,
+          `<strong>Phân biệt 2 nhóm chức năng:</strong> 'Định nghĩa dữ liệu' dùng để khai báo CSDL, tạo lập/sửa đổi cấu trúc bảng, khoá và ràng buộc toàn vẹn; còn 'Cập nhật và truy xuất dữ liệu' dùng để thêm, xoá, sửa và tìm kiếm, lọc dữ liệu thực tế lưu trong các bảng đó.`
+        ]
+      }
+    };
+
+    // Helper tạo 8 đề thi theo đúng thứ tự câu hỏi và thứ tự đáp án A/B/C/D, a/b/c/d trong từng đề nguồn
+    function makeMcq(id, perm) {
+      var base = MCQ_BANK[id];
+      var newOpts = perm.map(function(idx) { return base.opts[idx]; });
+      var newAns = perm.indexOf(base.ans);
+      return { q: base.q, opts: newOpts, ans: newAns, exp: base.exp };
+    }
+    function makeTf(id, perm) {
+      var base = TF_BANK[id];
+      var newItems = perm.map(function(idx) { return base.items[idx]; });
+      return { stem: base.stem, items: newItems };
+    }
+
+    var EXAMS = [
+      // Đề 1
+      {
+        id: 1,
+        name: `Đề 1`,
+        part1: [
+          makeMcq(`A1`, [0,1,2,3]),
+          makeMcq(`A2`, [0,1,2,3]),
+          makeMcq(`A3`, [0,1,2,3]),
+          makeMcq(`A4`, [0,1,2,3]),
+          makeMcq(`A5`, [0,1,2,3]),
+          makeMcq(`A6`, [0,1,2,3]),
+          makeMcq(`A7`, [0,1,2,3]),
+          makeMcq(`A8`, [0,1,2,3]),
+          makeMcq(`A9`, [0,1,2,3]),
+          makeMcq(`A10`, [0,1,2,3]),
+          makeMcq(`A11`, [0,1,2,3]),
+          makeMcq(`A12`, [0,1,2,3])
+        ],
+        part2: [
+          makeTf(`A_TF1`, [0,1,2,3]),
+          makeTf(`A_TF2`, [0,1,2,3]),
+          makeTf(`A_TF3`, [0,1,2,3]),
+          makeTf(`A_TF4`, [0,1,2,3])
+        ],
+        part3: [ESSAY_BANK.A_E1, ESSAY_BANK.A_E2, ESSAY_BANK.A_E3]
+      },
+      // Đề 2
+      {
+        id: 2,
+        name: `Đề 2`,
+        part1: [
+          makeMcq(`B1`, [0,1,2,3]),
+          makeMcq(`B2`, [0,1,2,3]),
+          makeMcq(`B3`, [0,1,2,3]),
+          makeMcq(`B4`, [0,1,2,3]),
+          makeMcq(`B5`, [0,1,2,3]),
+          makeMcq(`B6`, [0,1,2,3]),
+          makeMcq(`B7`, [0,1,2,3]),
+          makeMcq(`B8`, [0,1,2,3]),
+          makeMcq(`B9`, [0,1,2,3]),
+          makeMcq(`B10`, [0,1,2,3]),
+          makeMcq(`B11`, [0,1,2,3]),
+          makeMcq(`B12`, [0,1,2,3])
+        ],
+        part2: [
+          makeTf(`B_TF1`, [0,1,2,3]),
+          makeTf(`B_TF2`, [0,1,2,3]),
+          makeTf(`B_TF3`, [0,1,2,3]),
+          makeTf(`B_TF4`, [0,1,2,3])
+        ],
+        part3: [ESSAY_BANK.B_E1, ESSAY_BANK.B_E2, ESSAY_BANK.B_E3]
+      },
+      // Đề 3
+      {
+        id: 3,
+        name: `Đề 3`,
+        part1: [
+          makeMcq(`A3`, [3,2,0,1]),
+          makeMcq(`A9`, [3,2,0,1]),
+          makeMcq(`A1`, [1,0,3,2]),
+          makeMcq(`A7`, [3,0,2,1]),
+          makeMcq(`A10`, [3,1,2,0]),
+          makeMcq(`A6`, [0,2,1,3]),
+          makeMcq(`A4`, [2,1,3,0]),
+          makeMcq(`A5`, [3,2,1,0]),
+          makeMcq(`A12`, [0,3,2,1]),
+          makeMcq(`A2`, [1,0,2,3]),
+          makeMcq(`A11`, [0,3,2,1]),
+          makeMcq(`A8`, [2,1,3,0])
+        ],
+        part2: [
+          makeTf(`A_TF2`, [3,2,1,0]),
+          makeTf(`A_TF4`, [1,2,0,3]),
+          makeTf(`A_TF1`, [0,1,2,3]),
+          makeTf(`A_TF3`, [0,2,1,3])
+        ],
+        part3: [ESSAY_BANK.A_E3, ESSAY_BANK.A_E2, ESSAY_BANK.A_E1]
+      },
+      // Đề 4
+      {
+        id: 4,
+        name: `Đề 4`,
+        part1: [
+          makeMcq(`B8`, [2,1,3,0]),
+          makeMcq(`B12`, [2,3,0,1]),
+          makeMcq(`B7`, [0,1,2,3]),
+          makeMcq(`B3`, [1,3,2,0]),
+          makeMcq(`B2`, [1,0,2,3]),
+          makeMcq(`B1`, [3,0,1,2]),
+          makeMcq(`B9`, [2,1,3,0]),
+          makeMcq(`B10`, [0,2,3,1]),
+          makeMcq(`B5`, [0,2,3,1]),
+          makeMcq(`B11`, [2,0,3,1]),
+          makeMcq(`B4`, [1,3,0,2]),
+          makeMcq(`B6`, [2,1,3,0])
+        ],
+        part2: [
+          makeTf(`B_TF3`, [1,0,3,2]),
+          makeTf(`B_TF2`, [2,1,0,3]),
+          makeTf(`B_TF1`, [1,3,2,0]),
+          makeTf(`B_TF4`, [1,2,0,3])
+        ],
+        part3: [ESSAY_BANK.B_E3, ESSAY_BANK.B_E1, ESSAY_BANK.B_E2]
+      },
+      // Đề 5
+      {
+        id: 5,
+        name: `Đề 5`,
+        part1: [
+          makeMcq(`C1`, [0,1,2,3]),
+          makeMcq(`C2`, [0,1,2,3]),
+          makeMcq(`C3`, [0,1,2,3]),
+          makeMcq(`C4`, [0,1,2,3]),
+          makeMcq(`C5`, [0,1,2,3]),
+          makeMcq(`C6`, [0,1,2,3]),
+          makeMcq(`C7`, [0,1,2,3]),
+          makeMcq(`C8`, [0,1,2,3]),
+          makeMcq(`C9`, [0,1,2,3]),
+          makeMcq(`C10`, [0,1,2,3]),
+          makeMcq(`C11`, [0,1,2,3]),
+          makeMcq(`C12`, [0,1,2,3])
+        ],
+        part2: [
+          makeTf(`C_TF1`, [0,1,2,3]),
+          makeTf(`C_TF2`, [0,1,2,3]),
+          makeTf(`C_TF3`, [0,1,2,3]),
+          makeTf(`C_TF4`, [0,1,2,3])
+        ],
+        part3: [ESSAY_BANK.C_E1, ESSAY_BANK.C_E2, ESSAY_BANK.C_E3]
+      },
+      // Đề 6
+      {
+        id: 6,
+        name: `Đề 6`,
+        part1: [
+          makeMcq(`D1`, [0,1,2,3]),
+          makeMcq(`D2`, [0,1,2,3]),
+          makeMcq(`D3`, [0,1,2,3]),
+          makeMcq(`D4`, [0,1,2,3]),
+          makeMcq(`D5`, [0,1,2,3]),
+          makeMcq(`D6`, [0,1,2,3]),
+          makeMcq(`D7`, [0,1,2,3]),
+          makeMcq(`D8`, [0,1,2,3]),
+          makeMcq(`D9`, [0,1,2,3]),
+          makeMcq(`D10`, [0,1,2,3]),
+          makeMcq(`D11`, [0,1,2,3]),
+          makeMcq(`D12`, [0,1,2,3])
+        ],
+        part2: [
+          makeTf(`D_TF1`, [0,1,2,3]),
+          makeTf(`D_TF2`, [0,1,2,3]),
+          makeTf(`D_TF3`, [0,1,2,3]),
+          makeTf(`D_TF4`, [0,1,2,3])
+        ],
+        part3: [ESSAY_BANK.D_E1, ESSAY_BANK.D_E2, ESSAY_BANK.D_E3]
+      },
+      // Đề 7
+      {
+        id: 7,
+        name: `Đề 7`,
+        part1: [
+          makeMcq(`C11`, [2,3,0,1]),
+          makeMcq(`C10`, [3,1,0,2]),
+          makeMcq(`C6`, [0,3,2,1]),
+          makeMcq(`C7`, [3,2,1,0]),
+          makeMcq(`C12`, [0,1,3,2]),
+          makeMcq(`C5`, [3,0,2,1]),
+          makeMcq(`C8`, [3,0,2,1]),
+          makeMcq(`C2`, [1,3,0,2]),
+          makeMcq(`C3`, [3,1,2,0]),
+          makeMcq(`C4`, [0,3,2,1]),
+          makeMcq(`C1`, [0,1,2,3]),
+          makeMcq(`C9`, [0,3,1,2])
+        ],
+        part2: [
+          makeTf(`C_TF4`, [0,1,2,3]),
+          makeTf(`C_TF1`, [1,3,2,0]),
+          makeTf(`C_TF3`, [3,0,2,1]),
+          makeTf(`C_TF2`, [2,1,3,0])
+        ],
+        part3: [ESSAY_BANK.C_E2, ESSAY_BANK.C_E3, ESSAY_BANK.C_E1]
+      },
+      // Đề 8
+      {
+        id: 8,
+        name: `Đề 8`,
+        part1: [
+          makeMcq(`D2`, [0,3,2,1]),
+          makeMcq(`D9`, [0,3,2,1]),
+          makeMcq(`D11`, [3,1,0,2]),
+          makeMcq(`D5`, [1,2,0,3]),
+          makeMcq(`D4`, [0,2,3,1]),
+          makeMcq(`D1`, [0,3,2,1]),
+          makeMcq(`D6`, [0,1,2,3]),
+          makeMcq(`D12`, [2,3,0,1]),
+          makeMcq(`D7`, [3,0,2,1]),
+          makeMcq(`D10`, [0,2,3,1]),
+          makeMcq(`D3`, [1,2,3,0]),
+          makeMcq(`D8`, [2,3,1,0])
+        ],
+        part2: [
+          makeTf(`D_TF1`, [0,2,1,3]),
+          makeTf(`D_TF3`, [2,0,3,1]),
+          makeTf(`D_TF4`, [1,2,0,3]),
+          makeTf(`D_TF2`, [2,1,3,0])
+        ],
+        part3: [ESSAY_BANK.D_E2, ESSAY_BANK.D_E3, ESSAY_BANK.D_E1]
+      }
+    ];
+
+    // =========================================================================
+    // 3. TRẠNG THÁI ỨNG DỤNG & LƯU TRỮ (STATE PERSISTENCE)
+    // =========================================================================
+    var appState = {
+      mode: 'theory',
+      activeLessonId: 1,
+      activeTopicId: 0,
+      searchQuery: '',
+      completedLessons: [],
+      activeExamId: 1,
+      exams: {} // examId -> { p1: {}, p2: {}, submitted: false, p3Open: {}, p3Notes: {} }
+    };
+
+    var timerSeconds = 45 * 60;
+    var timerInterval = null;
+    var timerRunning = false;
+    var timerEndAt = 0;
+    var mobileTocOpen = false;
+
+    function getExamRecord(examId) {
+      var key = String(examId);
+      if (!appState.exams[key]) {
+        appState.exams[key] = {
+          p1: {},
+          p2: {},
+          submitted: false,
+          p3Open: {},
+          p3Notes: {}
+        };
+      }
+      return appState.exams[key];
+    }
+
+    var STORAGE_KEY = 'so-tay-tin-hoc-11-thay-thao-v1';
+
+    function safeLocalSave() {
+      try {
+        window.localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (err) { /* Safari chế độ riêng tư hoặc bị chặn lưu trữ: bỏ qua */ }
+    }
+
+    function safeLocalLoad() {
+      try {
+        var raw = window.localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : null;
+      } catch (err) { return null; }
+    }
+
+    async function persistState() {
+      safeLocalSave();
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (err) {
+        // Offline standalone fallback silently ignores shim errors
+      }
+    }
+
+    async function loadInitialState() {
+      try {
+        var saved = null;
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+          saved = await window.notebookAppApi.getAppState();
+        }
+        if (!saved || typeof saved !== 'object') saved = safeLocalLoad();
+        {
+          if (saved && typeof saved === 'object') {
+            if (saved.mode === 'theory' || saved.mode === 'exam') appState.mode = saved.mode;
+            if (typeof saved.activeLessonId === 'number') appState.activeLessonId = saved.activeLessonId;
+            if (typeof saved.activeTopicId === 'number') appState.activeTopicId = saved.activeTopicId;
+            if (Array.isArray(saved.completedLessons)) appState.completedLessons = saved.completedLessons;
+            if (typeof saved.activeExamId === 'number') appState.activeExamId = saved.activeExamId;
+            if (saved.exams && typeof saved.exams === 'object') appState.exams = saved.exams;
+          }
+        }
+      } catch (err) {
+        // Safe fallback
+      }
+    }
+
+    // =========================================================================
+    // 4. ĐIỀU HƯỚNG CHẾ ĐỘ & LÝ THUYẾT
+    // =========================================================================
+    function switchMode(mode) {
+      appState.mode = mode;
+      var theoryView = document.getElementById('theory-view');
+      var examView = document.getElementById('exam-view');
+      var theoryBtn = document.getElementById('tab-theory-btn');
+      var examBtn = document.getElementById('tab-exam-btn');
+
+      if (mode === 'theory') {
+        if (theoryView) theoryView.classList.remove('hidden');
+        if (examView) examView.classList.add('hidden');
+        if (theoryBtn) theoryBtn.classList.add('is-active');
+        if (examBtn) examBtn.classList.remove('is-active');
+        renderTheoryView();
+      } else {
+        if (theoryView) theoryView.classList.add('hidden');
+        if (examView) examView.classList.remove('hidden');
+        if (theoryBtn) theoryBtn.classList.remove('is-active');
+        if (examBtn) examBtn.classList.add('is-active');
+        renderExamView();
+      }
+      persistState();
+    }
+
+    function toggleMobileToc() {
+      mobileTocOpen = !mobileTocOpen;
+      var sidebar = document.getElementById('theory-sidebar');
+      if (sidebar) {
+        if (mobileTocOpen) sidebar.classList.add('is-mobile-open');
+        else sidebar.classList.remove('is-mobile-open');
+      }
+    }
+
+    function setTopicFilter(topicId) {
+      appState.activeTopicId = topicId;
+      renderTheorySidebar();
+      persistState();
+    }
+
+    function onLessonSearch(val) {
+      appState.searchQuery = String(val || '').trim().toLowerCase();
+      renderTheorySidebar();
+    }
+
+    function smoothScrollTo(el, block) {
+      if (!el) return;
+      try { el.scrollIntoView({ behavior: 'smooth', block: block }); }
+      catch (e) { el.scrollIntoView(); }
+    }
+
+    function selectLesson(lessonId) {
+      appState.activeLessonId = lessonId;
+      if (mobileTocOpen) {
+        mobileTocOpen = false;
+        var sidebar = document.getElementById('theory-sidebar');
+        if (sidebar) sidebar.classList.remove('is-mobile-open');
+      }
+      renderTheoryView();
+      persistState();
+      var reader = document.getElementById('book-page-reader');
+      if (reader && window.innerWidth <= 820) {
+        smoothScrollTo(reader, 'start');
+      }
+    }
+
+    function toggleLessonDone(lessonId) {
+      var idx = appState.completedLessons.indexOf(lessonId);
+      if (idx === -1) appState.completedLessons.push(lessonId);
+      else appState.completedLessons.splice(idx, 1);
+      renderTheoryView();
+      persistState();
+    }
+
+    function renderTheoryStrip() {
+      var cellsEl = document.getElementById('theory-strip-cells');
+      var progEl = document.getElementById('theory-progress-text');
+      var mobileBadge = document.getElementById('mobile-current-lesson-badge');
+      if (progEl) {
+        progEl.textContent = appState.completedLessons.length + `/16 bài đã ôn`;
+      }
+      if (mobileBadge) {
+        mobileBadge.textContent = `Bài ` + appState.activeLessonId + ` / 16`;
+      }
+      if (!cellsEl) return;
+      var html = '';
+      for (var i = 0; i < LESSONS.length; i++) {
+        var ls = LESSONS[i];
+        var cls = 'almanac-cell';
+        if (ls.id === appState.activeLessonId) cls += ' is-current';
+        else if (appState.completedLessons.indexOf(ls.id) !== -1) cls += ' is-done';
+        html += `<button type="button" class="` + cls + `" title="` + escapeHtml(ls.title) + `" onclick="selectLesson(` + ls.id + `)">B` + ls.id + `</button>`;
+      }
+      cellsEl.innerHTML = html;
+    }
+
+    function renderTheorySidebar() {
+      var pillsEl = document.getElementById('topic-filter-pills');
+      var listEl = document.getElementById('lesson-nav-list');
+
+      if (pillsEl) {
+        var pHtml = '';
+        for (var t = 0; t < TOPICS.length; t++) {
+          var tp = TOPICS[t];
+          var activeCls = tp.id === appState.activeTopicId ? ' is-active' : '';
+          var shortLabel = tp.id === 0 ? `Tất cả` : `CĐ ` + tp.id;
+          pHtml += `<button type="button" class="topic-pill` + activeCls + `" onclick="setTopicFilter(` + tp.id + `)" title="` + escapeHtml(tp.name) + `">` + shortLabel + `</button>`;
+        }
+        pillsEl.innerHTML = pHtml;
+      }
+
+      if (listEl) {
+        var filtered = LESSONS.filter(function(ls) {
+          var topicMatch = appState.activeTopicId === 0 || ls.topicId === appState.activeTopicId;
+          if (!topicMatch) return false;
+          if (!appState.searchQuery) return true;
+          var haystack = (ls.title + ' ' + ls.topicName + ' ' + ls.sections.map(function(s){ return s.heading + ' ' + s.html; }).join(' ')).toLowerCase();
+          return haystack.indexOf(appState.searchQuery) !== -1;
+        });
+
+        if (filtered.length === 0) {
+          listEl.innerHTML = `<p style="color: var(--on-surface-variant); padding: var(--space-sm); margin: 0;">Không tìm thấy bài học phù hợp. Hãy thử từ khóa khác hoặc chọn Tất cả.</p>`;
+          return;
+        }
+
+        var lHtml = '';
+        for (var i = 0; i < filtered.length; i++) {
+          var item = filtered[i];
+          var isAct = item.id === appState.activeLessonId ? ' is-active' : '';
+          var isDone = appState.completedLessons.indexOf(item.id) !== -1;
+          var doneBadge = isDone ? `<span class="done-dot">✓ Đã ôn</span>` : ``;
+          lHtml += `<button type="button" class="lesson-nav-item` + isAct + `" onclick="selectLesson(` + item.id + `)">
+            <span class="lesson-nav-meta"><span>Chủ đề ` + item.topicId + `</span>` + doneBadge + `</span>
+            <span class="lesson-nav-title">` + escapeHtml(item.title) + `</span>
+          </button>`;
+        }
+        listEl.innerHTML = lHtml;
+      }
+    }
+
+    function renderBookPage() {
+      var reader = document.getElementById('book-page-reader');
+      if (!reader) return;
+      var lesson = LESSONS[0];
+      for (var i = 0; i < LESSONS.length; i++) {
+        if (LESSONS[i].id === appState.activeLessonId) {
+          lesson = LESSONS[i];
+          break;
+        }
+      }
+
+      var isDone = appState.completedLessons.indexOf(lesson.id) !== -1;
+      var sectionsHtml = '';
+      for (var s = 0; s < lesson.sections.length; s++) {
+        var sec = lesson.sections[s];
+        sectionsHtml += `<div class="book-section">
+          <h3>` + sec.heading + `</h3>
+          ` + sec.html + `
+        </div>`;
+      }
+
+      var takeawayItems = '';
+      for (var k = 0; k < lesson.keyTakeaway.length; k++) {
+        takeawayItems += `<li>` + lesson.keyTakeaway[k] + `</li>`;
+      }
+
+      var prevBtn = lesson.id > 1
+        ? `<button type="button" class="btn btn-secondary" onclick="selectLesson(` + (lesson.id - 1) + `)">« Bài ` + (lesson.id - 1) + `</button>`
+        : `<span></span>`;
+      var nextBtn = lesson.id < LESSONS.length
+        ? `<button type="button" class="btn btn-primary" onclick="selectLesson(` + (lesson.id + 1) + `)">Bài ` + (lesson.id + 1) + ` »</button>`
+        : `<button type="button" class="btn btn-ochre" onclick="switchMode('exam')">Chuyển sang Thi thử 8 Đề »</button>`;
+
+      var markBtnText = isDone ? `✓ Đã đánh dấu hoàn thành` : `Đánh dấu đã ôn xong bài này`;
+      var markBtnCls = isDone ? `btn btn-primary` : `btn btn-ochre`;
+
+      reader.innerHTML = `
+        <div class="book-page-header">
+          <span class="book-chapter-tag">` + escapeHtml(lesson.topicName) + `</span>
+          <h2 class="book-lesson-title">` + escapeHtml(lesson.title) + `</h2>
+        </div>
+        ` + sectionsHtml + `
+        <div class="leaf-callout">
+          <div class="leaf-callout-title">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            Ghi nhớ trọng tâm – Bài ` + lesson.id + `
+          </div>
+          <ul style="margin: 0; padding-left: 1.25rem; display: grid; gap: 4px;">` + takeawayItems + `</ul>
+        </div>
+        <div class="book-footer-nav">
+          ` + prevBtn + `
+          <button type="button" class="` + markBtnCls + `" onclick="toggleLessonDone(` + lesson.id + `)">` + markBtnText + `</button>
+          ` + nextBtn + `
+        </div>
+      `;
+    }
+
+    function renderTheoryView() {
+      renderTheoryStrip();
+      renderTheorySidebar();
+      renderBookPage();
+    }
+
+    // =========================================================================
+    // 5. CHẾ ĐỘ THI THỬ 8 ĐỀ & CHẤM ĐIỂM TỰ ĐỘNG
+    // =========================================================================
+    function getScoreForTfQuestion(correctCount) {
+      if (correctCount === 1) return 0.1;
+      if (correctCount === 2) return 0.25;
+      if (correctCount === 3) return 0.5;
+      if (correctCount === 4) return 1.0;
+      return 0;
+    }
+
+    function computeExamScore(exam, rec) {
+      var p1Correct = 0;
+      for (var i = 0; i < exam.part1.length; i++) {
+        if (rec.p1[String(i)] === exam.part1[i].ans) p1Correct++;
+      }
+      var p1Score = p1Correct * 0.25;
+
+      var p2Score = 0;
+      var p2CorrectItems = 0;
+      for (var j = 0; j < exam.part2.length; j++) {
+        var qObj = exam.part2[j];
+        var cnt = 0;
+        for (var k = 0; k < qObj.items.length; k++) {
+          var chosen = rec.p2[j + '_' + k];
+          if (chosen === qObj.items[k].ans) {
+            cnt++;
+            p2CorrectItems++;
+          }
+        }
+        p2Score += getScoreForTfQuestion(cnt);
+      }
+
+      return {
+        p1Correct: p1Correct,
+        p1Score: p1Score,
+        p2CorrectItems: p2CorrectItems,
+        p2Score: p2Score,
+        total: p1Score + p2Score
+      };
+    }
+
+    function selectExam(examId) {
+      appState.activeExamId = examId;
+      var msgEl = document.getElementById('exam-validation-msg');
+      if (msgEl) msgEl.classList.add('hidden');
+      renderExamView();
+      persistState();
+    }
+
+    function chooseMcq(qIndex, optIndex) {
+      var examId = appState.activeExamId;
+      var rec = getExamRecord(examId);
+      if (rec.submitted) return;
+      rec.p1[String(qIndex)] = optIndex;
+      renderPart1();
+      updateExamCompletionStatus();
+      persistState();
+    }
+
+    function chooseTf(qIndex, itemIndex, val) {
+      var examId = appState.activeExamId;
+      var rec = getExamRecord(examId);
+      if (rec.submitted) return;
+      rec.p2[qIndex + '_' + itemIndex] = val;
+      renderPart2();
+      updateExamCompletionStatus();
+      persistState();
+    }
+
+    function toggleEssayAnswer(qIndex) {
+      var rec = getExamRecord(appState.activeExamId);
+      var key = String(qIndex);
+      rec.p3Open[key] = !rec.p3Open[key];
+      renderPart3();
+      persistState();
+    }
+
+    function onEssayNoteInput(qIndex, val) {
+      var rec = getExamRecord(appState.activeExamId);
+      rec.p3Notes[String(qIndex)] = val;
+      persistState();
+    }
+
+    function countExamAnswered(exam, rec) {
+      var p1Done = 0;
+      for (var i = 0; i < exam.part1.length; i++) {
+        if (typeof rec.p1[String(i)] === 'number') p1Done++;
+      }
+      var p2Done = 0;
+      for (var j = 0; j < exam.part2.length; j++) {
+        for (var k = 0; k < exam.part2[j].items.length; k++) {
+          if (typeof rec.p2[j + '_' + k] === 'boolean') p2Done++;
+        }
+      }
+      return { p1Done: p1Done, p2Done: p2Done };
+    }
+
+    function updateExamCompletionStatus() {
+      var exam = getActiveExam();
+      var rec = getExamRecord(exam.id);
+      var counts = countExamAnswered(exam, rec);
+      var statusEl = document.getElementById('exam-completion-status');
+      var submitBtn = document.getElementById('submit-exam-btn');
+      var resetBtn = document.getElementById('reset-exam-btn');
+      var summaryEl = document.getElementById('exam-score-summary');
+      var msgEl = document.getElementById('exam-validation-msg');
+
+      if (statusEl) {
+        statusEl.textContent = `Tiến độ làm bài: Phần I (` + counts.p1Done + `/12 câu) • Phần II (` + counts.p2Done + `/16 ý)`;
+      }
+
+      if (rec.submitted) {
+        if (submitBtn) submitBtn.classList.add('hidden');
+        if (resetBtn) {
+          resetBtn.classList.remove('hidden');
+          resetBtn.dataset.armed = 'false';
+          resetBtn.textContent = `Làm lại Phần I & II`;
+        }
+        if (msgEl) msgEl.classList.add('hidden');
+        if (summaryEl) {
+          var sc = computeExamScore(exam, rec);
+          summaryEl.classList.remove('hidden');
+          summaryEl.innerHTML = `
+            <div class="score-tile">
+              <div class="score-tile-val">` + sc.p1Score.toFixed(2).replace('.', ',') + ` / 3,00</div>
+              <div class="score-tile-lbl">Phần I (` + sc.p1Correct + `/12 câu đúng)</div>
+            </div>
+            <div class="score-tile">
+              <div class="score-tile-val">` + sc.p2Score.toFixed(2).replace('.', ',') + ` / 4,00</div>
+              <div class="score-tile-lbl">Phần II (` + sc.p2CorrectItems + `/16 ý đúng)</div>
+            </div>
+            <div class="score-tile">
+              <div class="score-tile-val">` + sc.total.toFixed(2).replace('.', ',') + ` / 7,00</div>
+              <div class="score-tile-lbl">Tổng điểm trắc nghiệm</div>
+            </div>
+          `;
+        }
+      } else {
+        if (submitBtn) submitBtn.classList.remove('hidden');
+        if (resetBtn) resetBtn.classList.add('hidden');
+        if (summaryEl) summaryEl.classList.add('hidden');
+      }
+    }
+
+    function submitExamParts() {
+      var exam = getActiveExam();
+      var rec = getExamRecord(exam.id);
+      var counts = countExamAnswered(exam, rec);
+      var msgEl = document.getElementById('exam-validation-msg');
+
+      if (counts.p1Done < 12 || counts.p2Done < 16) {
+        var missingP1 = 12 - counts.p1Done;
+        var missingP2 = 16 - counts.p2Done;
+        var parts = [];
+        if (missingP1 > 0) parts.push(`còn ` + missingP1 + ` câu ở Phần I`);
+        if (missingP2 > 0) parts.push(`còn ` + missingP2 + ` ý ở Phần II`);
+        if (msgEl) {
+          msgEl.classList.remove('hidden');
+          msgEl.innerHTML = `Bạn cần hoàn thành toàn bộ Phần I và Phần II trước khi mở đáp án (hiện ` + parts.join(' và ') + ` chưa chọn). <button type="button" class="btn btn-secondary" style="min-height: 34px; padding: 4px 10px; margin-left: 8px;" onclick="scrollToFirstUnanswered()">Đi tới câu chưa làm</button>`;
+        }
+        return;
+      }
+
+      rec.submitted = true;
+      if (timerRunning) toggleExamTimer();
+      renderExamView();
+      persistState();
+      var panel = document.getElementById('exam-submit-panel');
+      if (panel) smoothScrollTo(panel, 'center');
+    }
+
+    function scrollToFirstUnanswered() {
+      var exam = getActiveExam();
+      var rec = getExamRecord(exam.id);
+      for (var i = 0; i < exam.part1.length; i++) {
+        if (typeof rec.p1[String(i)] !== 'number') {
+          var el1 = document.getElementById('p1-q-' + i);
+          if (el1) {
+            el1.classList.add('is-unanswered-highlight');
+            smoothScrollTo(el1, 'center');
+          }
+          return;
+        }
+      }
+      for (var j = 0; j < exam.part2.length; j++) {
+        for (var k = 0; k < exam.part2[j].items.length; k++) {
+          if (typeof rec.p2[j + '_' + k] !== 'boolean') {
+            var el2 = document.getElementById('p2-q-' + j);
+            if (el2) {
+              el2.classList.add('is-unanswered-highlight');
+              smoothScrollTo(el2, 'center');
+            }
+            return;
+          }
+        }
+      }
+    }
+
+    function resetCurrentExam(btn) {
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = `Bấm lần nữa để xác nhận làm lại`;
+        return;
+      }
+      btn.dataset.armed = 'false';
+      var rec = getExamRecord(appState.activeExamId);
+      rec.p1 = {};
+      rec.p2 = {};
+      rec.submitted = false;
+      renderExamView();
+      persistState();
+    }
+
+    function getActiveExam() {
+      for (var i = 0; i < EXAMS.length; i++) {
+        if (EXAMS[i].id === appState.activeExamId) return EXAMS[i];
+      }
+      return EXAMS[0];
+    }
+
+    function renderExamSelector() {
+      var gridEl = document.getElementById('exam-pills-grid');
+      var progEl = document.getElementById('exam-progress-text');
+      var doneCount = 0;
+      for (var e = 0; e < EXAMS.length; e++) {
+        if (getExamRecord(EXAMS[e].id).submitted) doneCount++;
+      }
+      if (progEl) progEl.textContent = doneCount + `/8 đề đã hoàn thành`;
+      if (!gridEl) return;
+
+      var html = '';
+      for (var i = 0; i < EXAMS.length; i++) {
+        var ex = EXAMS[i];
+        var rec = getExamRecord(ex.id);
+        var actCls = ex.id === appState.activeExamId ? ' is-active' : '';
+        var subText = `Chưa làm`;
+        if (rec.submitted) {
+          var sc = computeExamScore(ex, rec);
+          subText = `Đã nộp: ` + sc.total.toFixed(2).replace('.', ',') + `/7đ`;
+        } else {
+          var cnt = countExamAnswered(ex, rec);
+          if (cnt.p1Done > 0 || cnt.p2Done > 0) {
+            subText = `Đang làm (` + (cnt.p1Done + cnt.p2Done) + `/28)`;
+          }
+        }
+        html += `<button type="button" class="exam-pill` + actCls + `" onclick="selectExam(` + ex.id + `)">
+          <span class="exam-pill-title">` + ex.name + `</span>
+          <span class="exam-pill-sub">` + subText + `</span>
+        </button>`;
+      }
+      gridEl.innerHTML = html;
+    }
+
+    function renderPart1() {
+      var container = document.getElementById('part1-questions-container');
+      if (!container) return;
+      var exam = getActiveExam();
+      var rec = getExamRecord(exam.id);
+      var letters = ['A', 'B', 'C', 'D'];
+      var html = '';
+
+      for (var i = 0; i < exam.part1.length; i++) {
+        var item = exam.part1[i];
+        var chosen = rec.p1[String(i)];
+        var optsHtml = '';
+
+        for (var j = 0; j < item.opts.length; j++) {
+          var optCls = 'option-btn';
+          if (rec.submitted) {
+            if (j === item.ans) optCls += ' is-correct';
+            else if (chosen === j && chosen !== item.ans) optCls += ' is-wrong';
+          } else if (chosen === j) {
+            optCls += ' is-selected';
+          }
+          var disAttr = rec.submitted ? ' disabled' : '';
+          optsHtml += `<button type="button" class="` + optCls + `"` + disAttr + ` onclick="chooseMcq(` + i + `, ` + j + `)">
+            <span class="option-letter">` + letters[j] + `</span>
+            <span>` + escapeHtml(item.opts[j]) + `</span>
+          </button>`;
+        }
+
+        var fbHtml = '';
+        if (rec.submitted) {
+          var isRight = chosen === item.ans;
+          var fbCls = isRight ? 'answer-feedback' : 'answer-feedback is-wrong-fb';
+          var statusWord = isRight ? `Chính xác (+0,25đ)` : `Chưa đúng — Đáp án đúng là ` + letters[item.ans];
+          fbHtml = `<div class="` + fbCls + `">
+            <strong>` + statusWord + `</strong>
+            <span>` + escapeHtml(item.exp) + `</span>
+          </div>`;
+        }
+
+        html += `<div id="p1-q-` + i + `" class="question-block">
+          <p class="question-stem"><span class="q-num">Câu ` + (i + 1) + `.</span>` + escapeHtml(item.q) + `</p>
+          <div class="options-list">` + optsHtml + `</div>
+          ` + fbHtml + `
+        </div>`;
+      }
+      container.innerHTML = html;
+    }
+
+    function renderPart2() {
+      var container = document.getElementById('part2-questions-container');
+      if (!container) return;
+      var exam = getActiveExam();
+      var rec = getExamRecord(exam.id);
+      var subLetters = ['a)', 'b)', 'c)', 'd)'];
+      var html = '';
+
+      for (var i = 0; i < exam.part2.length; i++) {
+        var qObj = exam.part2[i];
+        var rowsHtml = '';
+        var correctInQ = 0;
+
+        for (var k = 0; k < qObj.items.length; k++) {
+          var it = qObj.items[k];
+          var chosen = rec.p2[i + '_' + k];
+          var isRight = rec.submitted && chosen === it.ans;
+          if (isRight) correctInQ++;
+
+          var rowCls = 'tf-row';
+          if (rec.submitted) {
+            rowCls += isRight ? ' is-correct-row' : ' is-wrong-row';
+          }
+
+          var trueCls = 'tf-btn';
+          var falseCls = 'tf-btn';
+          if (rec.submitted) {
+            if (it.ans === true) trueCls += ' is-correct-answer';
+            else if (chosen === true && it.ans === false) trueCls += ' is-wrong-answer';
+
+            if (it.ans === false) falseCls += ' is-correct-answer';
+            else if (chosen === false && it.ans === true) falseCls += ' is-wrong-answer';
+          } else {
+            if (chosen === true) trueCls += ' is-selected';
+            if (chosen === false) falseCls += ' is-selected';
+          }
+
+          var disAttr = rec.submitted ? ' disabled' : '';
+          var itemFb = '';
+          if (rec.submitted) {
+            itemFb = `<div style="font-size: 0.86rem; color: var(--on-surface-variant); margin-top: 4px;">
+              <strong>Đáp án: ` + (it.ans ? `Đúng` : `Sai`) + `.</strong> ` + escapeHtml(it.exp) + `
+            </div>`;
+          }
+
+          rowsHtml += `<div class="` + rowCls + `">
+            <div>
+              <strong>` + subLetters[k] + `</strong> ` + escapeHtml(it.text) + itemFb + `
+            </div>
+            <div class="tf-controls">
+              <button type="button" class="` + trueCls + `"` + disAttr + ` onclick="chooseTf(` + i + `, ` + k + `, true)">Đúng</button>
+              <button type="button" class="` + falseCls + `"` + disAttr + ` onclick="chooseTf(` + i + `, ` + k + `, false)">Sai</button>
+            </div>
+          </div>`;
+        }
+
+        var qScoreBanner = '';
+        if (rec.submitted) {
+          var qPt = getScoreForTfQuestion(correctInQ);
+          qScoreBanner = `<div class="answer-feedback">
+            <strong>Kết quả Câu ` + (i + 1) + `: Đúng ` + correctInQ + `/4 ý (+` + qPt.toFixed(2).replace('.', ',') + ` điểm)</strong>
+          </div>`;
+        }
+
+        html += `<div id="p2-q-` + i + `" class="question-block">
+          <p class="question-stem"><span class="q-num">Câu ` + (i + 1) + `.</span>` + escapeHtml(qObj.stem) + `</p>
+          <div class="tf-rows">` + rowsHtml + `</div>
+          ` + qScoreBanner + `
+        </div>`;
+      }
+      container.innerHTML = html;
+    }
+
+    function renderPart3() {
+      var container = document.getElementById('part3-questions-container');
+      if (!container) return;
+      var exam = getActiveExam();
+      var rec = getExamRecord(exam.id);
+      var html = '';
+
+      for (var i = 0; i < exam.part3.length; i++) {
+        var es = exam.part3[i];
+        var isOpen = !!rec.p3Open[String(i)];
+        var savedNote = rec.p3Notes[String(i)] || '';
+        var btnText = isOpen ? `Ẩn đáp án gợi ý` : `Hiện đáp án gợi ý`;
+        var btnCls = isOpen ? `btn btn-secondary` : `btn btn-ochre`;
+
+        var pointsHtml = '';
+        for (var p = 0; p < es.points.length; p++) {
+          pointsHtml += `<li>` + es.points[p] + `</li>`;
+        }
+
+        var ansBox = isOpen
+          ? `<div class="essay-answer-box">
+              <strong>Gợi ý trả lời chuẩn (1,0 điểm):</strong>
+              <ul>` + pointsHtml + `</ul>
+            </div>`
+          : ``;
+
+        html += `<div class="question-block">
+          <p class="question-stem"><span class="q-num">Câu ` + (i + 1) + ` (1,0 điểm).</span>` + escapeHtml(es.q) + `</p>
+          <div class="field-group">
+            <label for="essay-note-` + i + `" class="field-label">Bài làm / dàn ý nháp của bạn (tùy chọn)</label>
+            <textarea id="essay-note-` + i + `" class="textarea-input" placeholder="Ghi nhanh ý chính trước khi bấm xem đáp án gợi ý..." oninput="onEssayNoteInput(` + i + `, this.value)">` + escapeHtml(savedNote) + `</textarea>
+          </div>
+          <div style="display: flex; justify-content: flex-start;">
+            <button type="button" class="` + btnCls + `" onclick="toggleEssayAnswer(` + i + `)">` + btnText + `</button>
+          </div>
+          ` + ansBox + `
+        </div>`;
+      }
+      container.innerHTML = html;
+    }
+
+    function renderExamView() {
+      var exam = getActiveExam();
+      var titleEl = document.getElementById('active-exam-title');
+      if (titleEl) titleEl.textContent = exam.name;
+      renderExamSelector();
+      renderPart1();
+      renderPart2();
+      renderPart3();
+      updateExamCompletionStatus();
+    }
+
+    // =========================================================================
+    // 6. ĐỒNG HỒ BẤM GIỜ 45 PHÚT & TIỆN ÍCH
+    // =========================================================================
+    function formatTime(sec) {
+      var m = Math.floor(sec / 60);
+      var s = sec % 60;
+      return (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+    }
+
+    function updateTimerUI() {
+      var el = document.getElementById('timer-display');
+      var btn = document.getElementById('timer-toggle-btn');
+      if (el) el.textContent = formatTime(timerSeconds);
+      if (btn) btn.textContent = timerRunning ? `Tạm dừng` : (timerSeconds === 45 * 60 ? `Bắt đầu` : `Tiếp tục`);
+    }
+
+    function tickTimer() {
+      if (!timerRunning) return;
+      var left = Math.max(0, Math.round((timerEndAt - Date.now()) / 1000));
+      timerSeconds = left;
+      if (left <= 0) {
+        clearInterval(timerInterval);
+        timerRunning = false;
+      }
+      updateTimerUI();
+    }
+
+    // Safari iOS làm chậm bộ đếm khi khóa màn hình / chuyển tab: cập nhật lại khi quay về
+    document.addEventListener('visibilitychange', function() {
+      if (!document.hidden) tickTimer();
+    });
+    window.addEventListener('pageshow', function() { tickTimer(); });
+    window.addEventListener('pagehide', safeLocalSave);
+
+    function toggleExamTimer() {
+      if (timerRunning) {
+        tickTimer();
+        clearInterval(timerInterval);
+        timerRunning = false;
+      } else {
+        if (timerSeconds <= 0) { updateTimerUI(); return; }
+        timerRunning = true;
+        timerEndAt = Date.now() + timerSeconds * 1000;
+        timerInterval = setInterval(tickTimer, 500);
+      }
+      updateTimerUI();
+    }
+
+    function resetExamTimer() {
+      clearInterval(timerInterval);
+      timerRunning = false;
+      timerSeconds = 45 * 60;
+      updateTimerUI();
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // =========================================================================
+    // 7. KHỞI TẠO ỨNG DỤNG
+    // =========================================================================
+    async function initApp() {
+      await loadInitialState();
+      updateTimerUI();
+      switchMode(appState.mode);
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
