@@ -1,0 +1,1427 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<title>BẮN BỌ KHÔNG GIAN - Tác giả: Thầy Thảo</title>
+<style>
+  * {
+    box-sizing: border-box;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+    margin: 0;
+    padding: 0;
+  }
+  html, body {
+    background-color: #06060a;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    font-family: 'Consolas', 'Courier New', monospace;
+    touch-action: none;
+  }
+  body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  canvas {
+    display: block;
+    background-color: #0c0c12;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    object-fit: contain;
+  }
+</style>
+</head>
+<body>
+<canvas id="gameCanvas" width="270" height="480"></canvas>
+
+<script>
+// ==========================================
+// 1. CẤU HÌNH HỆ THỐNG, FULLSCREEN & BẢNG MÀU NES
+// ==========================================
+const NATIVE_W = 270;
+const NATIVE_H = 480;
+const TOTAL_WAVES = 25;
+const BOSS_WAVES = new Set([5, 10, 15, 20, 25]);
+const SAVE_KEY = "ban_bo_khong_gian_save_v2";
+
+const COLORS = {
+  BLACK:     "#0c0c12",
+  DARK_BLUE: "#08163a",
+  NAVY:      "#102252",
+  WHITE:     "#fcfcfc",
+  RED:       "#e02c10",
+  ORANGE:    "#fc7c18",
+  YELLOW:    "#fcc440",
+  GREEN:     "#18b020",
+  LIME:      "#88dc18",
+  CYAN:      "#18e0e0",
+  BLUE:      "#3054f0",
+  PURPLE:    "#b820c4",
+  GRAY:      "#787c88",
+  DARK_GRAY: "#343844"
+};
+
+const canvas = document.getElementById("gameCanvas");
+const ctx = canvas.getContext("2d");
+ctx.imageSmoothingEnabled = false;
+
+// Quản lý kích thước toàn màn hình & Fullscreen API
+function isFullscreenActive() {
+  return !!(
+    document.fullscreenElement ||
+    document.webkitFullscreenElement ||
+    document.mozFullScreenElement ||
+    document.msFullscreenElement
+  );
+}
+
+function requestAppFullscreen() {
+  if (isFullscreenActive()) return;
+  const elem = document.documentElement;
+  const req =
+    elem.requestFullscreen ||
+    elem.webkitRequestFullscreen ||
+    elem.mozRequestFullScreen ||
+    elem.msRequestFullscreen;
+  if (req) {
+    try {
+      const p = req.call(elem, { navigationUI: "hide" });
+      if (p && typeof p.catch === "function") {
+        p.catch(() => {});
+      }
+    } catch (e) {}
+  }
+}
+
+function exitAppFullscreen() {
+  if (!isFullscreenActive()) return;
+  const exit =
+    document.exitFullscreen ||
+    document.webkitExitFullscreen ||
+    document.mozCancelFullScreen ||
+    document.msExitFullscreen;
+  if (exit) {
+    try {
+      const p = exit.call(document);
+      if (p && typeof p.catch === "function") {
+        p.catch(() => {});
+      }
+    } catch (e) {}
+  }
+}
+
+function toggleAppFullscreen() {
+  if (isFullscreenActive()) {
+    exitAppFullscreen();
+  } else {
+    requestAppFullscreen();
+  }
+}
+
+function resizeCanvasViewport() {
+  const vw = window.innerWidth;
+  const vh = window.innerHeight;
+  canvas.style.width = vw + "px";
+  canvas.style.height = vh + "px";
+  ctx.imageSmoothingEnabled = false;
+}
+
+window.addEventListener("resize", resizeCanvasViewport);
+window.addEventListener("orientationchange", () => setTimeout(resizeCanvasViewport, 120));
+document.addEventListener("fullscreenchange", resizeCanvasViewport);
+document.addEventListener("webkitfullscreenchange", resizeCanvasViewport);
+window.addEventListener("load", () => {
+  resizeCanvasViewport();
+  requestAppFullscreen();
+});
+resizeCanvasViewport();
+
+// ==========================================
+// 2. BỘ TỔNG HỢP ÂM THANH 8-BIT (WEB AUDIO API)
+// ==========================================
+class ChiptuneSynth {
+  constructor() {
+    this.ctx = null;
+    this.muted = false;
+  }
+
+  init() {
+    if (!this.ctx) {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (AudioCtx) {
+        this.ctx = new AudioCtx();
+      }
+    }
+    if (this.ctx && this.ctx.state === "suspended") {
+      this.ctx.resume().catch(() => {});
+    }
+  }
+
+  _playSweep(fStart, fEnd, duration, type = "square", volume = 0.12) {
+    if (this.muted) return;
+    this.init();
+    if (!this.ctx) return;
+
+    const now = this.ctx.currentTime;
+    const gain = this.ctx.createGain();
+    gain.gain.setValueAtTime(volume, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+    gain.connect(this.ctx.destination);
+
+    if (type === "noise") {
+      const sampleRate = this.ctx.sampleRate;
+      const frameCount = Math.max(1, Math.floor(sampleRate * duration));
+      const buffer = this.ctx.createBuffer(1, frameCount, sampleRate);
+      const data = buffer.getChannelData(0);
+      for (let i = 0; i < frameCount; i++) {
+        data[i] = (Math.random() * 2 - 1) * (1 - i / frameCount);
+      }
+      const noise = this.ctx.createBufferSource();
+      noise.buffer = buffer;
+      noise.connect(gain);
+      noise.start(now);
+      noise.stop(now + duration);
+    } else {
+      const osc = this.ctx.createOscillator();
+      osc.type = type;
+      osc.frequency.setValueAtTime(fStart, now);
+      osc.frequency.linearRampToValueAtTime(fEnd, now + duration);
+      osc.connect(gain);
+      osc.start(now);
+      osc.stop(now + duration);
+    }
+  }
+
+  _playArpeggio(freqs, noteDur, volume = 0.12) {
+    if (this.muted) return;
+    this.init();
+    if (!this.ctx) return;
+
+    const now = this.ctx.currentTime;
+    freqs.forEach((f, idx) => {
+      const start = now + idx * noteDur;
+      const osc = this.ctx.createOscillator();
+      const gain = this.ctx.createGain();
+      osc.type = "square";
+      osc.frequency.setValueAtTime(f, start);
+      gain.gain.setValueAtTime(volume, start);
+      gain.gain.exponentialRampToValueAtTime(0.001, start + noteDur);
+      osc.connect(gain);
+      gain.connect(this.ctx.destination);
+      osc.start(start);
+      osc.stop(start + noteDur);
+    });
+  }
+
+  play(name) {
+    switch (name) {
+      case "click":   this._playSweep(660, 880, 0.05, "square", 0.10); break;
+      case "shoot":   this._playSweep(920, 320, 0.07, "square", 0.09); break;
+      case "hit":     this._playSweep(240, 120, 0.06, "noise",  0.12); break;
+      case "boom":    this._playSweep(170, 42,  0.22, "noise",  0.18); break;
+      case "powerup": this._playArpeggio([523, 659, 784, 1046], 0.05, 0.12); break;
+      case "fever":   this._playArpeggio([440, 554, 659, 880, 1108], 0.06, 0.14); break;
+      case "damage":  this._playSweep(150, 48,  0.34, "square", 0.18); break;
+      case "victory": this._playArpeggio([523, 659, 784, 1046, 1318], 0.08, 0.15); break;
+    }
+  }
+}
+
+const synth = new ChiptuneSynth();
+
+// ==========================================
+// 3. ĐỒ HỌA PIXEL-ART MA TRẬN
+// ==========================================
+const SPRITE_PALETTE = {
+  ".": null,
+  "W": COLORS.WHITE,
+  "R": COLORS.RED,
+  "O": COLORS.ORANGE,
+  "Y": COLORS.YELLOW,
+  "G": COLORS.GREEN,
+  "L": COLORS.LIME,
+  "C": COLORS.CYAN,
+  "B": COLORS.BLUE,
+  "P": COLORS.PURPLE,
+  "A": COLORS.GRAY
+};
+
+const PLAYER_MAP = [
+  ".....W.....",
+  "....WWW....",
+  "....WCW....",
+  "...WWCWW...",
+  "..RWWWWW...",
+  ".RRWWCWWWR.",
+  "RRWWWWWWWWR",
+  "R.W.RRR.W.R",
+  "R...R.R...R",
+  "....O.O....",
+  "....Y.Y...."
+];
+
+const BEE_MAPS = [
+  [
+    "..Y.....Y..",
+    "...Y...Y...",
+    "..YYYYYYY..",
+    ".YYRYYYRYY.",
+    "YYYYYYYYYYY",
+    "C.YYYYYYY.C",
+    "C..Y...Y..C",
+    "....Y.Y...."
+  ],
+  [
+    "..Y.....Y..",
+    "...Y...Y...",
+    "..YYYYYYY..",
+    ".YYRYYYRYY.",
+    "YYYYYYYYYYY",
+    "..YYYYYYY..",
+    ".C.Y...Y.C.",
+    "C...Y.Y...C"
+  ]
+];
+
+const BEETLE_MAPS = [
+  [
+    "...PP..PP...",
+    "..PPPPPPPP..",
+    ".PPRPPPPRPP.",
+    "PPPPPPPPPPPP",
+    "P.PPPPPPPP.P",
+    "P.P.PPPP.P.P",
+    "..P..PP..P..",
+    ".P........P.",
+    "P..........P"
+  ],
+  [
+    "...PP..PP...",
+    "..PPPPPPPP..",
+    ".PPRPPPPRPP.",
+    "PPPPPPPPPPPP",
+    ".PPPPPPPPPP.",
+    "..P.PPPP.P..",
+    ".P...PP...P.",
+    "P..........P",
+    ".P........P."
+  ]
+];
+
+const DIVER_MAPS = [
+  [
+    "R.........R",
+    "RR.......RR",
+    ".RR.OOO.RR.",
+    "..ROOOOOOR.",
+    "..OOROOROO.",
+    "...OOOOOO..",
+    "..OO.OO.OO.",
+    ".OO..OO..OO",
+    "O....OO....O"
+  ],
+  [
+    ".R.......R.",
+    ".RR.....RR.",
+    "..R.OOO.R..",
+    "..ROOOOOOR.",
+    "..OOROOROO.",
+    "...OOOOOO..",
+    "...O.OO.O..",
+    "..OO.OO.OO.",
+    ".O...OO...O"
+  ]
+];
+
+const BOSS_MAP = [
+  "....RRRR......RRRR....",
+  "...RRRRRR....RRRRRR...",
+  "..RROOOORRRRRROOOORR..",
+  ".RROOOOOORRRROOOOOORR.",
+  "RROOYYYYOORROOYYYYOORR",
+  "RROOYWWYOORROOYWWYOORR",
+  "RROOYYYYOORROOYYYYOORR",
+  ".RROOOOOOOOOOOOOOOORR.",
+  "..RRRRRRROOOORRRRRRR..",
+  ".RR..RR..RRRR..RR..RR.",
+  "RR...RR...RR...RR...RR",
+  "R....R..........R....R",
+  ".....RR........RR.....",
+  "....R..R......R..R...."
+];
+
+function buildSprite(matrix) {
+  const h = matrix.length;
+  const w = matrix[0].length;
+  const off = document.createElement("canvas");
+  off.width = w;
+  off.height = h;
+  const octx = off.getContext("2d");
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x < w; x++) {
+      const col = SPRITE_PALETTE[matrix[y][x]];
+      if (col) {
+        octx.fillStyle = col;
+        octx.fillRect(x, y, 1, 1);
+      }
+    }
+  }
+  return off;
+}
+
+const playerSprite = buildSprite(PLAYER_MAP);
+const sprites = {
+  bee:    BEE_MAPS.map(buildSprite),
+  beetle: BEETLE_MAPS.map(buildSprite),
+  diver:  DIVER_MAPS.map(buildSprite),
+  boss:   [buildSprite(BOSS_MAP)]
+};
+
+// ==========================================
+// 4. LƯU / ĐỌC TIẾN TRÌNH & KỶ LỤC ĐIỂM CAO NHẤT
+// ==========================================
+function loadSave() {
+  try {
+    const raw = localStorage.getItem(SAVE_KEY);
+    if (raw) {
+      const data = JSON.parse(raw);
+      return {
+        unlocked_wave: Math.max(1, Math.min(TOTAL_WAVES, parseInt(data.unlocked_wave) || 1)),
+        high_score: Math.max(0, parseInt(data.high_score) || 0),
+        best_wave: Math.max(1, Math.min(TOTAL_WAVES, parseInt(data.best_wave) || 1)),
+        cleared_all: Boolean(data.cleared_all)
+      };
+    }
+  } catch (e) {}
+  return { unlocked_wave: 1, high_score: 0, best_wave: 1, cleared_all: false };
+}
+
+function saveProgress(unlockedWave, highScore, bestWave = 1, clearedAll = false) {
+  try {
+    localStorage.setItem(SAVE_KEY, JSON.stringify({
+      unlocked_wave: Math.max(1, Math.min(TOTAL_WAVES, unlockedWave)),
+      high_score: Math.max(0, highScore),
+      best_wave: Math.max(1, Math.min(TOTAL_WAVES, bestWave)),
+      cleared_all: Boolean(clearedAll)
+    }));
+  } catch (e) {}
+}
+
+// ==========================================
+// 5. HÀM HỖ TRỢ VẼ & VA CHẠM
+// ==========================================
+function rectsOverlap(a, b) {
+  return a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y;
+}
+
+function pointInRect(px, py, r) {
+  return px >= r.x && px <= r.x + r.w && py >= r.y && py <= r.y + r.h;
+}
+
+function drawText(text, x, y, size, color, align = "left") {
+  ctx.font = `bold ${size}px Consolas, monospace`;
+  ctx.fillStyle = color;
+  ctx.textBaseline = "top";
+  if (align === "center") {
+    const w = ctx.measureText(text).width;
+    ctx.fillText(text, Math.floor(x - w / 2), Math.floor(y));
+  } else if (align === "right") {
+    const w = ctx.measureText(text).width;
+    ctx.fillText(text, Math.floor(x - w), Math.floor(y));
+  } else {
+    ctx.fillText(text, Math.floor(x), Math.floor(y));
+  }
+}
+
+class TouchButton {
+  constructor(x, y, w, h, label, fillColor = COLORS.NAVY, borderColor = COLORS.CYAN, textColor = COLORS.WHITE) {
+    this.rect = { x, y, w, h };
+    this.label = label;
+    this.fillColor = fillColor;
+    this.borderColor = borderColor;
+    this.textColor = textColor;
+  }
+
+  draw(fontSize, active = false) {
+    const r = this.rect;
+    ctx.fillStyle = active ? this.borderColor : this.fillColor;
+    ctx.fillRect(r.x, r.y, r.w, r.h);
+
+    ctx.strokeStyle = this.borderColor;
+    ctx.lineWidth = 2;
+    ctx.strokeRect(r.x + 1, r.y + 1, r.w - 2, r.h - 2);
+
+    const fg = active ? COLORS.BLACK : this.textColor;
+    drawText(this.label, r.x + r.w / 2, r.y + (r.h - fontSize) / 2, fontSize, fg, "center");
+  }
+}
+
+class Particle {
+  constructor(x, y, color) {
+    this.x = x;
+    this.y = y;
+    const angle = Math.random() * Math.PI * 2;
+    const speed = 28 + Math.random() * 92;
+    this.vx = Math.cos(angle) * speed;
+    this.vy = Math.sin(angle) * speed;
+    this.life = 0.2 + Math.random() * 0.25;
+    this.color = color;
+    this.size = Math.random() < 0.5 ? 2 : 3;
+  }
+
+  update(dt) {
+    this.x += this.vx * dt;
+    this.y += this.vy * dt;
+    this.life -= dt;
+  }
+
+  draw() {
+    if (this.life > 0) {
+      ctx.fillStyle = this.color;
+      ctx.fillRect(Math.floor(this.x), Math.floor(this.y), this.size, this.size);
+    }
+  }
+}
+
+class PowerUp {
+  constructor(x, y) {
+    const types = [
+      { kind: "W", color: COLORS.CYAN,   label: "ĐẠN KÉP" },
+      { kind: "S", color: COLORS.LIME,   label: "KHIÊN" },
+      { kind: "B", color: COLORS.ORANGE, label: "+1 BOM" }
+    ];
+    const picked = types[Math.floor(Math.random() * types.length)];
+    this.x = x;
+    this.y = y;
+    this.kind = picked.kind;
+    this.color = picked.color;
+    this.label = picked.label;
+    this.rect = { x: Math.floor(x) - 7, y: Math.floor(y) - 7, w: 14, h: 14 };
+  }
+
+  update(dt) {
+    this.y += 58 * dt;
+    this.rect.x = Math.floor(this.x) - 7;
+    this.rect.y = Math.floor(this.y) - 7;
+  }
+
+  draw() {
+    const r = this.rect;
+    ctx.fillStyle = COLORS.BLACK;
+    ctx.fillRect(r.x, r.y, r.w, r.h);
+    ctx.strokeStyle = this.color;
+    ctx.lineWidth = 1;
+    ctx.strokeRect(r.x + 0.5, r.y + 0.5, r.w - 1, r.h - 1);
+    drawText(this.kind, r.x + r.w / 2, r.y + 3, 9, this.color, "center");
+  }
+}
+
+class Bullet {
+  constructor(x, y, vx, vy, color = COLORS.YELLOW, isEnemy = false) {
+    this.x = x;
+    this.y = y;
+    this.vx = vx;
+    this.vy = vy;
+    this.color = color;
+    this.isEnemy = isEnemy;
+    this.rect = { x: Math.floor(x) - 1, y: Math.floor(y) - 3, w: 3, h: 6 };
+  }
+
+  update(dt) {
+    this.x += this.vx * dt;
+    this.y += this.vy * dt;
+    this.rect.x = Math.floor(this.x) - 1;
+    this.rect.y = Math.floor(this.y) - 3;
+  }
+
+  draw() {
+    ctx.fillStyle = this.color;
+    ctx.fillRect(this.rect.x, this.rect.y, this.rect.w, this.rect.h);
+  }
+}
+
+class Bug {
+  constructor(x, y, kind, spriteList, waveNum) {
+    this.homeX = x;
+    this.homeY = y;
+    this.x = x;
+    this.y = y - 90;
+    this.kind = kind;
+    this.sprites = spriteList;
+    this.animTimer = Math.random() * 2;
+    this.diving = false;
+    this.diveVx = 0;
+    this.diveVy = 0;
+    this.waveNum = waveNum;
+
+    const hpBonus = Math.floor((waveNum - 1) / 6);
+    this.shootCdMin = Math.max(1.3, 3.6 - waveNum * 0.08);
+    this.shootCdMax = Math.max(2.2, 6.8 - waveNum * 0.14);
+    this.shootTimer = this.shootCdMin + Math.random() * (this.shootCdMax - this.shootCdMin);
+
+    if (kind === "bee") {
+      this.hp = 1 + (waveNum >= 16 ? 1 : 0);
+      this.score = 100 + waveNum * 10;
+    } else if (kind === "beetle") {
+      this.hp = 2 + hpBonus;
+      this.score = 250 + waveNum * 15;
+    } else if (kind === "diver") {
+      this.hp = 1 + (waveNum >= 12 ? 1 : 0);
+      this.score = 200 + waveNum * 15;
+    } else if (kind === "boss") {
+      const bossIndex = Math.max(1, Math.floor(waveNum / 5));
+      this.hp = 28 + bossIndex * 24 + waveNum * 2;
+      this.maxHp = this.hp;
+      this.score = 2500 * bossIndex;
+      this.shootTimer = 1.1;
+    }
+
+    const w = this.sprites[0].width;
+    const h = this.sprites[0].height;
+    this.rect = { x: Math.floor(this.x - w / 2), y: Math.floor(this.y - h / 2), w, h };
+  }
+
+  startDive(targetX, targetY) {
+    if (this.kind === "boss" || this.diving) return;
+    this.diving = true;
+    const dx = targetX - this.x;
+    const dy = Math.max(60, targetY - this.y);
+    const dist = Math.max(1.0, Math.hypot(dx, dy));
+    const baseSpeed = this.kind === "diver" ? 135 : 98;
+    const speed = baseSpeed + this.waveNum * 3.5;
+    this.diveVx = (dx / dist) * speed;
+    this.diveVy = (dy / dist) * speed;
+  }
+
+  update(dt, waveOffsetX, elapsedMs, enemyBullets) {
+    this.animTimer += dt * 7;
+    this.shootTimer -= dt;
+
+    if (this.kind === "boss") {
+      const bossIndex = Math.max(1, Math.floor(this.waveNum / 5));
+      const targetY = 95 + (bossIndex - 1) * 6;
+      this.y += (targetY - this.y) * Math.min(1.0, dt * 3);
+      const swing = 68 + bossIndex * 6;
+      this.x = NATIVE_W / 2 + Math.sin(elapsedMs * (0.0018 + bossIndex * 0.00025)) * swing;
+
+      if (this.shootTimer <= 0) {
+        this.shootTimer = Math.max(0.75, 1.55 - bossIndex * 0.14);
+        const bulletSpeed = 105 + this.waveNum * 2.5;
+        const angles = bossIndex >= 3 ? [-0.42, -0.2, 0.0, 0.2, 0.42] : [-0.32, 0.0, 0.32];
+        for (const ang of angles) {
+          enemyBullets.push(new Bullet(
+            this.x, this.y + 12,
+            Math.sin(ang) * bulletSpeed,
+            Math.cos(ang) * bulletSpeed,
+            COLORS.ORANGE, true
+          ));
+        }
+      }
+    } else if (this.diving) {
+      this.x += this.diveVx * dt;
+      this.y += this.diveVy * dt;
+      if (this.y > NATIVE_H - 95) {
+        this.y = 48;
+        this.diving = false;
+      }
+    } else {
+      const targetX = this.homeX + waveOffsetX;
+      this.x += (targetX - this.x) * Math.min(1.0, dt * 6);
+      this.y += (this.homeY - this.y) * Math.min(1.0, dt * 4);
+      if (this.shootTimer <= 0) {
+        this.shootTimer = this.shootCdMin + Math.random() * (this.shootCdMax - this.shootCdMin);
+        const fireChance = Math.min(0.72, 0.28 + this.waveNum * 0.018);
+        if (Math.random() < fireChance) {
+          const ebSpeed = 100 + this.waveNum * 2.5;
+          enemyBullets.push(new Bullet(this.x, this.y + 6, 0, ebSpeed, COLORS.RED, true));
+        }
+      }
+    }
+
+    this.rect.x = Math.floor(this.x - this.rect.w / 2);
+    this.rect.y = Math.floor(this.y - this.rect.h / 2);
+  }
+
+  draw() {
+    const frame = this.sprites[Math.floor(this.animTimer) % this.sprites.length];
+    ctx.drawImage(frame, this.rect.x, this.rect.y);
+
+    if (this.kind === "boss") {
+      const barW = 150;
+      const bx = Math.floor((NATIVE_W - barW) / 2);
+      const by = 44;
+      ctx.fillStyle = COLORS.DARK_GRAY;
+      ctx.fillRect(bx, by, barW, 6);
+      const fill = Math.floor(barW * Math.max(0, this.hp / this.maxHp));
+      ctx.fillStyle = COLORS.RED;
+      ctx.fillRect(bx, by, fill, 6);
+      ctx.strokeStyle = COLORS.WHITE;
+      ctx.lineWidth = 1;
+      ctx.strokeRect(bx + 0.5, by + 0.5, barW - 1, 5);
+    }
+  }
+}
+
+// ==========================================
+// 6. TẠO 25 ĐỘI HÌNH MÀN CHƠI & BOSS
+// ==========================================
+function buildWaveBugs(waveNum) {
+  const bugs = [];
+  if (BOSS_WAVES.has(waveNum)) {
+    const bossIdx = Math.floor(waveNum / 5);
+    bugs.push(new Bug(NATIVE_W / 2, 95, "boss", sprites.boss, waveNum));
+    const escortCount = Math.min(7, 3 + bossIdx);
+    for (let i = 0; i < escortCount; i++) {
+      const ex = 36 + i * ((NATIVE_W - 72) / Math.max(1, escortCount - 1));
+      const kind = (i % 2 === 1 && bossIdx >= 2) ? "beetle" : "bee";
+      bugs.push(new Bug(ex, 132, kind, sprites[kind], waveNum));
+    }
+    return bugs;
+  }
+
+  const patternId = waveNum % 5;
+  const rowsN = Math.min(6, 4 + Math.floor((waveNum - 1) / 7));
+  const colsN = 7;
+  const spacingX = 30;
+  const spacingY = 20;
+  const startX = Math.floor((NATIVE_W - (colsN - 1) * spacingX) / 2);
+  const startY = 66;
+  const kindCycle = ["beetle", "diver", "bee", "bee", "diver", "beetle"];
+
+  for (let r = 0; r < rowsN; r++) {
+    for (let c = 0; c < colsN; c++) {
+      let active = true;
+      if (patternId === 1) {
+        const center = (colsN - 1) / 2.0;
+        if (Math.abs(c - center) < r * 0.75) active = false;
+      } else if (patternId === 2) {
+        const center = (colsN - 1) / 2.0;
+        const midR = (rowsN - 1) / 2.0;
+        if (Math.abs(c - center) + Math.abs(r - midR) > 3.6) active = false;
+      } else if (patternId === 3) {
+        if (c === 3 && r % 2 === 1) active = false;
+      } else if (patternId === 4) {
+        if ((r + c) % 4 === 3 && waveNum < 15) active = false;
+      }
+      if (!active) continue;
+
+      let kind = kindCycle[(r + waveNum) % kindCycle.length];
+      if (r === 0 && waveNum >= 4) kind = "beetle";
+      else if (r === 1 && waveNum >= 2) kind = "diver";
+
+      const bx = startX + c * spacingX + ((r % 2) * 5 - 2);
+      const by = startY + r * spacingY;
+      bugs.push(new Bug(bx, by, kind, sprites[kind], waveNum));
+    }
+  }
+  return bugs;
+}
+
+// ==========================================
+// 7. TRẠNG THÁI & CÁC NÚT ĐIỀU KHIỂN
+// ==========================================
+const saveData = loadSave();
+
+const btnContinue   = new TouchButton(45, 190, 180, 28, "TIẾP TỤC", COLORS.NAVY, COLORS.LIME, COLORS.LIME);
+const btnNewGame    = new TouchButton(45, 226, 180, 28, "CHƠI MỚI", COLORS.NAVY, COLORS.YELLOW, COLORS.YELLOW);
+const btnSelectWave = new TouchButton(45, 262, 180, 28, "CHỌN MÀN", COLORS.NAVY, COLORS.CYAN, COLORS.CYAN);
+const btnMute       = new TouchButton(45, 298, 180, 28, "ÂM THANH: BẬT", COLORS.NAVY, COLORS.ORANGE, COLORS.ORANGE);
+const btnFullscreen = new TouchButton(45, 334, 180, 28, "TOÀN MÀN HÌNH", COLORS.NAVY, COLORS.PURPLE, COLORS.WHITE);
+
+const waveButtons = [];
+for (let idx = 0; idx < TOTAL_WAVES; idx++) {
+  const wNum = idx + 1;
+  const col = idx % 5;
+  const row = Math.floor(idx / 5);
+  const border = BOSS_WAVES.has(wNum) ? COLORS.ORANGE : COLORS.CYAN;
+  waveButtons.push({
+    wNum,
+    btn: new TouchButton(20 + col * 47, 105 + row * 44, 42, 34, `${wNum}`, COLORS.NAVY, border, COLORS.WHITE)
+  });
+}
+const btnBackMenu = new TouchButton(65, 345, 140, 28, "QUAY LẠI", COLORS.NAVY, COLORS.WHITE, COLORS.WHITE);
+
+// Tách bạch vùng bấm cảm ứng của 4 nút đáy: TRÁI (10..68), PHẢI (76..134), BOM (146..196), BẮN (204..262)
+const touchLeft  = new TouchButton(10,  NATIVE_H - 64, 58, 52, "◀ TRÁI", COLORS.NAVY, COLORS.CYAN, COLORS.WHITE);
+const touchRight = new TouchButton(76,  NATIVE_H - 64, 58, 52, "PHẢI ▶", COLORS.NAVY, COLORS.CYAN, COLORS.WHITE);
+const touchBomb  = new TouchButton(146, NATIVE_H - 64, 50, 52, "BOM",    COLORS.NAVY, COLORS.ORANGE, COLORS.ORANGE);
+const touchFire  = new TouchButton(204, NATIVE_H - 64, 58, 52, "BẮN",    COLORS.NAVY, COLORS.RED, COLORS.YELLOW);
+const touchPause = new TouchButton(NATIVE_W - 34, 4,   28, 18, "II",     COLORS.NAVY, COLORS.WHITE, COLORS.WHITE);
+const touchFsHud = new TouchButton(NATIVE_W - 66, 4,   28, 18, "[ ]",    COLORS.NAVY, COLORS.CYAN, COLORS.CYAN);
+
+const btnResume    = new TouchButton(50, 200, 170, 28, "TIẾP TỤC CHƠI",     COLORS.NAVY, COLORS.LIME, COLORS.LIME);
+const btnPauseMenu = new TouchButton(50, 238, 170, 28, "VỀ MÀN HÌNH CHÍNH", COLORS.NAVY, COLORS.CYAN, COLORS.CYAN);
+const btnRetry     = new TouchButton(50, 265, 170, 28, "CHƠI LẠI MÀN",      COLORS.NAVY, COLORS.LIME, COLORS.LIME);
+const btnEndMenu   = new TouchButton(50, 303, 170, 28, "MÀN HÌNH CHÍNH",    COLORS.NAVY, COLORS.CYAN, COLORS.CYAN);
+
+const stars = Array.from({ length: 55 }, () => ({
+  x: Math.random() * NATIVE_W,
+  y: Math.random() * NATIVE_H,
+  spd: Math.random() < 0.5 ? 28 : 62
+}));
+
+let state = "TITLE"; // TITLE, SELECT_WAVE, PLAYING, PAUSED, GAMEOVER, VICTORY
+let playerX = NATIVE_W / 2;
+let playerY = NATIVE_H - 96;
+let lives = 3;
+let bombs = 1;
+let score = 0;
+let highScore = saveData.high_score;
+let bestWave = saveData.best_wave;
+let unlockedWave = saveData.unlocked_wave;
+let clearedAll = saveData.cleared_all;
+let isNewHighScore = false;
+let wave = 1;
+let weaponLevel = 1;
+let shield = false;
+let fever = 0;
+let feverTimer = 0;
+let combo = 0;
+let comboTimer = 0;
+let invuln = 0;
+let shootCd = 0;
+let diveCd = 1.8;
+let bullets = [];
+let enemyBullets = [];
+let bugs = [];
+let particles = [];
+let powerups = [];
+let bannerText = "";
+let bannerTimer = 0;
+
+// Điều khiển cảm ứng đa điểm + chuột + bàn phím
+const activePointers = new Map();
+const keysDown = new Set();
+let moveLeftHeld = false;
+let moveRightHeld = false;
+let fireHeld = false;
+
+function syncHighScore(currentScore, currentWave = wave, finishedAll = false) {
+  let updated = false;
+  if (currentScore > highScore) {
+    highScore = currentScore;
+    isNewHighScore = true;
+    updated = true;
+  }
+  if (currentWave > bestWave) {
+    bestWave = currentWave;
+    updated = true;
+  }
+  if (finishedAll && !clearedAll) {
+    clearedAll = true;
+    updated = true;
+  }
+  if (updated) {
+    saveProgress(unlockedWave, highScore, bestWave, clearedAll);
+  }
+}
+
+function explode(x, y, color, count = 14) {
+  for (let i = 0; i < count; i++) {
+    particles.push(new Particle(x, y, color));
+  }
+}
+
+function triggerBomb() {
+  if (bombs <= 0 || state !== "PLAYING") return;
+  bombs -= 1;
+  synth.play("boom");
+  bannerText = "BOM KÍCH HOẠT!";
+  bannerTimer = 1.2;
+  enemyBullets = [];
+  for (let i = bugs.length - 1; i >= 0; i--) {
+    const b = bugs[i];
+    if (b.kind === "boss") {
+      b.hp = Math.max(1, b.hp - 12);
+      explode(b.x, b.y, COLORS.ORANGE, 14);
+    } else {
+      score += b.score;
+      explode(b.x, b.y, COLORS.YELLOW, 12);
+      bugs.splice(i, 1);
+    }
+  }
+  syncHighScore(score, wave, false);
+}
+
+function startWave(targetWave, fullReset = false) {
+  wave = Math.max(1, Math.min(TOTAL_WAVES, targetWave));
+  if (wave > bestWave) {
+    bestWave = wave;
+    saveProgress(unlockedWave, highScore, bestWave, clearedAll);
+  }
+  playerX = NATIVE_W / 2;
+  playerY = NATIVE_H - 96;
+  bullets = [];
+  enemyBullets = [];
+  powerups = [];
+  shootCd = 0;
+  diveCd = Math.max(0.75, 2.1 - wave * 0.05);
+
+  if (fullReset) {
+    lives = 3;
+    bombs = 1;
+    score = 0;
+    isNewHighScore = false;
+    weaponLevel = 1;
+    shield = false;
+    fever = 0;
+    feverTimer = 0;
+    combo = 0;
+    comboTimer = 0;
+    invuln = 1.0;
+  } else {
+    invuln = 1.2;
+  }
+
+  bugs = buildWaveBugs(wave);
+  bannerText = BOSS_WAVES.has(wave) ? `MÀN ${wave} - BOSS XUẤT HIỆN!` : `MÀN ${wave} / ${TOTAL_WAVES}`;
+  bannerTimer = 1.8;
+  state = "PLAYING";
+}
+
+function handleTap(nx, ny, pointerId = null) {
+  synth.init();
+  if (!isFullscreenActive()) {
+    requestAppFullscreen();
+  }
+
+  if (state === "TITLE") {
+    if (pointInRect(nx, ny, btnContinue.rect)) {
+      synth.play("click");
+      startWave(unlockedWave, true);
+    } else if (pointInRect(nx, ny, btnNewGame.rect)) {
+      synth.play("click");
+      startWave(1, true);
+    } else if (pointInRect(nx, ny, btnSelectWave.rect)) {
+      synth.play("click");
+      state = "SELECT_WAVE";
+    } else if (pointInRect(nx, ny, btnMute.rect)) {
+      synth.muted = !synth.muted;
+      btnMute.label = synth.muted ? "ÂM THANH: TẮT" : "ÂM THANH: BẬT";
+      if (!synth.muted) synth.play("click");
+    } else if (pointInRect(nx, ny, btnFullscreen.rect)) {
+      synth.play("click");
+      toggleAppFullscreen();
+    }
+  } else if (state === "SELECT_WAVE") {
+    if (pointInRect(nx, ny, btnBackMenu.rect)) {
+      synth.play("click");
+      state = "TITLE";
+      return;
+    }
+    for (const item of waveButtons) {
+      if (item.wNum <= unlockedWave && pointInRect(nx, ny, item.btn.rect)) {
+        synth.play("click");
+        startWave(item.wNum, true);
+        return;
+      }
+    }
+  } else if (state === "PAUSED") {
+    if (pointInRect(nx, ny, btnResume.rect)) {
+      synth.play("click");
+      state = "PLAYING";
+    } else if (pointInRect(nx, ny, btnPauseMenu.rect)) {
+      synth.play("click");
+      activePointers.clear();
+      state = "TITLE";
+    }
+  } else if (state === "GAMEOVER" || state === "VICTORY") {
+    if (pointInRect(nx, ny, btnRetry.rect)) {
+      synth.play("click");
+      startWave(wave, true);
+    } else if (pointInRect(nx, ny, btnEndMenu.rect)) {
+      synth.play("click");
+      activePointers.clear();
+      state = "TITLE";
+    }
+  } else if (state === "PLAYING") {
+    if (pointInRect(nx, ny, touchPause.rect)) {
+      synth.play("click");
+      activePointers.clear();
+      state = "PAUSED";
+    } else if (pointInRect(nx, ny, touchFsHud.rect)) {
+      synth.play("click");
+      toggleAppFullscreen();
+    } else if (pointInRect(nx, ny, touchBomb.rect)) {
+      // Khóa riêng ngón chạm nút BOM để không bao giờ dính sang nút PHẢI hoặc BẮN
+      if (pointerId !== null && activePointers.has(pointerId)) {
+        activePointers.get(pointerId).role = "bomb";
+      }
+      triggerBomb();
+    }
+  }
+}
+
+function classifyPointerRole(nx, ny) {
+  // Chỉ nhận diện đúng vùng từng nút, không dùng vùng đoán rộng gây dính sang nút PHẢI
+  if (pointInRect(nx, ny, touchLeft.rect)) return "left";
+  if (pointInRect(nx, ny, touchRight.rect)) return "right";
+  if (pointInRect(nx, ny, touchBomb.rect)) return "bomb";
+  if (pointInRect(nx, ny, touchFire.rect)) return "fire";
+  return "none";
+}
+
+function recomputeTouchHolds() {
+  moveLeftHeld = false;
+  moveRightHeld = false;
+  fireHeld = false;
+  if (state !== "PLAYING") return;
+
+  for (const pt of activePointers.values()) {
+    if (pt.role === "bomb") continue; // Bỏ qua hoàn toàn ngón đang bấm nút BOM
+    if (pt.role === "left") moveLeftHeld = true;
+    else if (pt.role === "right") moveRightHeld = true;
+    else if (pt.role === "fire") fireHeld = true;
+  }
+}
+
+function clientToNative(clientX, clientY) {
+  const rect = canvas.getBoundingClientRect();
+  const targetRatio = NATIVE_W / NATIVE_H;
+  const boxRatio = rect.width / rect.height;
+  let drawW = rect.width;
+  let drawH = rect.height;
+  let offsetX = 0;
+  let offsetY = 0;
+
+  if (boxRatio > targetRatio) {
+    drawW = rect.height * targetRatio;
+    offsetX = (rect.width - drawW) / 2;
+  } else {
+    drawH = rect.width / targetRatio;
+    offsetY = (rect.height - drawH) / 2;
+  }
+
+  return {
+    x: ((clientX - rect.left - offsetX) / drawW) * NATIVE_W,
+    y: ((clientY - rect.top - offsetY) / drawH) * NATIVE_H
+  };
+}
+
+canvas.addEventListener("pointerdown", (e) => {
+  e.preventDefault();
+  canvas.setPointerCapture(e.pointerId);
+  const pt = clientToNative(e.clientX, e.clientY);
+  const role = state === "PLAYING" ? classifyPointerRole(pt.x, pt.y) : "none";
+  activePointers.set(e.pointerId, { x: pt.x, y: pt.y, role });
+  handleTap(pt.x, pt.y, e.pointerId);
+  recomputeTouchHolds();
+});
+
+canvas.addEventListener("pointermove", (e) => {
+  if (!activePointers.has(e.pointerId)) return;
+  e.preventDefault();
+  const prev = activePointers.get(e.pointerId);
+  const pt = clientToNative(e.clientX, e.clientY);
+  // Giữ nguyên role="bomb" nếu ngón đó bắt đầu từ nút BOM, tránh trượt tay sang nút PHẢI
+  let nextRole = prev.role;
+  if (prev.role !== "bomb") {
+    nextRole = state === "PLAYING" ? classifyPointerRole(pt.x, pt.y) : "none";
+  }
+  activePointers.set(e.pointerId, { x: pt.x, y: pt.y, role: nextRole });
+  recomputeTouchHolds();
+});
+
+function releasePointer(e) {
+  if (activePointers.has(e.pointerId)) {
+    activePointers.delete(e.pointerId);
+    recomputeTouchHolds();
+  }
+}
+canvas.addEventListener("pointerup", releasePointer);
+canvas.addEventListener("pointercancel", releasePointer);
+
+window.addEventListener("keydown", (e) => {
+  if (!isFullscreenActive()) requestAppFullscreen();
+  keysDown.add(e.code);
+  if (state === "PLAYING" && e.code === "KeyB") triggerBomb();
+  else if (state === "PLAYING" && e.code === "Escape") state = "PAUSED";
+  else if (state === "PAUSED" && e.code === "Escape") state = "PLAYING";
+  else if (e.code === "KeyF") toggleAppFullscreen();
+});
+window.addEventListener("keyup", (e) => keysDown.delete(e.code));
+
+// ==========================================
+// 8. VÒNG LẶP CẬP NHẬT & VẼ GAME
+// ==========================================
+let lastTime = performance.now();
+
+function update(dt, nowMs) {
+  for (const s of stars) {
+    s.y += s.spd * dt;
+    if (s.y > NATIVE_H - 70) {
+      s.y = 24;
+      s.x = 4 + Math.random() * (NATIVE_W - 8);
+    }
+  }
+
+  if (state === "PLAYING") {
+    let move = 0;
+    if (moveLeftHeld || keysDown.has("ArrowLeft") || keysDown.has("KeyA")) move -= 1;
+    if (moveRightHeld || keysDown.has("ArrowRight") || keysDown.has("KeyD")) move += 1;
+
+    playerX = Math.max(14, Math.min(NATIVE_W - 14, playerX + move * 145 * dt));
+    const playerRect = { x: Math.floor(playerX) - 5, y: Math.floor(playerY) - 5, w: 11, h: 11 };
+
+    shootCd = Math.max(0, shootCd - dt);
+    invuln = Math.max(0, invuln - dt);
+    bannerTimer = Math.max(0, bannerTimer - dt);
+
+    if (comboTimer > 0) {
+      comboTimer -= dt;
+      if (comboTimer <= 0) combo = 0;
+    }
+
+    if (feverTimer > 0) {
+      feverTimer -= dt;
+      fever = (feverTimer / 6.0) * 100.0;
+      if (feverTimer <= 0) fever = 0;
+    }
+
+    const wantShoot = fireHeld || keysDown.has("Space") || keysDown.has("KeyZ");
+    if (wantShoot && shootCd <= 0) {
+      const isFever = feverTimer > 0;
+      shootCd = isFever ? 0.11 : 0.18;
+      const px = playerX;
+      const py = playerY - 7;
+      if (isFever) {
+        bullets.push(new Bullet(px, py, 0, -280, COLORS.CYAN));
+        bullets.push(new Bullet(px - 4, py, -36, -275, COLORS.LIME));
+        bullets.push(new Bullet(px + 4, py, 36, -275, COLORS.LIME));
+      } else if (weaponLevel >= 2) {
+        bullets.push(new Bullet(px - 3, py, -14, -250, COLORS.YELLOW));
+        bullets.push(new Bullet(px + 3, py, 14, -250, COLORS.YELLOW));
+      } else {
+        bullets.push(new Bullet(px, py, 0, -250, COLORS.YELLOW));
+      }
+      synth.play("shoot");
+    }
+
+    diveCd -= dt;
+    if (diveCd <= 0 && bugs.length > 0) {
+      diveCd = Math.max(0.65, 2.2 - wave * 0.055);
+      const candidates = bugs.filter(b => b.kind !== "boss" && !b.diving);
+      if (candidates.length > 0) {
+        const chosen = candidates[Math.floor(Math.random() * candidates.length)];
+        chosen.startDive(playerX, playerY);
+      }
+    }
+
+    for (let i = bullets.length - 1; i >= 0; i--) {
+      const b = bullets[i];
+      b.update(dt);
+      if (b.y < 22) {
+        bullets.splice(i, 1);
+        continue;
+      }
+      for (let j = bugs.length - 1; j >= 0; j--) {
+        const bug = bugs[j];
+        if (rectsOverlap(b.rect, bug.rect)) {
+          bullets.splice(i, 1);
+          bug.hp -= 1;
+          if (bug.hp <= 0) {
+            bugs.splice(j, 1);
+            combo += 1;
+            comboTimer = 2.2;
+            const mult = Math.min(4, 1 + Math.floor(combo / 4));
+            score += bug.score * mult;
+            syncHighScore(score, wave, false);
+            explode(bug.x, bug.y, bug.kind !== "beetle" ? COLORS.ORANGE : COLORS.PURPLE, 14);
+            synth.play("boom");
+
+            if (feverTimer <= 0) {
+              fever = Math.min(100, fever + 12);
+              if (fever >= 100) {
+                feverTimer = 6.0;
+                bannerText = "FEVER! BẮN 3 TIA!";
+                bannerTimer = 1.5;
+                synth.play("fever");
+              }
+            }
+            if (Math.random() < 0.18) {
+              powerups.push(new PowerUp(bug.x, bug.y));
+            }
+          } else {
+            explode(b.x, b.y, COLORS.WHITE, 4);
+            synth.play("hit");
+          }
+          break;
+        }
+      }
+    }
+
+    const waveOffset = Math.sin(nowMs * 0.0022) * (14 + Math.min(12, wave * 0.4));
+    for (const bug of bugs) {
+      bug.update(dt, waveOffset, nowMs, enemyBullets);
+    }
+
+    for (let i = enemyBullets.length - 1; i >= 0; i--) {
+      const eb = enemyBullets[i];
+      eb.update(dt);
+      if (eb.y > NATIVE_H - 72 || eb.x < 0 || eb.x > NATIVE_W) {
+        enemyBullets.splice(i, 1);
+      }
+    }
+
+    for (let i = powerups.length - 1; i >= 0; i--) {
+      const p = powerups[i];
+      p.update(dt);
+      if (p.y > NATIVE_H - 72) {
+        powerups.splice(i, 1);
+      } else if (rectsOverlap(p.rect, playerRect)) {
+        powerups.splice(i, 1);
+        synth.play("powerup");
+        bannerText = p.label;
+        bannerTimer = 1.2;
+        if (p.kind === "W") weaponLevel = 2;
+        else if (p.kind === "S") shield = true;
+        else if (p.kind === "B") bombs = Math.min(5, bombs + 1);
+      }
+    }
+
+    if (invuln <= 0) {
+      let hitPlayer = false;
+      for (let i = enemyBullets.length - 1; i >= 0; i--) {
+        if (rectsOverlap(enemyBullets[i].rect, playerRect)) {
+          enemyBullets.splice(i, 1);
+          hitPlayer = true;
+          break;
+        }
+      }
+      if (!hitPlayer) {
+        for (const bug of bugs) {
+          if (rectsOverlap(bug.rect, playerRect)) {
+            hitPlayer = true;
+            break;
+          }
+        }
+      }
+
+      if (hitPlayer) {
+        if (shield) {
+          shield = false;
+          invuln = 1.5;
+          explode(playerX, playerY, COLORS.LIME, 16);
+          synth.play("hit");
+        } else {
+          lives -= 1;
+          weaponLevel = 1;
+          combo = 0;
+          invuln = 2.0;
+          explode(playerX, playerY, COLORS.RED, 22);
+          synth.play("damage");
+          syncHighScore(score, wave, false);
+          saveProgress(unlockedWave, highScore, bestWave, clearedAll);
+          if (lives <= 0) {
+            activePointers.clear();
+            recomputeTouchHolds();
+            state = "GAMEOVER";
+          }
+        }
+      }
+    }
+
+    if (state === "PLAYING" && bugs.length === 0) {
+      if (wave >= TOTAL_WAVES) {
+        syncHighScore(score, TOTAL_WAVES, true);
+        saveProgress(unlockedWave, highScore, bestWave, true);
+        synth.play("victory");
+        activePointers.clear();
+        recomputeTouchHolds();
+        state = "VICTORY";
+      } else {
+        const nextW = wave + 1;
+        if (nextW > unlockedWave) unlockedWave = nextW;
+        syncHighScore(score, nextW, false);
+        saveProgress(unlockedWave, highScore, bestWave, clearedAll);
+        startWave(nextW, false);
+      }
+    }
+  }
+
+  for (let i = particles.length - 1; i >= 0; i--) {
+    particles[i].update(dt);
+    if (particles[i].life <= 0) particles.splice(i, 1);
+  }
+}
+
+function draw() {
+  ctx.fillStyle = feverTimer > 0 ? COLORS.DARK_BLUE : COLORS.BLACK;
+  ctx.fillRect(0, 0, NATIVE_W, NATIVE_H);
+
+  for (const s of stars) {
+    ctx.fillStyle = s.spd > 45 ? COLORS.WHITE : COLORS.GRAY;
+    ctx.fillRect(Math.floor(s.x), Math.floor(s.y), 2, 2);
+  }
+
+  if (state === "TITLE") {
+    drawText("BẮN BỌ", NATIVE_W / 2, 50, 20, COLORS.YELLOW, "center");
+    drawText("KHÔNG GIAN", NATIVE_W / 2, 76, 20, COLORS.CYAN, "center");
+    drawText(`ĐIỂM CAO NHẤT: ${highScore}`, NATIVE_W / 2, 106, 10, COLORS.YELLOW, "center");
+    const statusTxt = clearedAll
+      ? `ĐÃ PHÁ ĐẢO 25/25 MÀN!`
+      : `MÀN MỞ: ${unlockedWave}/${TOTAL_WAVES} | CAO NHẤT: MÀN ${bestWave}`;
+    drawText(statusTxt, NATIVE_W / 2, 121, 8, COLORS.LIME, "center");
+
+    ctx.drawImage(playerSprite, Math.floor(NATIVE_W / 2 - 5), 140);
+    ctx.drawImage(sprites.bee[0], 68, 162);
+    ctx.drawImage(sprites.beetle[0], 128, 161);
+    ctx.drawImage(sprites.diver[0], 188, 161);
+
+    btnFullscreen.label = isFullscreenActive() ? "THOÁT FULL MÀN" : "TOÀN MÀN HÌNH";
+    btnContinue.draw(11);
+    btnNewGame.draw(11);
+    btnSelectWave.draw(11);
+    btnMute.draw(11);
+    btnFullscreen.draw(10);
+
+    drawText("CHẠM MÀN HÌNH ĐỂ BẬT FULL MÀN HÌNH", NATIVE_W / 2, 378, 8, COLORS.GRAY, "center");
+    drawText("Tác giả: Thầy Thảo", NATIVE_W / 2, 438, 12, COLORS.YELLOW, "center");
+
+  } else if (state === "SELECT_WAVE") {
+    drawText("CHỌN MÀN CHƠI", NATIVE_W / 2, 54, 15, COLORS.CYAN, "center");
+    drawText("MÀN MÀU CAM LÀ ĐẤU BOSS (5,10,15,20,25)", NATIVE_W / 2, 78, 9, COLORS.ORANGE, "center");
+
+    for (const item of waveButtons) {
+      if (item.wNum > unlockedWave) {
+        const r = item.btn.rect;
+        ctx.fillStyle = COLORS.DARK_GRAY;
+        ctx.fillRect(r.x, r.y, r.w, r.h);
+        ctx.strokeStyle = COLORS.GRAY;
+        ctx.lineWidth = 1;
+        ctx.strokeRect(r.x + 0.5, r.y + 0.5, r.w - 1, r.h - 1);
+        drawText("--", r.x + r.w / 2, r.y + 12, 9, COLORS.GRAY, "center");
+      } else {
+        item.btn.draw(11);
+      }
+    }
+
+    btnBackMenu.draw(11);
+    drawText("Tác giả: Thầy Thảo", NATIVE_W / 2, 438, 11, COLORS.YELLOW, "center");
+
+  } else {
+    for (const p of powerups) p.draw();
+    for (const b of bullets) b.draw();
+    for (const eb of enemyBullets) eb.draw();
+    for (const bug of bugs) bug.draw();
+    for (const pt of particles) pt.draw();
+
+    if (state !== "GAMEOVER") {
+      if (invuln <= 0 || Math.floor(invuln * 16) % 2 === 0) {
+        const px = Math.floor(playerX - playerSprite.width / 2);
+        const py = Math.floor(playerY - playerSprite.height / 2);
+        ctx.drawImage(playerSprite, px, py);
+        if (shield) {
+          ctx.strokeStyle = COLORS.LIME;
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.arc(Math.floor(playerX), Math.floor(playerY), 10, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+      }
+    }
+
+    // Thanh HUD trên cùng (hiển thị cả ĐIỂM hiện tại và KỶ LỤC)
+    ctx.fillStyle = COLORS.NAVY;
+    ctx.fillRect(0, 0, NATIVE_W, 26);
+    ctx.fillStyle = COLORS.CYAN;
+    ctx.fillRect(0, 26, NATIVE_W, 1);
+
+    const scoreStr = String(score).padStart(6, "0");
+    const waveStr = String(wave).padStart(2, "0");
+    drawText(`ĐIỂM:${scoreStr} MÀN:${waveStr}/25`, 6, 4, 8, COLORS.WHITE);
+    drawText(`KỶ LỤC:${highScore} | MẠNG:${lives} BOM:${bombs}`, 6, 15, 8, COLORS.LIME);
+    touchFsHud.draw(8, isFullscreenActive());
+    touchPause.draw(9);
+
+    // Khu vực điều khiển cảm ứng phía dưới
+    const ctrlTop = NATIVE_H - 72;
+    ctx.fillStyle = COLORS.BLACK;
+    ctx.fillRect(0, ctrlTop, NATIVE_W, 72);
+    ctx.fillStyle = COLORS.BLUE;
+    ctx.fillRect(0, ctrlTop, NATIVE_W, 1);
+
+    ctx.fillStyle = COLORS.DARK_GRAY;
+    ctx.fillRect(10, ctrlTop - 10, 66, 5);
+    const fCol = feverTimer > 0 ? COLORS.CYAN : COLORS.ORANGE;
+    ctx.fillStyle = fCol;
+    ctx.fillRect(10, ctrlTop - 10, Math.floor(66 * (fever / 100)), 5);
+    drawText("FEVER", 80, ctrlTop - 12, 8, fCol);
+
+    if (combo >= 2) {
+      drawText(`COMBO x${Math.min(4, 1 + Math.floor(combo / 4))}`, NATIVE_W - 10, ctrlTop - 12, 8, COLORS.YELLOW, "right");
+    }
+
+    const bombPressed = Array.from(activePointers.values()).some(p => p.role === "bomb");
+    touchLeft.draw(9, moveLeftHeld);
+    touchRight.draw(9, moveRightHeld);
+    touchBomb.draw(9, bombPressed || bombs > 0);
+    touchFire.draw(11, fireHeld);
+
+    if (bannerTimer > 0 && state === "PLAYING") {
+      drawText(bannerText, NATIVE_W / 2, 185, 11, COLORS.YELLOW, "center");
+    }
+
+    if (state === "PAUSED") {
+      ctx.fillStyle = COLORS.BLACK;
+      ctx.fillRect(35, 165, 200, 120);
+      ctx.strokeStyle = COLORS.CYAN;
+      ctx.lineWidth = 2;
+      ctx.strokeRect(36, 166, 198, 118);
+      drawText("TẠM DỪNG", NATIVE_W / 2, 176, 14, COLORS.YELLOW, "center");
+      btnResume.draw(10);
+      btnPauseMenu.draw(10);
+    } else if (state === "GAMEOVER") {
+      ctx.fillStyle = COLORS.BLACK;
+      ctx.fillRect(30, 155, 210, 190);
+      ctx.strokeStyle = COLORS.RED;
+      ctx.lineWidth = 2;
+      ctx.strokeRect(31, 156, 208, 188);
+      drawText("THUA CUỘC!", NATIVE_W / 2, 170, 14, COLORS.RED, "center");
+      drawText(`DỪNG TẠI MÀN: ${wave} | ĐIỂM: ${score}`, NATIVE_W / 2, 196, 9, COLORS.WHITE, "center");
+      drawText(`ĐIỂM CAO NHẤT: ${highScore}`, NATIVE_W / 2, 214, 10, COLORS.YELLOW, "center");
+      if (isNewHighScore) {
+        drawText("★ KỶ LỤC ĐIỂM MỚI! ★", NATIVE_W / 2, 234, 9, COLORS.LIME, "center");
+      }
+      btnRetry.draw(10);
+      btnEndMenu.draw(10);
+    } else if (state === "VICTORY") {
+      ctx.fillStyle = COLORS.BLACK;
+      ctx.fillRect(14, 145, 242, 205);
+      ctx.strokeStyle = COLORS.LIME;
+      ctx.lineWidth = 2;
+      ctx.strokeRect(15, 146, 240, 203);
+      drawText("CHIẾN THẮNG!", NATIVE_W / 2, 160, 14, COLORS.LIME, "center");
+      drawText("Chúc mừng bạn phá đảo trò chơi!", NATIVE_W / 2, 184, 10, COLORS.YELLOW, "center");
+      drawText(`TỔNG ĐIỂM: ${score}`, NATIVE_W / 2, 206, 9, COLORS.WHITE, "center");
+      drawText(`ĐIỂM CAO NHẤT: ${highScore}`, NATIVE_W / 2, 222, 9, COLORS.CYAN, "center");
+      if (isNewHighScore) {
+        drawText("★ KỶ LỤC ĐIỂM MỚI! ★", NATIVE_W / 2, 239, 9, COLORS.LIME, "center");
+      }
+      btnRetry.draw(10);
+      btnEndMenu.draw(10);
+    }
+  }
+}
+
+function loop(now) {
+  const dt = Math.min(0.05, (now - lastTime) / 1000);
+  lastTime = now;
+  update(dt, now);
+  draw();
+  requestAnimationFrame(loop);
+}
+
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>
